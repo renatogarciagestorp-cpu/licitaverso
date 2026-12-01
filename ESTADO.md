@@ -15,7 +15,7 @@
   painel em `painel.html`; Gestão Contratual (planilhas e painéis, Excel/PDF, reforma tributária EC 132/LC 214 já considerada).
 - **Planos**: Pro com 8 ações/mês (elaborações + análises); equipes 6 por acesso, somadas. Teste de 7 dias com franquia do Pro.
   Preços e limites em `supabase/functions/_shared/precos.ts`; validação no `mp-checkout`.
-- **O Parecerista** (`scripts/agente/analisar.py`, fila `fila.py`): até 60 documentos e 300 páginas somadas por análise,
+- **O Parecerista** (`scripts/agente/analisar.py`, fila `fila.py`): até 60 documentos e 300 páginas somadas por análise (planilhas incluídas),
   tipos repetidos permitidos. Pareceres e minutas apagados 7 dias após a conclusão (`limpeza-lgpd.yml`; resumo fica).
 - **O Elaborador** (`scripts/agente/elaborar.py`): TR, ETP, Projeto Básico, matriz de riscos, edital, plano de trabalho,
   justificativas. Documentos de apoio (ETP, matriz, planilhas, orçamento, "outros", vários arquivos) somam até 300 páginas
@@ -70,6 +70,22 @@
   federais só para órgão federal ou que as adota, prazo de pagamento/ME-EPP/consórcio/nota de empenho no texto, locação sem
   textos de serviço; limite de ME/EPP pela LC 238/2026 (conferida no planalto.gov.br) no site e no modelo_tr_geral; Lei 13.019:
   art. 24, § 1º, IV e custos indiretos em qualquer proporção (art. 46, III). Fixtures de teste atualizadas para o modelo AGU.
+- 01/12: Parecerista corrigido pela revisão de 01/12 (P1–P9, P11–P13 e baixas; P10 mantido por decisão do especialista):
+  a fila lê todos os documentos (até 60; antes só 5); conferência gratuita antes de qualquer chamada paga (roteiro para a
+  combinação e tamanho, agora dimensionado pela janela de 1 milhão de tokens); tipos sem roteiro no regime bloqueados no site,
+  no checkout e na fila (Lei 13.019: edital/chamamento, direta, plano de trabalho, planilha da parceria; memória de cálculo só
+  acompanhando outro documento); planilha de obras/mão de obra indica o objeto; Excel entra no limite de 300 páginas
+  (3.000 caracteres/página); LibreOffice Calc na fila e no vigia (.xls/.ods); mdo-04 (Simples na cessão de mão de obra,
+  Anexo IV com CPP de 20%), mdo-07/obr-04/obr-05 e regra 23 (reforma tributária 2026–2033 e reoneração da Lei 14.973/2024,
+  sem falso positivo de cobrança dupla); tabela de valores da Lei 14.133 por ano (Decretos 11.871/2023, 12.343/2024 e
+  12.807/2025) nos fatos do sistema; salário: parâmetro é o piso da CCT, salario.com.br só compara salário-base com
+  salário-base quando o salário adotado supera o piso (gravidade no máximo média); preços também na planilha anexa, obras pela
+  tabela declarada (sem PNCP), fundamento por regime; etapa paga gravada no banco (`etapa_paga_em`, `supabase/sql/zz-zj-etapa-paga.sql`)
+  e respeitada no reinício; arquivos apagados quando o checkout recusa (`zz-zk-analises-docs-apagar.sql`) e órfãos de
+  `analises-docs/` com mais de 30 dias na limpeza LGPD; UF da referência salarial = UF do órgão; carta de solidariedade
+  (art. 41, IV), ed-10 (art. 48 da LC 123), ed-14 (art. 24, p. único); `erro_tecnico` sem trecho de documento e apagado com
+  os documentos; orientação de Maricá só para órgãos de Maricá; contagem de páginas de PDF com object streams no navegador.
+  Termo da análise passou à versão 2026-12-01.
 - 01/12: busca da Biblioteca ~10× mais rápida (texto normalizado uma vez por documento, espera 180 ms após a digitação, lista em páginas de 60 com "Mostrar mais"); a busca passa a exigir todas as palavras digitadas, em qualquer ordem. A página-fonte (artifact do Acervo) ainda tem a busca antiga.
 - 01/12: analisados o PDF "O TCU e a Reforma Tributária" e a planilha de reequilíbrio tributário; propostas para a calculadora (conferir o pedido da empresa, créditos por nota fiscal, conferência da composição) aguardando decisão.
 - 23/11: a leitura antecipada (segunda 7h50) não rodou antes das coletas do RJ (atraso do agendamento do GitHub); as
@@ -88,6 +104,9 @@
 - **Revisão de 01/12** (`reviews/revisao-2026-12-01.md`): 9 achados ALTA, 21 MÉDIA no Parecerista, Elaborador e Calculadora, aguardando decisão do que corrigir; P8 e P10 dependem de posição do especialista.
 - Elaborador: atualizar `LIMITE_ART75_I` (modelo_etp.py) e `ELAB_LIMITE_ART75_I` (site) com o decreto de 2027 (art. 182).
   A Pesquisa de preços do site (`PP_ME_EPP = 80000`) ainda usa R$ 80 mil fixo (fora do Elaborador; ajustar em 2027).
+- Parecerista: acrescentar a `VALORES_14133` (scripts/agente/analisar.py) o decreto de cada novo ano (art. 182), todo janeiro.
+- Elaborador: a fila das elaborações ainda pode reprocessar (e pagar de novo) depois de queda do job; a marca `etapa_paga_em`
+  foi aplicada só às análises (geracao_proxima não mudou).
 - **14/12/2026 10h**: conferir se o TCE-RJ e o TJ-RJ voltaram a ser lidos pelo Firecrawl (lembrete agendado
   trig_01K2qKM6tZVmba9G16xcNR3y). Até 09/12 essas duas fontes falham com 402 (sem custo).
 - **30/11/2026**: primeira leitura antecipada de domingo (29/11) e coletas do RJ de segunda — conferir `lidas/rj-20261130` e

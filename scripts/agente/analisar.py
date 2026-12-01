@@ -21,7 +21,32 @@ rel = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(rel)
 
 MODELO = os.environ.get("AGENTE_MODELO", "claude-sonnet-5-5")
 PRECO = {"claude-sonnet-5-5": (2.0, 10.0, 0.10, 2.5), "claude-opus-5-5": (4.0, 20.0, 0.20, 5.0)}  # US$/milhão: entrada, saída, leitura de cache, escrita de cache(1,25x)
-MAX_CARACTERES = 900_000  # ~250 mil tokens; documento maior que isso é recusado
+# Tamanho máximo do pedido, dimensionado pela janela de contexto do modelo usado (MODELO: 1 milhão de tokens, entrada e saída
+# somadas). Reserva: até 128 mil tokens de resposta e ~120 mil para instruções, roteiro, jurisprudência e trechos de referência;
+# sobram ~750 mil tokens para os documentos. Texto em português com tabelas e OCR: ~2,5 caracteres por token, no pior caso.
+# 300 páginas (o limite do site) somam ~1 milhão de caracteres; planilhas e normas locais entram na mesma conta.
+CONTEXTO_TOKENS = 1_000_000
+RESERVA_TOKENS = 128_000 + 120_000
+CARACTERES_POR_TOKEN = 2.5
+MAX_CARACTERES = int((CONTEXTO_TOKENS - RESERVA_TOKENS) * CARACTERES_POR_TOKEN)  # ~1,88 milhão de caracteres
+
+# Valores da Lei 14.133/2021 atualizados todo 1º de janeiro por decreto do Poder Executivo federal (art. 182), pelo IPCA-E.
+# Fonte: planalto.gov.br (conferido em 01/12/2026). O valor que vale é o do ano da contratação (divulgação do edital ou do aviso
+# de contratação direta). Acrescente o decreto de cada novo ano.
+VALORES_14133 = {
+    2024: ("Decreto nº 11.871/2023", {"6.XXII": 239_624_058.14, "37.p2": 359_436.08, "70.III": 359_436.08, "75.I": 119_812.02,
+                                     "75.II": 59_906.02, "75.IV.c": 359_436.08, "75.p7": 9_584.97, "95.p2": 11_981.20}),
+    2025: ("Decreto nº 12.343/2024", {"6.XXII": 250_902_323.87, "37.p2": 376_353.48, "70.III": 376_353.48, "75.I": 125_451.15,
+                                     "75.II": 62_725.59, "75.IV.c": 376_353.48, "75.p7": 10_036.10, "95.p2": 12_545.11, "184-A": 1_576_882.20}),
+    2026: ("Decreto nº 12.807/2025", {"6.XXII": 261_968_421.04, "37.p2": 392_952.63, "70.III": 392_952.63, "75.I": 130_984.20,
+                                     "75.II": 65_492.11, "75.IV.c": 392_952.63, "75.p7": 10_478.74, "95.p2": 13_098.41, "184-A": 1_646_430.90}),
+}
+DISPOSITIVO_VALOR = {"75.I": "art. 75, I (dispensa: obras, serviços de engenharia e manutenção de veículos)",
+                     "75.II": "art. 75, II (dispensa: outros serviços e compras)", "75.IV.c": "art. 75, IV, c (pesquisa e desenvolvimento, obras e serviços de engenharia)",
+                     "75.p7": "art. 75, § 7º (manutenção de veículos com peças: fora da soma do § 1º até esse valor)", "95.p2": "art. 95, § 2º (contrato verbal: pequenas compras ou serviços de pronto pagamento)",
+                     "37.p2": "art. 37, § 2º (serviços técnicos especializados: julgamento por técnica e preço acima desse valor)",
+                     "70.III": "art. 70, III (dispensa parcial de documentos de habilitação: produto para pesquisa e desenvolvimento)",
+                     "6.XXII": "art. 6º, XXII (grande vulto)", "184-A": "art. 184-A (regime simplificado de convênios da União)"}
 
 
 # ------------------------------------------------------------------ fatos calculados por programa
@@ -72,6 +97,25 @@ def fatos_pncp(compra):
                  f"Contagem pelo art. 183 (cálculo do sistema, só feriados nacionais): o dia do começo é {inicio:%d/%m/%Y} (excluído) "
                  f"e o encerramento cai no {n}º dia útil. Feriados estaduais ou municipais não foram considerados.")
     return f
+
+
+def fato_valores_14133(ano_processo=None):
+    """Tabela dos valores da Lei 14.133 atualizados por decreto (art. 182), para o agente usar o valor do ano do processo."""
+    brl = lambda v: ("R$ " + f"{v:,.2f}").replace(",", "X").replace(".", ",").replace("X", ".")
+    linhas = ["VALORES DA LEI 14.133/2021 ATUALIZADOS POR DECRETO (art. 182; atualização anual pelo IPCA-E, a cada 1º de janeiro). "
+              "O texto legal fornecido traz os valores ORIGINAIS da lei (ex.: R$ 100.000,00 e R$ 50.000,00 no art. 75, I e II); eles não valem "
+              "mais. Para enquadramento de dispensa, contrato verbal, grande vulto, técnica e preço etc., use o valor do ANO DO PROCESSO "
+              "(data da divulgação do edital ou do aviso de contratação direta; sem essa data, o ano da análise). Não aponte dispensa irregular "
+              "por valor que esteja dentro do limite atualizado do ano:"]
+    for ano in sorted(VALORES_14133):
+        dec, vals = VALORES_14133[ano]
+        linhas.append(f"{ano} ({dec}, vigente de 1º/1 a 31/12/{ano}): " + "; ".join(f"{DISPOSITIVO_VALOR[k]} = {brl(v)}" for k, v in vals.items()))
+    ult = max(VALORES_14133)
+    linhas.append(f"Processo de ano posterior a {ult}: vale o decreto daquele ano (não incluído aqui; se o valor for decisivo, registre a ressalva). "
+                  f"Processo de 2023 ou anterior: Decreto nº 11.317/2022 (2023) ou valores originais (2021–2022).")
+    if ano_processo:
+        linhas.append(f"Ano do processo indicado pelos dados do PNCP: {ano_processo}.")
+    return "\n  ".join(linhas)
 
 
 # ------------------------------------------------------------------ trilhas automáticas (tipologias)
@@ -155,7 +199,11 @@ def carregar_roteiro(regime):
 def fundamento_do_regime(it, regime):
     f = it.get("fundamento") or []
     if isinstance(f, dict):
-        f = f.get(regime) or f.get("lei-14133") or []
+        if regime in f:
+            return f[regime]
+        if regime == "lei-13019":  # parceria: não se aplica o art. 23 da Lei 14.133; custo da parceria = previsão de receitas e despesas do plano
+            return [{"norma": "lei-13019", "art": "22", "disp": "II-A"}]
+        f = f.get("lei-14133") or []
     return f
 
 
@@ -187,8 +235,8 @@ def carregar_anexos(specs):
             sys.exit(f"--anexo inválido: {sp!r} (use tipo::nome::caminho)")
         tipo, nome, cam = partes
         txt = pathlib.Path(cam).read_text(encoding="utf-8", errors="replace").strip()
-        if txt:
-            out.append({"id": f"anexo-{k}", "tipo": tipo if tipo in ANEXO_TEXTO else "outro", "nome": nome.strip()[:200], "texto": txt[:300_000]})
+        if txt:  # lido inteiro (sem cortar): o tamanho total do pedido é conferido em main()
+            out.append({"id": f"anexo-{k}", "tipo": tipo if tipo in ANEXO_TEXTO else "outro", "nome": nome.strip()[:200], "texto": txt})
     return out
 
 
@@ -458,13 +506,20 @@ Regras obrigatórias:
     normativa federal, trate-a como obrigatória para aquele ente. Se uma regra local contrariar a norma geral, aponte o conflito (sem deixar
     de informar o que o regulamento diz). Cite artigos do regulamento local em fundamento com norma = "local-N" e o número do artigo.
 18. ANÁLISE DE PREÇOS: quando os fatos do sistema trouxerem "INDÍCIO DE SOBREPREÇO", registre-o como irregularidade de gravidade ALTA
-    no item de estimativa de valor do roteiro (ou em outros_apontamentos, se o documento não tiver item correspondente), com fundamento
-    no art. 23 da Lei 14.133/2021 e no art. 6º da IN SEGES/ME 65/2021, citando o valor orçado/contratado, a média saneada de mercado, a
+    no item de estimativa de valor do roteiro (ou em outros_apontamentos, se o documento não tiver item correspondente), com o fundamento
+    DO REGIME: Lei 14.133/2021 — art. 23 e, como parâmetro, art. 6º da IN SEGES/ME 65/2021; Lei 13.303/2016 — art. 31, § 1º, I (sobrepreço)
+    e o RILC da estatal (não cite o art. 23 da Lei 14.133); Lei 13.019/2014 — art. 22, II-A (previsão de receitas e despesas do plano de
+    trabalho) e o decreto local (não cite o art. 23 da Lei 14.133 nem a IN 65/2021 como regra da parceria). Cite o valor orçado/contratado, a média saneada de mercado, a
     diferença unitária, a diferença percentual e a diferença total calculadas pelo sistema (não recalcule nem arredonde de outro modo);
     recomende revisar a pesquisa de preços. "Ponto de atenção" é gravidade média. A referência de mercado é a MÉDIA SANEADA, conforme a
     orientação do TCU (descarte dos preços inexequíveis, inconsistentes e excessivamente elevados: mais de 25% abaixo ou acima da média
     dos demais preços); quando o sistema informar que usou a mediana, é porque a amostra continuou dispersa — diga isso. Amostra insuficiente ou
     heterogênea não permite concluir: não aponte sobrepreço nesses casos. O parecer já traz a tabela comparativa de preços: não a repita.
+    OBRAS E SERVIÇOS DE ENGENHARIA: a referência de preço é o sistema de custos declarado no orçamento (SINAPI, SICRO, EMOP, SCO ou o
+    sistema adotado pelo ente — art. 23, §§ 2º e 3º, da Lei 14.133/2021; art. 31, §§ 2º e 3º, da Lei 13.303/2016), e não preços de
+    contratações do PNCP. Verifique se cada item indica o sistema, o código, a data-base e o regime (onerado/desonerado), se a descrição
+    e a unidade correspondem ao código e se o custo unitário sem BDI não supera o da tabela declarada; sem a tabela de referência no
+    processo, não afirme sobrepreço — recomende a demonstração da fonte de cada custo.
 19. Preencha também: processo (órgão, número, objeto, modalidade), ementa (palavras-chave em caixa alta separadas por ponto),
     ementa_texto (síntese de 2–3 frases), resumo (um parágrafo de visão geral) e conclusao (um parágrafo).
 20. REGIME E OBJETO: a mensagem informa o regime jurídico da contratação e, quando for o caso, o objeto especial (obras e serviços de
@@ -480,16 +535,36 @@ Regras obrigatórias:
     (BDI aplicado diferente do declarado, total que não fecha, percentual acima do legal) deve ser apontada com a linha da planilha e o
     valor esperado. Se o objeto exigir planilha e ela não tiver sido enviada, procure as informações no documento; não as encontrando,
     marque os itens como nao_verificavel e recomende a juntada da planilha.
-22. REFERÊNCIA SALARIAL (salario.com.br): a economicidade do custo da mão de obra se avalia pelo CUSTO TOTAL do profissional na
-    planilha modelo, e não pelo salário-base. Quando os fatos trouxerem "CUSTO DO PROFISSIONAL ACIMA DA REFERÊNCIA DO ESTADO", registre
-    o ponto com gravidade ALTA (risco de sobrepreço), no item de custos do módulo de mão de obra (ou em outros_apontamentos),
-    demonstrando a diferença. Posto "não analisado" por qualidade do arquivo: informe que a verificação não foi possível porque o
-    arquivo fornecido não permitiu leitura segura, sem estimar ou deduzir valores ou CBO, e recomende a apresentação de versão legível. Como não há norma
-    que adote o salario.com.br como balizador, NÃO seja incisivo: não afirme sobrepreço nem superfaturamento; apresente a inconsistência
-    como indício que merece verificação e oriente o ajuste (conferir o piso da convenção da categoria e da base territorial, justificar
-    salário acima do piso ou do mercado, revisar a planilha). "Ligeiramente acima" é gravidade média; "compatível" pode ser citado como
-    indicativo de vantajosidade. O salário-base igual ao piso da convenção correta, ainda que acima da média do site, deve ser
-    reconhecido como justificativa, sem prejuízo de apontar a diferença."""
+22. SALÁRIO DA MÃO DE OBRA (decisão do especialista): o parâmetro principal do salário é o PISO DA CONVENÇÃO COLETIVA (CCT/ACT) da
+    categoria e da base territorial do serviço. Confira primeiro, pela convenção enviada (ou pela indicada na planilha), se a convenção é a
+    da categoria correta e se o salário-base de cada posto respeita o piso. Salário-base IGUAL ao piso da convenção correta é conforme, ainda
+    que acima ou abaixo da média do salario.com.br — nesse caso a referência do site não é usada e não gera apontamento. A referência do
+    salario.com.br (salário-base médio do estado, Novo CAGED) serve SÓ quando a administração adota salário-base MAIOR que o piso da CCT:
+    compara-se então salário-base com salário-base de mercado ("SALÁRIO-BASE ACIMA DA MÉDIA DE MERCADO" nos fatos) para ver se o valor
+    maior é compatível e se está motivado no processo. NUNCA compare o custo total da planilha (Módulos 1 a 4 ou preço do posto) com
+    salário + encargos do site. Como não há norma que adote o salario.com.br como balizador, quando a base for só essa referência a
+    gravidade é no MÁXIMO média: apresente a diferença como ponto a justificar (motivação do salário acima do piso), sem afirmar sobrepreço.
+    Posto "não analisado" por qualidade do arquivo: informe que a verificação não foi possível porque o arquivo fornecido não permitiu
+    leitura segura, sem estimar ou deduzir valores ou CBO, e recomende a apresentação de versão legível.
+23. TRIBUTOS E ENCARGOS EM TRANSIÇÃO (planilhas de mão de obra e orçamentos de obras): considere a data-base da planilha e o período de
+    execução do contrato.
+    a) Reforma tributária do consumo (EC 132/2023; LC 214/2025): em 2026, ano de teste, CBS de 0,9% e IBS de 0,1%, destacados no documento
+       fiscal e compensáveis com PIS/COFINS (o contribuinte em dia com as obrigações acessórias fica dispensado do recolhimento), sem
+       aumento de carga; em 2027, a CBS passa a ser cobrada integralmente e PIS e COFINS são extintos (IBS segue em 0,1% em 2027–2028);
+       de 2029 a 2032, transição gradual do ISS (e do ICMS) para o IBS, com redução progressiva das alíquotas antigas; em 2033, só CBS e
+       IBS. Planilha que, em 2026, soma CBS/IBS por cima de PIS/COFINS como custo adicional ao preço merece ajuste; planilha de contrato que
+       atravessa 2027 ou 2029 deve prever a revisão dos tributos (reequilíbrio pela alteração legal — art. 134 da Lei 14.133/2021; arts.
+       373 e seguintes da LC 214/2025). Não cobre do documento alíquota "definitiva" de CBS/IBS ainda não fixada.
+    b) Reoneração gradual da folha (Lei 14.973/2024): para as empresas e atividades da desoneração (CPRB, arts. 7º e 8º da Lei
+       12.546/2011 — p. ex. construção civil e algumas atividades de serviços), de 2025 a 2027 convivem a CPRB reduzida e a contribuição
+       patronal (CPP) sobre a folha: 2025 — CPRB a 80% da alíquota e CPP a 25% dos 20% (5%); 2026 — CPRB a 60% e CPP a 10%; 2027 —
+       CPRB a 40% e CPP a 15%; nesses anos a CPP não incide sobre o 13º salário; a partir de 2028, volta a CPP integral de 20% e acaba a
+       CPRB. Por isso, planilha desonerada de 2025–2027 que traz, ao mesmo tempo, a CPRB proporcional (no BDI) e a CPP parcial (nos
+       encargos) NÃO é cobrança dupla: é a regra de transição. Aponte cobrança dupla só se os percentuais superarem os do ano (ex.: CPRB
+       integral + CPP de 20%), e aponte falha se a planilha desonerada de 2025–2027 ignorar a CPP parcial.
+    c) Simples Nacional na cessão de mão de obra: é vedado (LC 123/2006, art. 17, XII), salvo vigilância, limpeza e conservação (art. 18,
+       § 5º-H), tributadas no Anexo IV, que recolhem a CPP de 20% fora do DAS (art. 18, § 5º-C, VI). Planilha de empresa do Simples nesses
+       serviços sem o INSS patronal é não conformidade."""
 
 FERRAMENTA = {
     "name": "registrar_analise",
@@ -699,6 +774,8 @@ def main():
     ap.add_argument("--salarios", help="resultado de salarios.py (referência salarial do estado, salario.com.br)")
     ap.add_argument("--norma-local", action="append", default=[], help='regulamentação específica: "Nome da norma::caminho/do/texto.txt" (repetível)')
     ap.add_argument("--saida", required=True)
+    ap.add_argument("--so-verificar", action="store_true",
+                    help="só confere, sem custo de API, se há roteiro para a combinação e se o pedido cabe no modelo; código 4 = recusar (motivo na saída)")
     a = ap.parse_args()
 
     objetos = list(dict.fromkeys(a.objeto))
@@ -711,19 +788,36 @@ def main():
         adicionais.append({"tipo": t, "nome": nome, "bruto": tb, "texto": tx, "paginas": np_})
     itens, versoes = montar_itens(roteiro, a.doc, a.regime, objetos, [x["tipo"] for x in adicionais])
     anexos = carregar_anexos(a.anexo)
-    if sum(len(x["texto"]) for x in anexos) > 450_000:
-        sys.exit("Planilhas anexas grandes demais para uma análise (limite de 450 mil caracteres no total).")
     bruto = pathlib.Path(a.texto).read_text(encoding="utf-8", errors="replace")
     texto, npags = texto_com_paginas(bruto)
-    if len(texto) + sum(len(x["texto"]) for x in adicionais) > MAX_CARACTERES:
-        sys.exit(f"Documento grande demais ({len(texto)} caracteres; limite {MAX_CARACTERES}).")
+    carregar_normas_locais(a.norma_local)
+    # conferências que recusam o pedido ANTES de qualquer chamada paga (a fila roda esta parte com --so-verificar)
+    def recusar(motivo):
+        print(motivo)
+        sys.exit(4)
+    if not itens:
+        recusar(f"Não há roteiro de verificação para {roteiro['documentos'].get(a.doc, a.doc)} na {REGIMES[a.regime].split(' (')[0]}"
+                + (" com o objeto informado" if objetos else "") + ". Envie o documento principal da contratação (edital, termo de referência, "
+                "ETP, contratação direta ou, na Lei 13.019, plano de trabalho) ou marque o objeto (obras ou mão de obra) correspondente à planilha.")
+    total_car = len(texto) + sum(len(x["texto"]) for x in adicionais) + sum(len(x["texto"]) for x in anexos) \
+        + min(150_000, sum(len(n["texto"]) for n in NORMAS_LOCAIS))
+    if total_car > MAX_CARACTERES:
+        recusar(f"Os documentos são extensos demais para uma única análise (cerca de {total_car // 1000} mil caracteres; o limite é de "
+                f"{MAX_CARACTERES // 1000} mil). Retire anexos que não precisam de análise ou divida o envio em duas análises.")
+    if a.so_verificar:
+        print(f"ok: {len(itens)} itens do roteiro; {total_car} caracteres")
+        return
     compra = json.loads(pathlib.Path(a.compra).read_text(encoding="utf-8")) if a.compra else None
     fatos = fatos_pncp(compra)
+    if a.regime == "lei-14133":
+        ano_proc = None
+        if compra and (compra.get("dataPublicacaoPncp") or "")[:4].isdigit():
+            ano_proc = int(compra["dataPublicacaoPncp"][:4])
+        fatos.append(fato_valores_14133(ano_proc))
     trilhas = rodar_trilhas(bruto + "".join("\f" + x["bruto"] for x in adicionais))
     texto_total = bruto + "".join("\n" + x["bruto"] for x in adicionais) + "\n".join("\n" + x["texto"] for x in anexos)  # trechos literais podem vir das planilhas
     forcar = set().union(*[FONTES_OBJETO[o] for o in objetos]) if objetos else set()
     referencias = selecionar_referencias(itens, bruto + "\n" + "\n".join(x["texto"][:20000] for x in anexos), forcar=forcar)
-    carregar_normas_locais(a.norma_local)
     precos = None
     if a.precos and pathlib.Path(a.precos).exists():
         precos = json.loads(pathlib.Path(a.precos).read_text(encoding="utf-8"))
@@ -760,6 +854,10 @@ def main():
         if t not in tipos_anexo and a.doc != t:
             fatos.append(f"O destinatário NÃO enviou a {nome}. Verifique os itens do módulo de {OBJETO_TEXTO[o]} no orçamento ou planilha que "
                          "constar do próprio documento; não havendo, marque-os como nao_verificavel e recomende a juntada.")
+    if "obras" in objetos:
+        fatos.append("Obras e serviços de engenharia: o sistema NÃO comparou preços com contratações do PNCP, porque a referência legal é o "
+                     "sistema de custos declarado no orçamento (SINAPI, SICRO, EMOP, SCO ou o adotado pelo ente). Avalie o sobrepreço pela "
+                     "coerência com essa referência (regra 18).")
     if a.regime == "lei-13019" and "plano-custos" not in tipos_anexo:
         fatos.append("O destinatário NÃO enviou a planilha de custos do plano de trabalho em Excel; avalie a previsão de receitas e despesas "
                      "pelo que constar do documento.")
@@ -777,19 +875,20 @@ def main():
     if a.salarios and pathlib.Path(a.salarios).exists():
         salarios = json.loads(pathlib.Path(a.salarios).read_text(encoding="utf-8"))
         brl = lambda v: ("R$ " + f"{v:,.2f}").replace(",", "X").replace(".", ",").replace("X", ".")
-        sit = {"acima": "CUSTO DO PROFISSIONAL ACIMA DA REFERÊNCIA DO ESTADO", "atencao": "ligeiramente acima da referência (até 5%)",
-               "compativel": "compatível (igual ou abaixo da referência)"}
-        linhas = ["Economicidade do custo da mão de obra calculada pelo sistema: custo do profissional na planilha (Módulos 1 a 4 — remuneração, "
-                  "encargos e benefícios, rescisão e reposição) × 'custo para a empresa' do salário médio do estado no salario.com.br (Novo CAGED, "
-                  "12 meses), ajustado à jornada. Não é parâmetro normativo (regra 22). Postos 'não analisados' por qualidade do arquivo devem "
+        sit = {"acima": "SALÁRIO-BASE ACIMA DA MÉDIA DE MERCADO (mais de 5%)", "atencao": "salário-base ligeiramente acima da média de mercado (até 5%)",
+               "compativel": "salário-base igual ou abaixo da média de mercado"}
+        linhas = ["Referência de mercado do SALÁRIO-BASE calculada pelo sistema: salário-base do posto na planilha × salário-base médio da ocupação "
+                  "no estado do órgão, no salario.com.br (Novo CAGED, 12 meses), ajustado à jornada — mesma base dos dois lados. Use-a SÓ se o "
+                  "salário-base adotado for MAIOR que o piso da convenção coletiva da categoria (regra 22); salário-base igual ao piso dispensa "
+                  "esta referência. Não é parâmetro normativo: gravidade no máximo média. Postos 'não analisados' por qualidade do arquivo devem "
                   "ser registrados como tal, sem presumir valores, atribuindo a quem forneceu o arquivo o ônus de apresentar versão legível:"]
         for p in salarios.get("postos", []):
             ref = p.get("referencia") or {}
-            if p.get("situacao") in sit:
-                linhas.append(f"{p.get('funcao')} (CBO {p.get('cbo')}, {p.get('uf')}; {p.get('local') or 'planilha'}): custo do profissional {brl(p['custo_modulos_1_a_4'])}"
-                              + (f" (custo total do posto {brl(p['custo_total_mensal'])})" if p.get("custo_total_mensal") else "")
-                              + f" × custo para a empresa no estado {brl(ref['custo_empresa'])}/{ref.get('jornada') or '?'}h (ajustado {brl(p['custo_referencia_ajustado'])}; "
-                              f"salário médio {brl(ref['media'])}) = {p['desvio']:+.1%} → {sit[p['situacao']]}. Fonte: {ref.get('url')}"
+            if p.get("situacao") in sit and p.get("salario_referencia_ajustado"):
+                linhas.append(f"{p.get('funcao')} (CBO {p.get('cbo')}, {p.get('uf')}; {p.get('local') or 'planilha'}): salário-base {brl(p['salario_base'])}"
+                              + (f" (piso da CCT informado na planilha: {brl(p['piso_cct'])})" if p.get("piso_cct") else "")
+                              + f" × salário-base médio no estado {brl(ref['media'])}/{ref.get('jornada') or '?'}h (ajustado à jornada: "
+                              f"{brl(p['salario_referencia_ajustado'])}) = {p['desvio']:+.1%} → {sit[p['situacao']]}. Fonte: {ref.get('url')}"
                               + (f" (atualizado em {ref['atualizado']})" if ref.get("atualizado") else ""))
             else:
                 linhas.append(f"{p.get('funcao')}: {p.get('motivo', 'sem referência')}.")

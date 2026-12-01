@@ -27,7 +27,8 @@ Este arquivo entra nas instruções de toda análise. Acrescente aqui cada nova 
   composição compatível com o objeto (por exemplo, se o custo horário inclui operador e combustível quando o TR atribui esses custos à
   contratada), BDI justificado e coerência entre orçamento, TR e forma de medição.
 - (29/10/2026) Município de Maricá (RJ): o decreto municipal que regulamenta a Lei 14.133/2021 determina o uso prioritário da tabela EMOP
-  quando não houver recurso federal.
+  quando não houver recurso federal. (01/12/2026) Esta orientação vale SOMENTE quando o órgão ou entidade contratante for do Município
+  de Maricá; para os demais órgãos, não presuma a EMOP como tabela obrigatória — verifique a norma local enviada.
 - (29/10/2026) Defasagem entre a data do orçamento e a divulgação do edital NÃO é falha relevante quando o reajuste tem como marco
   inicial a data do orçamento (art. 25, § 7º, e art. 92, § 3º): licitações de grande porte raramente terminam antes de 6 meses da
   pesquisa de preços. No máximo, registre como observação de gravidade baixa; aponte só se a defasagem for muito grande ou se o
@@ -81,24 +82,23 @@ Este arquivo entra nas instruções de toda análise. Acrescente aqui cada nova 
   custos (Excel) com o detalhamento de tudo o que será implementado e adquirido na execução. Se o plano de trabalho e a planilha
   previrem profissional com dedicação exclusiva, o custo desse profissional deve ser formado pela planilha modelo do Anexo VII-D da
   IN SEGES/MP 5/2017.
-- (30/10/2026) Custo do profissional (planilha modelo da IN 05/2017): avaliar se é vantajoso ou se há indício de sobrepreço ou
-  superfaturamento comparando com a média salarial do estado divulgada pelo salario.com.br. Se o custo estimado estiver acima dessa
-  média, indicar como risco grave (gravidade alta); como não há norma que adote o salario.com.br como balizador, não ser incisivo:
-  demonstrar a inconsistência e orientar o ajuste.
+- (01/12/2026, substitui as orientações de 30/10/2026 sobre o salario.com.br) Salário da mão de obra: o parâmetro principal é o piso
+  da convenção coletiva (CCT/ACT) da categoria e da base territorial. A referência do salario.com.br serve só quando a administração
+  decide usar salário-base MAIOR que o da CCT: aí se compara salário-base da planilha com salário-base de mercado, para ver se o valor
+  maior é compatível (e se está motivado). Nunca comparar o custo total da planilha com salário + encargos do site. Quando a base do
+  apontamento for só essa referência, gravidade no máximo média, sem afirmar sobrepreço.
 - (30/10/2026) Dedicação exclusiva de mão de obra: além da planilha, o assinante fornece a convenção coletiva usada na composição do
   salário (PDF ou Word). O site pergunta, antes da análise, se a contratação é de profissional com dedicação exclusiva e se é obra ou
   serviço de engenharia; nesses casos as planilhas em Excel são obrigatórias, porque sem elas não se avalia por completo a
   economicidade, a vantajosidade e a existência de sobrepreço.
-- (30/10/2026) Economicidade da mão de obra: não comparar pelo salário-base da categoria, e sim pelo custo total do profissional
-  calculado na planilha modelo da IN 05/2017, confrontado com a referência do salario.com.br para o estado da licitação.
 - (30/10/2026) Arquivo ilegível: quando não for possível ler com segurança um CBO, salário ou valor (ex.: digitalização ruim), NÃO
   adivinhar nem deduzir pelo nome do profissional. Registrar no parecer que a análise daquele ponto não foi realizada em razão da
   qualidade do arquivo, transferindo a quem o forneceu a responsabilidade de apresentar versão legível.
 
 ## Economicidade: tabela comparativa e média saneada (orientação do TCU)
 - Toda análise de economicidade traz uma tabela com, por item: valor orçado ou contratado, preço de mercado, diferença unitária (R$),
-  diferença percentual e diferença total (R$ × quantidade), mais a linha de totais. No custo da mão de obra, a tabela mostra a
-  diferença mensal (R$) e percentual entre o custo do profissional (Módulos 1 a 4) e a referência de mercado.
+  diferença percentual e diferença total (R$ × quantidade), mais a linha de totais. Na mão de obra, a tabela mostra a diferença
+  mensal (R$) e percentual entre o salário-base da planilha e o salário-base médio de mercado (relevante só para salário acima do piso da CCT).
 - O preço de mercado é a MÉDIA SANEADA (TCU, Manual de Licitações e Contratos, item 4.3.9.3; IN SEGES/ME 65/2021, arts. 3º, VI, e 6º):
   amostra de no mínimo 3 preços; cada preço é comparado com a média dos demais; descarta-se, um por rodada, o que
   estiver mais de 25% abaixo (inexequível/inconsistente) ou mais de 25% acima (excessivamente elevado), até não haver descarte (critério dos 25% definido pela administração do Licitacon). Se o CV dos

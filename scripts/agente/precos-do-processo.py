@@ -44,6 +44,8 @@ try:
         print(r.stdout.strip())
     if not uf:
         sys.exit("UF do órgão não identificada; análise de preços não realizada")
+    # a UF do órgão serve também à referência salarial (fila.py): grava ao lado da saída
+    pathlib.Path(a.saida).with_suffix(".uf").write_text(str(uf).upper()[:2], encoding="utf-8")
     try:
         datetime.date.fromisoformat((data or "")[:10])
     except ValueError:

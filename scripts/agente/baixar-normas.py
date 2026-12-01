@@ -60,6 +60,8 @@ R_INC = re.compile(r"^([IVXLCDM]+)(?:\s*-\s*([A-Z]))?\s*[-–—]\s*(.*)$")
 R_ALI = re.compile(r"^([a-z])\)\s*(.*)$")
 R_ITEM = re.compile(r"^(\d+)\.\s+(.*)$")
 R_TITULO = re.compile(r"^(LIVRO|TÍTULO|CAPÍTULO|Seção|SEÇÃO|Subseção|SUBSEÇÃO)\b", re.I)
+# "Vigência", "Vigência Vigência", "Regulamento Vigência" soltos no fim do dispositivo (links do Planalto); "Vigência encerrada" fica
+R_LINK_FINAL = re.compile(r"(?:\s+(?:Vigência|Regulamento))+\s*$")
 R_NOTA = re.compile(r"\((?:Incluíd[oa]|Redação dada|Revogad[oa]|Vide|Promulga|Vigência|Regulamento|Produção de efeito|Vetad[oa])[^()]*(?:\([^()]*\)[^()]*)*\)", re.I)
 
 
@@ -136,6 +138,7 @@ def estruturar(linhas, norma):
         for d in a["dispositivos"]:
             notas = R_NOTA.findall(d["texto"])
             d["texto"] = re.sub(r"\s+", " ", R_NOTA.sub("", d["texto"])).strip()
+            d["texto"] = R_LINK_FINAL.sub("", d["texto"])  # textos de link do Planalto sem parênteses ("Vigência Vigência")
             if notas:
                 d["notas"] = [re.sub(r"\s+", " ", n) for n in notas]
             d["vetado"] = bool(re.fullmatch(r"\(?\s*VETADO\s*\)?\.?", d["texto"], re.I))

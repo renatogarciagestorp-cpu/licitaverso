@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """LGPD e armazenamento — retenção mínima:
-- documentos enviados ao Parecerista: apagados 30 dias depois que a análise termina (concluída, com erro ou cancelada);
+- documentos enviados ao Parecerista: apagados 30 dias depois que a análise termina (concluída, com erro ou cancelada),
+  com o detalhe técnico de falha (erro_tecnico); arquivos enviados sem análise vinculada (órfãos), 30 dias depois do envio;
 - pareceres e minutas gerados pelos agentes (PDF e Word): apagados 7 dias depois de prontos. O assinante baixa ou salva
   no Google Drive dele na caixa "Documento pronto"; o resumo em texto continua na conta. Não imprime dados pessoais."""
-import datetime, json, os, sys, urllib.parse, urllib.request
+import datetime, json, os, re, sys, urllib.parse, urllib.request
 
 REF = os.environ.get("PROJECT_REF", "umnhhztdqersjfrzqcea")
 SUPA = f"https://{REF}.supabase.co"
@@ -49,12 +50,61 @@ def main():
         caminhos = [c for c in caminhos if "/pareceres/" not in c]
         if caminhos:
             http("DELETE", f"{SUPA}/storage/v1/object/analises", {"prefixes": caminhos}, cab)
+        # erro_tecnico: detalhe de falha que pode ter guardado trecho do documento; sai junto com os documentos
         http("PATCH", f"{SUPA}/rest/v1/analises?id=eq.{a['id']}",
-             {"documentos_excluidos_em": datetime.datetime.now(datetime.timezone.utc).isoformat()}, {**cab, "Prefer": "return=minimal"})
+             {"documentos_excluidos_em": datetime.datetime.now(datetime.timezone.utc).isoformat(), "erro_tecnico": None},
+             {**cab, "Prefer": "return=minimal"})
         apagadas += 1
     print(f"::notice::LGPD: documentos apagados de {apagadas} análise(s) encerrada(s) há mais de {DIAS} dias")
+    apagar_orfaos(cab)
     apagar_pareceres(cab)
     avisar_pedidos(cab)
+
+
+def listar(cab, prefixo):
+    """Objetos e pastas do armazenamento "analises" sob o prefixo (todas as páginas)."""
+    itens, offset = [], 0
+    while True:
+        pagina = http("POST", f"{SUPA}/storage/v1/object/list/analises",
+                      {"prefix": prefixo, "limit": 1000, "offset": offset, "sortBy": {"column": "name", "order": "asc"}}, cab) or []
+        itens += pagina
+        if len(pagina) < 1000:
+            return itens
+        offset += 1000
+
+
+def apagar_orfaos(cab):
+    """Arquivos enviados ao Parecerista (pasta <usuário>/analises-docs/) que nenhuma análise referencia — por exemplo, envio recusado
+    no checkout ou interrompido — com mais de DIAS dias: apagados."""
+    limite = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=DIAS)
+    total = 0
+    for pasta in listar(cab, ""):
+        uid = pasta.get("name") or ""
+        if pasta.get("id") is not None or not re.fullmatch(r"[0-9a-f-]{36}", uid):  # só pastas de usuário
+            continue
+        arquivos = [x for x in listar(cab, f"{uid}/analises-docs/") if x.get("id")]
+        velhos = []
+        for x in arquivos:
+            criado = x.get("created_at") or x.get("updated_at") or ""
+            try:
+                quando = datetime.datetime.fromisoformat(criado.replace("Z", "+00:00"))
+            except ValueError:
+                continue
+            if quando < limite:
+                velhos.append(f"{uid}/analises-docs/{x['name']}")
+        if not velhos:
+            continue
+        usados = set()
+        for a in http("GET", f"{SUPA}/rest/v1/analises?select=arquivo,documentos,anexos&usuario_id=eq.{uid}", cab=cab) or []:
+            if a.get("arquivo"):
+                usados.add(a["arquivo"])
+            for campo in ("documentos", "anexos"):
+                usados |= {d["arquivo"] for d in (a.get(campo) or []) if isinstance(d, dict) and d.get("arquivo")}
+        orfaos = [c for c in velhos if c not in usados]
+        for k in range(0, len(orfaos), 100):
+            http("DELETE", f"{SUPA}/storage/v1/object/analises", {"prefixes": orfaos[k:k + 100]}, cab)
+        total += len(orfaos)
+    print(f"::notice::LGPD: {total} arquivo(s) enviado(s) ao Parecerista sem análise vinculada, com mais de {DIAS} dias, apagado(s)")
 
 
 # a regra começou em 12/11/2026: os pareceres que já estavam prontos ganham os mesmos 7 dias, contados dessa data

@@ -20,7 +20,8 @@ FERRAMENTA = {
             "custo_modulos_1_a_4": {"type": "number", "description": "soma dos totais dos Módulos 1 a 4 (remuneração; encargos e benefícios; provisão para rescisão; reposição do profissional ausente), conforme o quadro-resumo da planilha"},
             "legivel": {"type": "boolean", "description": "false se o CBO, o salário ou os totais estiverem ilegíveis, truncados ou incoerentes no texto"},
             "observacao_legibilidade": {"type": "string"},
-            "quantidade": {"type": "number"}, "convencao": {"type": "string", "description": "CCT/ACT indicada para o posto"},
+            "quantidade": {"type": "number"}, "piso_cct": {"type": "number", "description": "piso salarial da convenção coletiva para a função (R$), se constar da planilha"},
+            "convencao": {"type": "string", "description": "CCT/ACT indicada para o posto"},
             "local": {"type": "string", "description": "aba e linha onde estão o salário-base e o total (ex.: aba Servente, L12 e L80)"}},
             "required": ["funcao"]}}},
         "required": ["postos"]},
@@ -57,12 +58,12 @@ def main():
     bloco = next((c for c in d.get("content", []) if c.get("type") == "tool_use"), None)
     dados = bloco["input"] if bloco else {"postos": []}
     uf_arg = sys.argv[sys.argv.index("--uf") + 1].upper() if "--uf" in sys.argv else ""
-    uf = (dados.get("uf") or uf_arg or "").upper()[:2]
+    uf = (uf_arg or dados.get("uf") or "").upper()[:2]  # a UF do órgão (informada pela fila) prevalece sobre a lida na planilha
     postos = []
     for p in dados.get("postos") or []:
         if not p.get("funcao"):
             continue
-        p["uf"] = (p.get("uf") or uf).upper()[:2]
+        p["uf"] = (uf_arg or p.get("uf") or uf).upper()[:2]
         postos.append(p)
     u = d.get("usage", {})
     custo = round((u.get("input_tokens", 0) * (0.5 if u.get("input_tokens", 0) > 100_000 else 0.1) + u.get("output_tokens", 0) * (2.5 if u.get("input_tokens", 0) > 100_000 else 0.5)) / 1e6, 4)  # mesma tabela de extrair-itens.py
