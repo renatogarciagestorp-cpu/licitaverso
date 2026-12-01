@@ -311,6 +311,7 @@ main{min-width:0}
 .org.GOV-BR,.org.GOV-RJ,.org.g-GOV-UF{color:var(--warn);background:var(--warn-soft)}
 .org.g-TCE{color:var(--tcerj);background:var(--tcerj-soft)} .org.g-TCM{color:var(--tcmrj);background:var(--tcmrj-soft)} .org.g-PGE{color:var(--pgerj);background:var(--pgerj-soft)} .org.g-TJ{color:var(--tjrj);background:var(--tjrj-soft)}
 .filtros{gap:10px 14px}
+#lista .mais{display:block;margin:18px auto 8px;padding:10px 18px}
 .fsel{display:flex;align-items:center;gap:6px;font:600 11px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .fsel select{width:auto;min-width:150px;max-width:280px;font:500 13px/1.2 var(--f-sans,inherit);text-transform:none;letter-spacing:0;color:var(--ink);padding:7px 30px 7px 10px}
 .fclear{font:500 12px/1 var(--f-mono);background:none;border:0;color:var(--accent);cursor:pointer;text-decoration:underline;padding:4px}
@@ -732,9 +733,10 @@ TIPOS.forEach(t=>{$("tipo").add(new Option(t,t));$("f_tipo").add(new Option(t,t)
 TEMAS.filter(t=>t!=="Pessoal").forEach(t=>$("f_tema").add(new Option(t,t)));
 ORGAOS.forEach(o=>$("f_orgao").add(new Option(o,o)));
 
+const LIM_PAG=60;
 function base(){return S.docs.filter(d=>!S.nat||d._nat===S.nat)}
 function filtered(){
-  const q=norm(S.q);
+  const q=norm(S.q).split(/\s+/).filter(Boolean);
   return base().filter(d=>{const n=S.notes[d.id];
     if(S.only&&!S.only.has(d.id))return false;
     if(S.dos&&!((S.dossies[S.dos]||{}).itens||[]).includes(d.id))return false;
@@ -746,7 +748,7 @@ function filtered(){
     if(S.nf&&S.nf!=="any"&&!(n&&(n.marcas||[]).includes(S.nf)))return false;
     return (!S.orgao||d.orgao===S.orgao)&&(!S.tema||d.tema===S.tema)&&(!S.lei||d._leis.includes(S.lei))&&(!S.tipo||d.tipo===S.tipo)
     &&(!S.de||d.data>=S.de)&&(!S.ate||d.data<=S.ate)
-    &&(!q||norm([d.titulo,d.resumo,d.numero,d.relator,d.colegiado,d.entidade,(d.tags||[]).join(" "),d._leis.join(" "),n?n.texto:""].join(" ")).includes(q))})
+    &&(!q.length||(t=>q.every(w=>t.includes(w)))(n&&n.texto?d._txt+" "+norm(n.texto):d._txt))})
    .sort((a,b)=>S.ordem==="desc"?(b.data||"").localeCompare(a.data||""):(a.data||"").localeCompare(b.data||""));
 }
 function listButtons(el,rows,cur,set){
@@ -802,8 +804,12 @@ function render(){
   if(!list.length){L.innerHTML=`<div class="empty">Nenhum registro com esses filtros. ${S.nat==="legislacao"?"A legislação entra pela coleta (normas da CGU, por exemplo) ou pela captação manual.":"Tente outro tema ou limpe os filtros."}</div>`;return}
   if(S.view==="comparar"){renderComparar(list,L);return}
   if(S.view==="painel"){renderPainel(list,L);return}
+  // volta às primeiras 60 só quando o recorte muda (favoritar, anotar ou abrir relacionadas mantém o que já foi aberto)
+  const chave=[S.q,S.nat,S.orgao,S.tema,S.lei,S.tipo,S.de,S.ate,S.ordem,S.nf,S.esf,S.grupo,S.uf,S.art,S.dos,S.only?S.only.size:0].join("|");
+  if(chave!==S._chave||!S.lim){S._chave=chave;S.lim=LIM_PAG}
+  if(S._alvo){const i=list.findIndex(d=>d.id===S._alvo);if(i>=S.lim)S.lim=i+20;S._alvo=null}
   let cur="";
-  list.forEach(d=>{
+  list.slice(0,S.lim).forEach(d=>{
     const m=d.data?mes(d.data):"Sem data";
     if(m!==cur){cur=m;const h=document.createElement("h2");h.className="month";h.textContent=m;L.appendChild(h)}
     const el=document.createElement("article");el.className="item";el.id="it-"+d.id;
@@ -825,6 +831,8 @@ function render(){
       ${S.canEdit?`<button class="del" type="button" data-edit="${esc(d.id)}">editar</button><button class="del" type="button" data-id="${esc(d.id)}">remover</button>`:""}</div>
       ${S.rel[d.id]?`<div class="rel" id="rel-${esc(d.id)}">${relHtml(d)}</div>`:""}</div>`;
     L.appendChild(el)});
+  if(list.length>S.lim){const b=document.createElement("button");b.type="button";b.className="ghost mais";const r=list.length-S.lim;
+    b.textContent=`Mostrar mais ${Math.min(LIM_PAG,r)} de ${r} restantes`;b.onclick=()=>{S.lim+=LIM_PAG;const y=scrollY;render();scrollTo(0,y)};L.appendChild(b)}
   L.querySelectorAll("[data-note]").forEach(b=>b.onclick=()=>abrirNota(b.dataset.note));
   L.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>alternarMarca(b.dataset.fav,"fav"));
   ligarCitar(L);
@@ -834,7 +842,7 @@ function render(){
   L.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editarItem(b.dataset.edit));
   L.querySelectorAll(".del[data-id]").forEach(b=>b.onclick=async()=>{if(b.dataset.armed){await S.col.doc(b.dataset.id).delete().catch(()=>{});}else{b.dataset.armed=1;b.textContent="confirmar remoção"}});
 }
-$("q").oninput=e=>{S.q=e.target.value;render()};
+let qTimer;$("q").oninput=e=>{clearTimeout(qTimer);const v=e.target.value;qTimer=setTimeout(()=>{if(v!==S.q){S.q=v;render()}},180)};
 /* ===== Alertas por e-mail (tabela alertas_biblioteca; envio diário pela função avisos) ===== */
 const AL={sb:null,uid:null,lista:[]};
 function filtrosAlerta(){return {tema:S.tema||null,orgao:S.orgao||null,grupo:S.orgao?null:(S.grupo||null),uf:S.uf||null,termo:(S.q||"").trim()||null,natureza:S.nat||null}}
@@ -912,6 +920,7 @@ function mostrarSintese(r){
   o.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>irPara(b.dataset.go));
 }
 function irPara(id){
+  S._alvo=id;
   if(S.view!=="lista"){S.view="lista"}
   if(!filtered().some(d=>d.id===id)){S.only=new Set([id])}
   render();const el=document.getElementById("it-"+id);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1700)}
@@ -1283,7 +1292,7 @@ function exportarMd(){
   if(S.canEdit)$("addBox").hidden=false;
   S.col=db.collection("decisoes");
   S.col.onSnapshot(snap=>{
-    S.docs=snap.docs.map(d=>{const x={id:d.id,...d.data()};x._leis=leisDe(x);x._nat=natOf(x);x._arts=artigosDe(x);return x});
+    S.docs=snap.docs.map(d=>{const x={id:d.id,...d.data()};x._leis=leisDe(x);x._nat=natOf(x);x._arts=artigosDe(x);x._txt=norm([x.titulo,x.resumo,x.numero,x.relator,x.colegiado,x.entidade,x.orgao,x.tema,x.tipo,(x.tags||[]).join(" "),x._leis.join(" ")].join(" "));return x});
     S.byId=new Map(S.docs.map(d=>[d.id,d]));
     const last=S.docs.map(d=>d.capturado_em||"").sort().pop();
     $("stamp").innerHTML=`${S.docs.length} registros<br>Última captação: ${last?new Date(last).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}):"—"}`;
