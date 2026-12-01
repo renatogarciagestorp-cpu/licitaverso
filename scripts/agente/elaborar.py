@@ -132,8 +132,8 @@ VARIANTES = {
                    "Eventos não alocados à contratada e reequilíbrio (art. 81)", "Acompanhamento"]},
     ("edital", "lei-13019"): {"nome": "Edital de Chamamento Público",
         "base": "art. 24 da Lei nº 13.019/2014 (edital de chamamento público, sem anexos: o plano de trabalho orientativo, a minuta do termo e as declarações são juntados pelo órgão) e o decreto regulamentador do ente",
-        "secoes": ["Preâmbulo (ente, tipo de parceria: termo de colaboração ou de fomento, e base legal)", "Objeto da parceria e programação orçamentária (art. 24, § 1º, I)",
-                   "Objetivos, metas e público atendido", "Datas, prazos, condições, local e forma de apresentação das propostas (art. 24, § 1º, III)",
+        "secoes": ["Preâmbulo (ente, tipo de parceria: termo de colaboração ou de fomento, e base legal)", "Objeto da parceria e programação orçamentária (art. 24, § 1º, I e III)",
+                   "Objetivos, metas e público atendido", "Datas, prazos, condições, local e forma de apresentação das propostas (art. 24, § 1º, IV)",
                    "Condições de participação e vedações (arts. 33, 34 e 39)", "Comissão de seleção (art. 27)",
                    "Critérios de seleção e julgamento, metodologia de pontuação e peso de cada critério (art. 24, § 1º, V)",
                    "Valor de referência ou teto e contrapartida (art. 24, § 1º, VI, e art. 35, § 1º)", "Fases: seleção, recursos, homologação e celebração",
@@ -187,6 +187,22 @@ def cfg(doc, respostas=None):
     return {**DOCS[doc], **VARIANTES.get((doc, regime), {}), "regime": regime}
 
 
+DIVERGENCIA = ("quando um documento do processo e as respostas do questionário divergirem, escreva, no próprio trecho em que a "
+               "informação aparece, a lacuna [PREENCHER: confirmar <o quê> — documento diz <A>, questionário diz <B>] (ela é perguntada ao "
+               "requisitante antes do download e a resposta entra no texto); não registre a divergência só nas pendências")
+
+
+def bloco_ins_federais(respostas):
+    """Instruções normativas federais (SEGES) só são obrigatórias para órgão federal ou para o ente que declara adotá-las."""
+    n = str((respostas or {}).get("normas") or "")
+    if not n or n.startswith("Órgão federal") or n.startswith("Adota"):
+        return ""
+    ref = (str((respostas or {}).get("normas_ref") or "").strip() if n.startswith("Regulamento") else "") or "o regulamento do ente"
+    return ("INSTRUÇÕES NORMATIVAS FEDERAIS: o órgão informou que não é federal e não declarou adotar as instruções normativas da SEGES; não as "
+            f"cite como obrigatórias (IN 77/2022, IN 82/2025, IN 05/2017, IN 98/2022 e outras): remeta a {ref} ou, se o dispositivo não "
+            "for conhecido, use [PREENCHER: dispositivo do regulamento do ente]; a IN 05/2017 só pode ser citada como referência técnica.\n\n")
+
+
 def bloco_regime(regime, tem_normas):
     if regime == "lei-13303":
         return ("REGIME JURÍDICO: empresa pública ou sociedade de economia mista. Aplicam-se a Lei nº 13.303/2016 e o regulamento interno de "
@@ -210,14 +226,14 @@ def bloco_regime(regime, tem_normas):
             + ("A regulamentação do ente foi enviada (abaixo): siga-a e cite-a quando ela detalhar a lei. " if tem_normas else "") + "\n\n")
 CAMPOS_ROTULO = {
     "envio_propostas": "Forma de envio das propostas", "contato": "Canal para esclarecimentos, impugnações e recursos",
-    "osc": "Organização da sociedade civil (nome, CNPJ e responsável)", "atividades": "Atividades e forma de execução", "indicadores": "Parâmetros e indicadores de aferição das metas", "publico": "Público-alvo", "despesas": "Previsão de receitas e despesas", "cronograma": "Cronograma de execução e desembolso", "contrapartida": "Contrapartida", "bens": "Bens permanentes a comprar com recursos da parceria", "mao_obra": "Há mão de obra com dedicação exclusiva", "pesquisa_fontes": "Fontes da pesquisa de preços", "pesquisa_metodo": "Método do valor de referência", "memoria": "Memória de cálculo das quantidades", "rateio": "Critério de rateio dos custos indiretos", "implantacao": "Período de implantação", "visitas": "Frequência das visitas técnicas", "acessibilidade": "Medidas de acessibilidade", "inicio": "Início da execução", "horario": "Horário da prestação dos serviços", "vistoria": "Vistoria prévia", "srp": "Registro de preços", "me_epp": "Participação de ME/EPP", "garantia_contratual": "Garantia contratual", "subcontratacao": "Subcontratação", "consorcio": "Consórcio", "pagamento_prazo": "Prazo de pagamento", "execucao": "Como o serviço será executado", "cct": "Convenção ou acordo coletivo de referência", "conta_vinculada": "Proteção das verbas trabalhistas", "uniformes": "Peças do uniforme", "custos_minimos": "Custos mínimos da convenção coletiva (salário, auxílio-alimentação e benefícios)", "parcelas_relevantes": "Parcelas de maior relevância (qualificação técnica)", "regime_exec": "Regime de execução", "data_orcamento": "Data do orçamento estimado", "relatorio_periodicidade": "Periodicidade do relatório de execução da organização",
+    "osc": "Organização da sociedade civil (nome, CNPJ e responsável)", "atividades": "Atividades e forma de execução", "indicadores": "Parâmetros e indicadores de aferição das metas", "publico": "Público-alvo", "despesas": "Previsão de receitas e despesas", "cronograma": "Cronograma de execução e desembolso", "contrapartida": "Contrapartida", "bens": "Bens permanentes a comprar com recursos da parceria", "mao_obra": "Há mão de obra com dedicação exclusiva", "pesquisa_fontes": "Fontes da pesquisa de preços", "pesquisa_metodo": "Método do valor de referência", "memoria": "Memória de cálculo das quantidades", "rateio": "Critério de rateio dos custos indiretos", "implantacao": "Período de implantação", "visitas": "Frequência das visitas técnicas", "acessibilidade": "Medidas de acessibilidade", "inicio": "Início da execução", "horario": "Horário da prestação dos serviços", "vistoria": "Vistoria prévia", "srp": "Registro de preços", "garantia_contratual": "Garantia contratual", "subcontratacao": "Subcontratação", "consorcio": "Consórcio", "pagamento_prazo": "Prazo de pagamento", "cct": "Convenção ou acordo coletivo de referência", "conta_vinculada": "Proteção das verbas trabalhistas", "uniformes": "Peças do uniforme", "custos_minimos": "Custos mínimos da convenção coletiva (salário, auxílio-alimentação e benefícios)", "parcelas_relevantes": "Parcelas de maior relevância (qualificação técnica)", "relatorio_periodicidade": "Periodicidade do relatório de execução da organização",
     "tipo_parceria": "Tipo de parceria (escolha do requisitante)", "metas": "Objetivos, metas e público atendido", "modo_disputa": "Modo de disputa (escolha do requisitante)", "registro_precos": "Registro de preços (escolha do requisitante)", "me_epp": "Participação de ME e EPP (escolha do requisitante)", "criterios_selecao": "Critérios de seleção e pontuação", "agente": "Agente de contratação, pregoeiro ou comissão", "hipotese": "Hipótese legal da contratação direta (escolha do requisitante)", "hipotese_detalhe": "Por que a situação se enquadra na hipótese", "contratado": "Fornecedor ou organização escolhida", "motivo_escolha": "Razão da escolha do contratado", "justificativa_preco": "Como o preço foi verificado", "fase": "Fases a mapear", "riscos_conhecidos": "Riscos ou problemas já conhecidos", "matriz": "Incluir matriz de alocação de riscos (art. 22)", "equipe": "Equipe de planejamento", "garantia": "Garantia da contratação (escolha do requisitante)",
-    "orgao": "Órgão ou entidade", "uf": "UF e município", "unidade": "Unidade requisitante", "natureza": "Natureza do objeto / solução indicada",
+    "orgao": "Órgão ou entidade", "processo": "Número do processo administrativo", "uf": "UF e município", "unidade": "Unidade requisitante", "natureza": "Natureza do objeto / solução indicada",
     "objeto": "Objeto", "necessidade": "Necessidade", "pca": "Plano de contratações anual", "requisitos": "Requisitos",
     "quantidades": "Quantidades e memória de cálculo", "mercado": "Levantamento de mercado", "valor": "Valor estimado informado pelo requisitante",
     "solucao": "Solução", "parcelamento": "Parcelamento (escolha do requisitante)", "resultados": "Resultados pretendidos", "providencias": "Providências prévias",
     "correlatas": "Contratações correlatas", "ambiental": "Impactos ambientais", "conclusao": "Conclusão do requisitante",
-    "definicao": "Definição do objeto", "fundamentacao": "Fundamentação (ETP)", "execucao": "Modelo de execução",
+    "definicao": "Definição do objeto", "fundamentacao": "Fundamentação (ETP)", "execucao": "Como o objeto será executado (modelo de execução)",
     "gestao": "Modelo de gestão e fiscalização", "medicao": "Medição e pagamento", "selecao": "Forma de seleção do fornecedor (escolha do requisitante)",
     "orcamento": "Orçamento", "levantamentos": "Levantamentos e estudos", "solucoes": "Soluções técnicas", "servicos": "Serviços e materiais",
     "metodos": "Métodos construtivos", "plano_obra": "Plano da obra",
@@ -279,7 +295,7 @@ def jurisprudencia_do_estado(uf, consulta, n=6):
 
 
 CHAVES_INTERNAS = {"entrega", "modelo_arquivo", "modelo_nome", "logo_arquivo", "logo_nome", "precos_pdfs", "precos_links", "precos_manual", "precos_sem",
-                   "rodape", "rodape_incluir", "elab_nome", "elab_cargo", "elab_matricula", "resp_nome", "resp_cargo", "resp_matricula", "pca_ref", "pesquisa_precos_id", "regime", "plano", "plano_nome", "base_tr", "base_tr_nome", "base_etp", "base_etp_nome", "base_riscos", "base_riscos_nome", "base_tr_motivo", "base_etp_motivo", "base_riscos_motivo", "base_planilha", "base_planilha_nome", "base_planilha_mo", "base_planilha_mo_nome", "base_orcamento", "base_orcamento_nome", "base_outros", "base_outros_nome"} | {k + "_paginas" for k in ("plano", "base_tr", "base_etp", "base_riscos", "base_planilha", "base_planilha_mo", "base_orcamento", "base_outros")}
+                   "rodape", "rodape_incluir", "pre_rodadas", "lacunas", "elab_nome", "elab_cargo", "elab_matricula", "resp_nome", "resp_cargo", "resp_matricula", "pca_ref", "pesquisa_precos_id", "regime", "plano", "plano_nome", "base_tr", "base_tr_nome", "base_etp", "base_etp_nome", "base_riscos", "base_riscos_nome", "base_tr_motivo", "base_etp_motivo", "base_riscos_motivo", "base_planilha", "base_planilha_nome", "base_planilha_mo", "base_planilha_mo_nome", "base_orcamento", "base_orcamento_nome", "base_outros", "base_outros_nome"} | {k + "_paginas" for k in ("plano", "base_tr", "base_etp", "base_riscos", "base_planilha", "base_planilha_mo", "base_orcamento", "base_outros")}
 
 
 def texto_de_link(url):
@@ -363,6 +379,7 @@ def montar_pedido(doc, respostas, pesquisa=None, precos_assinante="", padrao=Fal
     bloco_juris = "\n".join(f"- [{j['id']}] {j.get('orgao','')} {j.get('numero','')} ({j.get('data','')[:4]}): {(j.get('tese') or j.get('titulo') or '')[:500]}" for j in juris) or "(nenhuma)"
     system = (
         bloco_regime(d["regime"], bool(an.NORMAS_LOCAIS)) +
+        (bloco_ins_federais(respostas) if d["regime"] == "lei-14133" and doc in ("tr", "projeto_basico", "edital") else "") +
         f"Você é especialista em planejamento de contratações públicas e redige o {d['nome']} conforme o {d['base']}. "
         "Escreva em linguagem técnica de documento oficial, com rigor jurídico, na voz da própria unidade que assina o documento: "
         "use preferencialmente a forma impessoal (voz passiva sintética: \"informa-se\", \"verifica-se\", \"constatou-se\", "
@@ -380,7 +397,7 @@ def montar_pedido(doc, respostas, pesquisa=None, precos_assinante="", padrao=Fal
         "se não houver nenhuma, diga isso no texto e indique o valor de referência mais próximo encontrado); os valores citados no texto do "
         "levantamento de mercado DEVEM estar também nos quadros (tco e itens) com o mesmo valor unitário e a fonte [C#]/[P#]; registre em "
         "pendencias só os dados do órgão que ficaram em branco; não deixe dúvidas, ressalvas ou "
-        "pedidos de confirmação no texto nem nas pendências; (3) cite os dispositivos legais corretos e vigentes, "
+        "pedidos de confirmação no texto nem nas pendências, com UMA exceção: " + DIVERGENCIA + "; (3) cite os dispositivos legais corretos e vigentes, "
         "usando o texto oficial fornecido; (4) siga o roteiro de verificação fornecido para que o documento atenda a cada item; "
         "antes de usar [PREENCHER], procure a informação nas respostas, no plano de trabalho, nas normas enviadas e na pesquisa: "
         "só deixe em branco o que nenhuma fonte informa (o requisitante será perguntado antes de o documento ser liberado); "
@@ -412,11 +429,10 @@ def montar_pedido(doc, respostas, pesquisa=None, precos_assinante="", padrao=Fal
            "fonte de cada componente, e indique a solução de menor custo total que atenda aos requisitos, justificando também os aspectos "
            "qualitativos; a estimativa do valor é preliminar (art. 18, § 1º, VI), dependente da pesquisa de preços do art. 23; " if doc == "etp" else
            "se o requisitante não informou o valor, apresente os dados do PNCP como referência preliminar, em mapa resumido, registrando "
-           "que o valor estimado deve vir da pesquisa de preços formal " + ("do art. 23 da Lei 14.133/2021" if d["regime"] == "lei-14133" else "prevista no RILC" if d["regime"] == "lei-13303" else "da parceria") + " ([PREENCHER] no valor final); ")
+           "que o valor estimado deve vir da pesquisa de preços formal " + ("do art. 23 da Lei 14.133/2021" if d["regime"] == "lei-14133" else "prevista no RILC" if d["regime"] == "lei-13303" else "da parceria") + " (no valor final escreva [PREENCHER: valor estimado total: informe o valor total em R$ e por extenso], que é perguntado ao requisitante, sem deixar a frase incompleta); ")
         + (f"(10) siga o modelo padrão descrito a seguir e entregue com a ferramenta entregar_documento"
            + ("; o modelo é padrão: ajuste cada cláusula à contratação concreta a partir dos documentos do processo enviados (ETP, matriz "
-              "de riscos, pesquisa de preços, DFD), que prevalecem sobre as escolhas padrão; divergência entre documento e questionário vai "
-              "para as pendências" if BASES_TXT else "") + f".\n{MODELOS[padrao].INSTRUCOES}" if padrao else
+              "de riscos, pesquisa de preços, DFD), que prevalecem sobre as escolhas padrão; " + DIVERGENCIA if BASES_TXT else "") + f".\n{MODELOS[padrao].INSTRUCOES}" if padrao else
            "(10) use como base o MODELO-BASE enviado, já revisado juridicamente: mantenha a estrutura, a numeração, as seções e as cláusulas, sem "
            "acrescentar anexos; adapte ao caso e ao decreto do ente (prazos, fatores e pesos de julgamento, impedimentos, limites de aditivo, vigência, "
            "prestação de contas), sempre citando o dispositivo do decreto; detalhe o objeto, as metas e os critérios de pontuação com níveis "
@@ -428,7 +444,9 @@ def montar_pedido(doc, respostas, pesquisa=None, precos_assinante="", padrao=Fal
               "metas da Tabela 2 = metas dos indicadores e do cronograma físico), traga para cada seção os elementos e formulários que o "
               "decreto do ente exigir, e não reintroduza falhas comuns: critérios de julgamento do chamamento dentro do plano (são do "
               "edital), objetivo de \"realizar o chamamento\", metas sem quantidade (\"de acordo com a demanda\"), atendimentos tratados "
-              "como percentual da população, custos indiretos como percentual fixo do total (art. 45, I), parcelas que não somam o "
+              "como percentual da população, taxa de administração, de gerência ou similar (vedada pelo art. 45, I), custos indiretos sem "
+              "memória de cálculo nem critério de rateio (o art. 46, III admite custos indiretos em qualquer proporção do valor da "
+              "parceria, inclusive expressos em percentual, desde que demonstrados), parcelas que não somam o "
               "total, aplicação em poupança no lugar da conta específica do art. 51, texto ou tabelas repetidos; tire da planilha de custos "
               "o resumo das despesas por natureza, a memória de cálculo das quantidades (ligada às metas), o critério de rateio dos custos "
               "indiretos e as fontes e o método da pesquisa de preços; não copie para o plano a remuneração, o CBO e os encargos de cada "
@@ -447,12 +465,16 @@ def montar_pedido(doc, respostas, pesquisa=None, precos_assinante="", padrao=Fal
               "as exigências de qualificação técnica proporcionais ao objeto, a garantia, a subcontratação e o tratamento dos riscos (cada "
               "risco relevante da matriz com sua medida no modelo de execução, na fiscalização, nas garantias ou nas sanções); quando o "
               "documento do processo e o modelo-base divergirem, siga o documento, sem contrariar a lei; quando o documento e as respostas "
-              "do questionário divergirem, siga o documento e registre a divergência nas pendências para o requisitante confirmar; retire "
+              "do questionário divergirem, " + DIVERGENCIA + "; retire "
               "cláusulas do modelo que não se apliquem ao objeto e acrescente as que o caso exigir; não deixe [PREENCHER] para o que os "
               "documentos informam" if doc in ("tr", "projeto_basico") else "")
-           + ("; no projeto básico: mantenha o regime de execução, a medição por etapas do cronograma físico-financeiro, a garantia "
-              "adicional do art. 59, § 5º, o registro no CREA ou no CAU e as parcelas de maior relevância (até 4% do valor cada, art. 67, "
-              "§ 1º), e não exija quantitativo acima de 50% dessas parcelas (art. 67, § 2º)" if doc == "projeto_basico" else "")
+           + ("; no projeto básico: mantenha o regime de execução, "
+              + ("a medição pelas quantidades efetivamente executadas, aplicados os preços unitários (empreitada por preço unitário: "
+                 "não use medição por etapa do cronograma)" if "unitário" in str(respostas.get("regime_exec") or "").lower() else
+                 "a medição por etapas do cronograma físico-financeiro")
+              + ", a garantia adicional do art. 59, § 5º, o registro no CREA ou no CAU e as parcelas de maior relevância (cada uma de "
+              "valor individual igual ou superior a 4% do valor total estimado da contratação, art. 67, § 1º), e não exija quantitativo "
+              "acima de 50% dessas parcelas (art. 67, § 2º); obra e reforma não admitem pregão (art. 29, parágrafo único)" if doc == "projeto_basico" else "")
            + ". Entregue com a ferramenta entregar_documento." if modelo_base(doc, respostas) else
            f"(10) produza as seções na ordem: {'; '.join(d['secoes'])}. Entregue com a ferramenta entregar_documento.")
     )
@@ -470,7 +492,7 @@ def montar_pedido(doc, respostas, pesquisa=None, precos_assinante="", padrao=Fal
                      " no edital e na minuta: a estrutura do edital é padrão, mas as condições vêm destes documentos; reproduza as do TR ou do "
                      "Projeto Básico (objeto, itens, execução, medição, pagamento, garantia, habilitação, sanções) sem contradizê-las, use as "
                      "planilhas e o orçamento como anexos e para os critérios de aceitabilidade, e leve a matriz de riscos para a minuta; "
-                     "divergência entre esses documentos vai para as pendências")
+                     "divergência entre esses documentos ou com o questionário: " + DIVERGENCIA)
                   + f"; não deixe [PREENCHER] para o que ele informa):\n{txt}\n"
                   for rot, txt in BASES_TXT)
         + "".join(f"\n{n} DISPENSADO pelo requisitante. Motivo: {respostas.get(k + '_motivo', '')}\n"
@@ -648,10 +670,28 @@ def numerar_lacunas(docj):
     return {**docj, **corpo}
 
 
+# lacuna de divergência documento × questionário ou de confirmação: sempre perguntada, nunca trocada pelo texto de preço
+CONFIRMAR = re.compile(r"^\s*confirm", re.I)
+# lacuna logo depois de "é de", "R$", "em"...: a frase pede um número; o texto automático de preço não cabe e o valor é perguntado
+PEDE_NUMERO = re.compile(r"(\b(?:é|será|de|em|totaliza|totalizando|corresponde a)|R\$|:)\s*$", re.I)
+MAX_PERGUNTAS = 60  # por rodada; o que passar disso é perguntado na rodada seguinte (fase "completar")
+
+
+def chave_lacuna(lacuna):
+    """Chave curta da lacuna (#n) usada nas respostas do assinante; registros antigos usam o texto inteiro."""
+    m = re.match(r"\[PREENCHER#(\d+)", str(lacuna or ""))
+    return f"#{m.group(1)}" if m else str(lacuna or "")
+
+
+def _palavras(t):
+    return set(re.findall(r"[a-zà-ú]{4,}", str(t or "").lower()))
+
+
 def lacunas_do_documento(docj, sem_info=""):
     """Lacunas que precisam ser perguntadas ao assinante, com o trecho do documento em que aparecem.
-    Valores e preços nunca são perguntados: são trabalho da pesquisa de mercado do agente."""
-    base = set(re.findall(r"[a-zà-ú]{4,}", (sem_info or "").lower()))
+    Preços que o agente apura na pesquisa de mercado não são perguntados (viram o texto padrão), salvo quando a frase pede o
+    número (ex.: "é de [PREENCHER]") ou quando a lacuna é de confirmação de divergência."""
+    base = _palavras(sem_info)
     saida, auto = [], {}
     corpo = {k: v for k, v in docj.items() if k not in ("pendencias", "jurisprudencia_ids")}
     for caminho, t in com_caminho(corpo):
@@ -659,31 +699,81 @@ def lacunas_do_documento(docj, sem_info=""):
             alvo, desc = m.group(0), m.group(1).strip()
             antes, depois = t[max(0, m.start() - 200):m.start()], t[m.end():m.end() + 140]
             antes = re.sub(r"\[PREENCHER[^\]]*\]", "___", antes); depois = re.sub(r"\[PREENCHER[^\]]*\]", "___", depois)
-            # o agente marca as lacunas de dinheiro com "preço:"; sem a marca, só se a descrição for claramente de valor monetário
-            if re.match(r"pre[cç]o\s*:", desc, re.I) or VALOR.search(desc) or (not desc and (VALOR.search(antes[-60:]) or VALOR.search(depois[:40]))):
-                auto[alvo] = TEXTO_VALOR
+            confirmar = bool(CONFIRMAR.match(desc))
+            valor = bool(re.match(r"pre[cç]o\s*:", desc, re.I) or VALOR.search(desc) or (not desc and (VALOR.search(antes[-60:]) or VALOR.search(depois[:40]))))
+            if valor and not confirmar and not PEDE_NUMERO.search(antes):
+                auto[alvo] = TEXTO_VALOR  # o agente marca as lacunas de dinheiro com "preço:"; o texto padrão encaixa na frase
                 continue
-            palavras = set(re.findall(r"[a-zà-ú]{4,}", desc.lower()))
-            if palavras and base and len(palavras & base) / len(palavras) >= 0.5:
+            palavras = _palavras(desc)
+            if not confirmar and palavras and base and len(palavras & base) / len(palavras) >= 0.5:
                 continue
             o_que, _, motivo = desc.partition("—")
             secao = next((NOMES_SECAO[c] for c in caminho if isinstance(c, str) and c in NOMES_SECAO), "Documento")
             trecho = ("…" if m.start() > 200 else "") + antes.lstrip() + " ____ " + depois.rstrip() + ("…" if len(t) - m.end() > 140 else "")
-            saida.append({"lacuna": alvo, "tema": (o_que.strip() or secao)[:80], "secao": secao,
-                          "pergunta": ("Preciso que você informe: " + o_que.strip().rstrip(".") + ".") if o_que.strip() else "Que informação completa o trecho abaixo?",
-                          "por_que": motivo.strip() or f"Esse dado entra na seção “{secao}” e, sem ele, o trecho fica incompleto no documento oficial.",
-                          "trecho": re.sub(r"\s+", " ", trecho)[:420]})
+            o_que = o_que.strip()
+            if confirmar:
+                assunto = re.sub(r"^\s*confirm(ar|e)\s*(o|a|os|as)?\s*", "", o_que, flags=re.I).strip() or "a informação"
+                pergunta = (f"Os documentos do processo e o questionário divergem sobre {assunto}"
+                            + (f" ({motivo.strip().rstrip('.')})" if motivo.strip() else "") + ". Qual informação deve constar do documento?")
+                por_que = "O documento só é liberado depois da sua confirmação; a resposta entra no texto, no lugar indicado."
+            else:
+                pergunta = ("Preciso que você informe: " + o_que.rstrip(".") + ".") if o_que else "Que informação completa o trecho abaixo?"
+                por_que = motivo.strip() or f"Esse dado entra na seção “{secao}” e, sem ele, o trecho fica incompleto no documento oficial."
+            saida.append({"lacuna": alvo, "chave": chave_lacuna(alvo), "tema": (("Divergência: " if confirmar else "") + (o_que or secao))[:80],
+                          "secao": secao, "pergunta": pergunta, "por_que": por_que, "trecho": re.sub(r"\s+", " ", trecho)[:420]})
     return saida, auto
 
 
-def aplicar_lacunas(docj, respostas_lacunas):
-    """Preenche as lacunas com as respostas do assinante (sem custo de API) e refaz a lista de pendências."""
-    preenchidas = {k: v.strip() for k, v in (respostas_lacunas or {}).items() if str(v or "").strip()}
+def pendencias_soltas(docj):
+    """Pendências que o modelo registrou e que não correspondem a nenhuma lacuna do texto (ex.: divergência registrada só na lista):
+    viram perguntas ao assinante antes do download."""
+    descs = [_palavras(m.group(1)) for t in textos({k: v for k, v in docj.items() if k not in ("pendencias", "jurisprudencia_ids")})
+             for m in re.finditer(r"\[PREENCHER(?:#\d+)?:?\s*([^\]]*)\]", t)]
+    soltas = []
+    for p_ in docj.get("pendencias") or []:
+        p_ = str(p_ or "").strip()
+        w = _palavras(p_)
+        if not p_ or any(w and d and len(w & d) / len(w) >= 0.5 for d in descs) or p_ in soltas:
+            continue
+        soltas.append(p_)
+    return soltas
+
+
+def perguntas_das_pendencias(pend):
+    return [{"lacuna": f"P#{i}", "chave": f"P#{i}", "tema": "Pendência do documento", "secao": "Pendências",
+             "pergunta": f"O documento registrou este ponto para você completar ou confirmar: {p_.rstrip('.')}. Qual é a informação correta?",
+             "por_que": "As pendências são resolvidas antes do download; a sua resposta fica registrada junto ao ponto na lista de pendências, "
+                        "para o ajuste no texto.", "trecho": ""} for i, p_ in enumerate(pend)]
+
+
+def preencher_lacunas(docj, respostas_lacunas):
+    """Põe no texto as respostas do assinante. Chaves "#n" (lacuna numerada), "P#n" (pendência sem lacuna) ou, nos registros
+    antigos, o texto inteiro da lacuna."""
+    preenchidas = {str(k): str(v).strip() for k, v in (respostas_lacunas or {}).items() if str(v or "").strip()}
     def f(t):
         for k, v in preenchidas.items():
-            t = t.replace(k, v)
+            m = re.fullmatch(r"#(\d+)", k)
+            if m:
+                t = re.sub(r"\[PREENCHER#" + m.group(1) + r"(?::[^\]]*)?\]", lambda _m: v, t)
+            elif not k.startswith("P#"):
+                t = t.replace(k, v)
         return t
-    docj = trocar_textos(docj, f)
+    corpo = trocar_textos({k: v for k, v in docj.items() if k not in ("pendencias", "jurisprudencia_ids")}, f)
+    pend = [str(x) for x in (docj.get("pendencias") or [])]
+    for k, v in preenchidas.items():
+        m = re.fullmatch(r"P#(\d+)", k)
+        if m and int(m.group(1)) < len(pend) and "— informado:" not in pend[int(m.group(1))]:
+            pend[int(m.group(1))] = f"{pend[int(m.group(1))].rstrip('.')} — informado: {v}"
+    return {**docj, **corpo, "pendencias": pend}
+
+
+def aplicar_lacunas(docj, respostas_lacunas):
+    """Preenche as lacunas com as respostas do assinante (sem custo de API) e refaz a lista de pendências: as pendências do
+    documento que não são lacunas do texto continuam na lista, seguidas das lacunas que ficaram sem resposta."""
+    soltas = set(pendencias_soltas(docj))  # antes de preencher: as pendências que espelham lacunas saem da lista
+    manter = [i for i, x in enumerate(docj.get("pendencias") or []) if str(x or "").strip() in soltas]
+    docj = preencher_lacunas(docj, respostas_lacunas)
+    pend = docj["pendencias"]
     docj = trocar_textos(docj, lambda t: re.sub(r"\[PREENCHER#\d+:?\s*", "[PREENCHER: ", t))
     docj = trocar_textos(docj, lambda t: t.replace("[PREENCHER: ]", "[PREENCHER]"))
     restantes = []
@@ -691,8 +781,29 @@ def aplicar_lacunas(docj, respostas_lacunas):
         for m in LACUNA.finditer(t):
             if m.group(1).strip() and m.group(1).strip() not in restantes:
                 restantes.append(m.group(1).strip())
-    docj["pendencias"] = restantes
+    vistas = []
+    for i in manter:
+        if pend[i] not in vistas:
+            vistas.append(pend[i])
+    docj["pendencias"] = vistas + [r for r in restantes if r not in vistas]
     return docj
+
+
+def respostas_de_lacunas(respostas):
+    """Respostas do assinante às lacunas; JSON ilegível é erro explícito (antes, as respostas se perdiam em silêncio)."""
+    bruto = respostas.get("lacunas") or "{}"
+    try:
+        lac = json.loads(bruto)
+    except ValueError as e:
+        sys.exit(f"As respostas às lacunas estão ilegíveis (JSON inválido, {len(bruto)} caracteres: {e}); nada foi preenchido.")
+    if not isinstance(lac, dict):
+        sys.exit("As respostas às lacunas estão em formato inesperado; nada foi preenchido.")
+    return lac
+
+
+def ja_perguntadas(lac):
+    """Chaves (#n, P#n) já respondidas, inclusive as marcadas como "não tenho" (resposta vazia)."""
+    return {chave_lacuna(k) if str(k).startswith("[PREENCHER#") else str(k) for k in (lac or {})}
 
 
 FERRAMENTA_DUVIDAS = {
@@ -934,7 +1045,8 @@ def gerar_docx(doc, docj, respostas, juris, conferencia, saida, pesquisa=None, m
     if docj.get("pendencias"):
         w.add_page_break()
         par("PENDÊNCIAS PARA COMPLETAR (retire esta página antes de juntar ao processo)", negrito=True, centro=True)
-        par("Estes são os pontos que você informou não ter no momento da elaboração. Eles estão destacados em amarelo no texto.", tam=10)
+        par("Estes são os pontos que ficaram para completar ou conferir: os que você informou não ter (destacados em amarelo no texto) "
+            "e os que o documento registrou para ajuste, com a sua resposta quando houver.", tam=10)
         for t in docj["pendencias"]:
             par("• " + t, recuo=False, tam=11)
     w.save(str(saida))
@@ -1003,6 +1115,7 @@ def main():
     ap.add_argument("--plano", help="texto do plano de trabalho (base do edital de chamamento)")
     ap.add_argument("--base", action="append", default=[], help='documento que baseia o edital: "ETP::caminho.txt" (repetível)')
     ap.add_argument("--docj", help="completar: documento já redigido (JSON); só preenche as lacunas, sem chamar a API")
+    ap.add_argument("--sem-perguntas", action="store_true", help="completar: entrega com as lacunas restantes destacadas, sem nova rodada de perguntas")
     a = ap.parse_args()
     pasta = pathlib.Path(a.pasta); pasta.mkdir(parents=True, exist_ok=True)
     respostas = {k: str(v) for k, v in json.loads(pathlib.Path(a.respostas).read_text(encoding="utf-8")).items()}
@@ -1040,11 +1153,20 @@ def main():
     M = MODELOS.get(padrao)
     if a.docj:  # fase "completar": o assinante respondeu às lacunas; nenhum custo de API
         docj = json.loads(pathlib.Path(a.docj).read_text(encoding="utf-8"))
-        try:
-            lac = json.loads(respostas.get("lacunas") or "{}")
-        except Exception:
-            lac = {}
+        lac = respostas_de_lacunas(respostas)
+        if not a.sem_perguntas:  # lacunas além do limite de uma rodada: nova rodada de perguntas, sem custo de API
+            soltas = set(pendencias_soltas(docj))
+            pend_q = [x for i, x in enumerate(perguntas_das_pendencias(docj.get("pendencias") or []))
+                      if str((docj.get("pendencias") or [])[i]).strip() in soltas]
+            docj = preencher_lacunas(docj, lac)
+            feitas = ja_perguntadas(lac)
+            novas, _ = lacunas_do_documento(docj, respostas.get("sem_info", ""))
+            novas = [x for x in novas + pend_q if x["chave"] not in feitas and x["lacuna"] not in feitas]
+            if novas:
+                aguardar(pasta, [{"id": f"l{i + 1}", "opcoes": [], **x} for i, x in enumerate(novas[:MAX_PERGUNTAS])], "completar", 0.0, docj)
+                return
         docj = aplicar_lacunas(docj, lac)
+        docj = {**docj, **{k: trocar_textos(v, impessoal) for k, v in docj.items() if k not in ("jurisprudencia_ids", "contratacao")}}
         pesquisa = json.loads((pathlib.Path(a.docj).parent / "pesquisa.json").read_text(encoding="utf-8")) if (pathlib.Path(a.docj).parent / "pesquisa.json").exists() else None
         print("ETAPA: word", flush=True)
         if padrao == "etp":
@@ -1153,8 +1275,13 @@ def main():
                     t = t.replace(k, v)
                 return t
             docj = trocar_textos(docj, trocar_auto)
+        # pendências que o modelo registrou fora do texto (ex.: divergência documento × questionário) também são perguntadas
+        soltas = pendencias_soltas(docj)
+        docj["pendencias"] = soltas
+        lac = lac + perguntas_das_pendencias(soltas)
         if lac:  # o texto já está pago; as lacunas são preenchidas com as respostas do assinante, sem novo custo
-            perguntas = [{"id": f"l{i + 1}", "opcoes": [], **x} for i, x in enumerate(lac[:60])]
+            # até MAX_PERGUNTAS por rodada; as demais são perguntadas na rodada seguinte (fase "completar")
+            perguntas = [{"id": f"l{i + 1}", "opcoes": [], **x} for i, x in enumerate(lac[:MAX_PERGUNTAS])]
             aguardar(pasta, perguntas, "completar", custo_usd, docj)
             return
     docj = aplicar_lacunas(docj, {})

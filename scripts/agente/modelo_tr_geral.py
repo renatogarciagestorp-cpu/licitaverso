@@ -19,7 +19,11 @@ O que NÃO se repete daquele TR (falhas encontradas):
 - exigência de certidões da Fazenda do Estado do órgão para todos os licitantes, em vez da Fazenda do domicílio ou sede
   (art. 68, III), e frase incompleta na fiscalização (5.1, "a").
 """
-import re
+import importlib.util, pathlib, re
+
+_spec_etp = importlib.util.spec_from_file_location("modelo_etp_limites", pathlib.Path(__file__).resolve().parent / "modelo_etp.py")
+_etp = importlib.util.module_from_spec(_spec_etp); _spec_etp.loader.exec_module(_etp)
+limite_exclusiva = _etp.limite_exclusiva  # art. 48, I, da LC 123/2006 (redação da LC 238/2026 a partir de 2027)
 
 LEI = {"lei-14133": "Lei nº 14.133, de 1º de abril de 2021", "lei-13303": "Lei nº 13.303, de 30 de junho de 2016"}
 
@@ -150,15 +154,15 @@ def termo(R, regime="lei-14133", norma=""):
     me = str(R.get("me_epp") or "")
     me_txt = []
     if me.startswith("Exclusiva"):
-        me_txt = ["A participação é exclusiva de microempresas e empresas de pequeno porte nos itens de valor até R$ 80.000,00 "
-                  "(LC nº 123/2006, art. 48, I)."]
+        me_txt = ["A participação é exclusiva de microempresas e empresas de pequeno porte nos itens de valor estimado até o limite do "
+                  f"art. 48, I, da LC nº 123/2006 ({limite_exclusiva()})."]
     elif me.startswith("Cota"):
         me_txt = (["Em cada item de bem divisível, até 25% (vinte e cinco por cento) do quantitativo fica reservado a microempresas "
                    "e empresas de pequeno porte, sem impedir sua participação na cota principal (LC nº 123/2006, art. 48, III).",
                    "Se a mesma empresa vencer a cota reservada e a principal, a cota reservada será contratada pelo menor dos dois preços.",
                    "As aquisições começarão pela cota reservada."] if compra else
                   ["[PREENCHER: a cota reservada da LC nº 123/2006, art. 48, III, vale só para aquisição de bens divisíveis; "
-                   "para serviço, escolha ampla participação ou participação exclusiva até R$ 80.000,00]"])
+                   "para serviço, escolha ampla participação ou participação exclusiva até o limite do art. 48, I]"])
     s("Descrição do objeto", [
         f"Objeto: {obj_m}, de acordo com as especificações, quantidades e condições deste Termo.",
         *tab,

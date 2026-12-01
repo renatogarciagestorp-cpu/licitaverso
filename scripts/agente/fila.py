@@ -502,7 +502,7 @@ def processar_geracao(a):
                         guardou = False
                         print(f"elaboração {aid}: rascunho não guardado ({type(e).__name__}); entregando com as lacunas destacadas")
                         rodar([sys.executable, str(RAIZ / "scripts/agente/elaborar.py"), "--doc", a["documento"], "--respostas", str(pasta / "respostas.json"),
-                               "--pasta", str(pasta / "saida"), "--docj", str(saida / "documento.json")] + [x for x in extra if x != "--docj"], timeout=900)
+                               "--pasta", str(pasta / "saida"), "--docj", str(saida / "documento.json"), "--sem-perguntas"] + [x for x in extra if x != "--docj"], timeout=900)
                         exe = {**json.loads((saida / "execucao.json").read_text(encoding="utf-8")), "custo_usd": exe.get("custo_usd")}
             if exe.get("aguardando"):
                 perguntas = json.loads((saida / "perguntas.json").read_text(encoding="utf-8"))

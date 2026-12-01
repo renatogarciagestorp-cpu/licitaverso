@@ -25,7 +25,7 @@ PERGUNTAS_PARC = ["O parcelamento é tecnicamente viável, sem prejuízo ao conj
                   "O parcelamento amplia a competição e aproveita melhor o mercado fornecedor?"]
 # art. 18, § 2º: elementos que o ETP deve conter sempre (incisos I, IV, VI, VIII e XIII do § 1º)
 OBRIGATORIAS = {"necessidade": "I", "demanda": "IV", "estimativa": "VI", "parcelamento_tecnico": "VIII", "viabilidade_justificativa": "XIII"}
-# Limites do tratamento diferenciado (conferidos em 03/11/2026):
+# Limites do tratamento diferenciado (conferidos em 03/11/2026; LC 238/2026, art. 8º e art. 10, conferida no planalto.gov.br em 01/12/2026):
 # - art. 48, I, da LC 123/2006: R$ 80.000,00 por item até 31/12/2026; a partir de 1º/1/2027 (LC 238/2026), o valor do art. 75, I,
 #   da Lei 14.133/2021, atualizado todo ano por decreto (art. 182). 2026: R$ 130.984,20 (Decreto 12.807/2025).
 #   ATUALIZAR LIMITE_ART75_I quando sair o decreto de cada ano.

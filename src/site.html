@@ -7801,6 +7801,17 @@ const ELAB_NECESSARIOS = { etp: ["processo", "unidade", "gestor", "fiscais", "fo
   tr: ["processo", "unidade", "gestor", "fiscais", "normas", "dot_programa", "dot_elemento", "dot_fonte", "municipio", "autoridade"], projeto_basico: ["processo", "unidade", "gestor", "fiscais", "fonte", "municipio", "autoridade"],
   edital: ["processo", "unidade", "agente", "fonte", "municipio", "autoridade"], direta: ["processo", "unidade", "contratado", "fonte", "municipio", "autoridade"],
   riscos: ["processo", "unidade", "municipio", "autoridade"], plano_trabalho: ["processo", "unidade", "osc", "gestor", "fonte", "municipio", "autoridade"] };
+// limite da licitação exclusiva para ME/EPP (art. 48, I, da LC 123/2006); a LC 238/2026 (art. 8º e art. 10) troca os R$ 80 mil
+// pelo valor do art. 75, I, da Lei 14.133 a partir de 1º/1/2027. Mesmo texto de limite_exclusiva() em scripts/agente/modelo_etp.py
+const ELAB_LIMITE_ART75_I = { 2026: 130984.20 };  // atualizar com o decreto anual (art. 182)
+function elabLimiteExclusiva() {
+  const ano = Math.max(...Object.keys(ELAB_LIMITE_ART75_I).map(Number));
+  return "R$ 80.000,00 por item para editais publicados até 31/12/2026; para editais publicados a partir de 1º/1/2027, o valor do art. 75, I, "
+    + "da Lei nº 14.133/2021 vigente na publicação (redação da LC nº 238/2026), que em " + ano + " é de R$ "
+    + ELAB_LIMITE_ART75_I[ano].toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".") + ", atualizado anualmente por decreto (art. 182)";
+}
+// obra ou reforma não admite pregão (art. 29, parágrafo único, da Lei 14.133/2021)
+const elabObraOuReforma = (R) => /^(Obra|Reforma)/.test(String((R || {}).natureza || ""));
 const ELAB_MODALIDADES = ["Pregão", "Concorrência", "Concurso", "Diálogo competitivo", "Dispensa", "Inexigibilidade", "Adesão a ata"];
 const ELAB_CRITERIOS = ["Menor preço", "Maior desconto", "Melhor técnica ou conteúdo artístico", "Técnica e preço", "Maior retorno econômico"];
 const ELAB_REC = "Analisar no ETP e recomendar";
@@ -7873,7 +7884,7 @@ const ELAB_RAPIDO = {
     { k: "indice", etapa: "mercado", rot: "Índice de reajuste", tipo: "chips", op: ["IPCA", "IPCA-E", "INPC", "IGP-M"], dica: "Com mão de obra exclusiva, vale para os insumos na repactuação; salários seguem a convenção coletiva." },
     { k: "valor", etapa: "mercado", rot: "Valor estimado da sua pesquisa de preços", tipo: "linha", aviso: ELAB_AVISO_ITENS_PP, ph: "Ex.: R$ 850.000,00 por ano", dica: "Se fez a Pesquisa de preços aqui (ou ratificou nela a planilha de mão de obra), use o botão \"Levar ao Termo de Referência\" e o valor vem preenchido. Se ainda não tiver, deixe em branco: pesquisamos contratações e preços praticados como referência." },
     { k: "srp", etapa: "mercado", depois: true, rot: "Registro de preços?", tipo: "chips", op: ["Não", "Sim"], dica: "Para entregas parceladas ou demanda incerta (art. 82). Gera a seção de ata, cadastro de reserva e adesão." },
-    { k: "me_epp", etapa: "mercado", depois: true, rot: "Participação de microempresas e empresas de pequeno porte", tipo: "chips", op: ["Ampla participação", "Exclusiva ME/EPP (itens até R$ 80 mil)", "Cota reservada de até 25% (bens divisíveis)"], dica: "LC 123/2006, art. 48. A cota reservada vale só para compra de bens divisíveis." },
+    { k: "me_epp", etapa: "mercado", depois: true, rot: "Participação de microempresas e empresas de pequeno porte", tipo: "chips", op: ["Ampla participação", "Exclusiva ME/EPP (itens até o limite do art. 48, I)", "Cota reservada de até 25% (bens divisíveis)"], dica: "LC 123/2006, art. 48. Limite da participação exclusiva: " + elabLimiteExclusiva() + ". A cota reservada vale só para compra de bens divisíveis." },
     { k: "garantia_contratual", etapa: "mercado", depois: true, rot: "Garantia contratual", tipo: "chips", op: ["Não", "5%", "10% (complexidade ou risco justificados)"] },
     { k: "subcontratacao", etapa: "mercado", depois: true, rot: "Admite subcontratação?", tipo: "chips", op: ["Não", "Sim, de partes acessórias"] },
     { k: "consorcio", etapa: "mercado", depois: true, rot: "Admite consórcio?", tipo: "chips", op: ["Não", "Sim"] },
@@ -7916,7 +7927,8 @@ const ELAB_RAPIDO = {
     ELAB_PROCESSO,
     { k: "regime_exec", etapa: "mercado", rot: "Regime de execução", tipo: "chips", obrig: true, op: ["Empreitada por preço unitário", "Empreitada por preço global", "Empreitada integral", "Contratação por tarefa"] },
     { k: "adjudicacao", etapa: "mercado", rot: "Parcelamento", tipo: "chips", obrig: true, op: ["Lote único", "Por lotes ou etapas"] },
-    { k: "selecao", etapa: "mercado", rot: "Forma de seleção", tipo: "chips", obrig: true, op: ["Concorrência", "Pregão (serviço comum de engenharia)", "Dispensa"] },
+    { k: "selecao", etapa: "mercado", se: (R) => !elabObraOuReforma(R), rot: "Forma de seleção", tipo: "chips", obrig: true, op: ["Concorrência", "Pregão (serviço comum de engenharia)", "Dispensa"] },
+    { k: "selecao", etapa: "mercado", se: elabObraOuReforma, rot: "Forma de seleção", tipo: "chips", obrig: true, op: ["Concorrência", "Dispensa"], dica: "Obra e reforma não admitem pregão (art. 29, parágrafo único, da Lei 14.133/2021)." },
     { k: "criterio", etapa: "mercado", rot: "Critério de julgamento", tipo: "chips", obrig: true, op: ["Menor preço", "Maior desconto", "Técnica e preço"] },
     { k: "valor", etapa: "mercado", rot: "Orçamento, se já tiver", tipo: "linha", ph: "Ex.: R$ 1.250.000,00 (SINAPI 09/2026)", dica: "Se não tiver, o orçamento fica marcado para completar. Informe a tabela de referência e o mês (ex.: SINAPI-RJ 09/2026): são a base do reajuste." },
     { k: "parcelas_relevantes", etapa: "mercado", depois: true, rot: "Parcelas de maior relevância (atestados)", tipo: "texto", ph: "Ex.: cobertura em telha metálica termoacústica (300 m²); rampa de acesso em concreto (1 unidade)", dica: "Cada uma com valor de pelo menos 4% do total; o atestado pode exigir até 50% da quantidade (art. 67, §§ 1º e 2º)." },
@@ -8139,6 +8151,8 @@ function elFaltando(doc, R, etapa) {
     if (c.se && !c.se(R)) return;
     const nome = (ELAB_ROT[c.k] || c.rot).toLowerCase();
     if (elabObrig(c, R) && vazio(c.k)) f.push(nome);
+    else if (c.k === "selecao" && (doc === "projeto_basico" || doc === "tr") && elabObraOuReforma(R) && /^preg/i.test(String(R.selecao || "")))
+      f.push("outra forma de seleção: obra e reforma não admitem pregão (art. 29, parágrafo único, da Lei 14.133/2021)");
     else if (c.tipo === "docbase" && R[c.k] === "dispensado" && vazio(c.k + "_motivo")) f.push("o motivo da dispensa de \"" + nome + "\"");
     else if (c.outro && String(R[c.k] || "").split("; ").includes("Outro") && vazio(c.k + "_outro")) f.push("o detalhe de \"" + nome + "\" (você marcou Outro)");
   });
@@ -16621,7 +16635,7 @@ class Component extends DCLogic {
             if (et.id === "final") {
               const add = (k, rot) => { const v = String(R[k] || "").trim(); if (v) resumo.push({ rot, valor: (v + (R[k + "_outro"] ? " (" + R[k + "_outro"] + ")" : "")).slice(0, 160) + (v.length > 160 ? "…" : "") }); };
               add("orgao", "Órgão"); add("uf", "UF");
-              (ELAB_RAPIDO[el.doc] || []).filter((c) => elabVisivelRegime(c, R)).forEach((c) => add(c.k, ELAB_ROT[c.k] || c.rot));
+              (ELAB_RAPIDO[el.doc] || []).filter((c, i, l) => elabVisivelRegime(c, R) && l.findIndex((x) => x.k === c.k && elabVisivelRegime(x, R)) === i).forEach((c) => add(c.k, ELAB_ROT[c.k] || c.rot));
               add("elab_nome", "Elaboração"); add("resp_nome", "Responsável pelo setor");
               const pq = el.pesq;
               if (pq && pq.estado === "ok") resumo.push({ rot: "Pesquisa de mercado", valor: pq.refs.length + " contratações e " + (pq.precos || []).length + " grupos de preços praticados" });
