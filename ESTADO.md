@@ -59,6 +59,7 @@
 
 ## 4. Últimas mudanças (mais recentes primeiro)
 - 01/12: busca rápida publicada no site e na página do Acervo; revisão com agentes do Parecerista, Elaborador e Calculadora (`reviews/revisao-2026-12-01.md`).
+- 01/12: Calculadora/Gestão Contratual corrigida pela revisão de 01/12 (C1–C3 e baixas): tributos "por dentro" fecham exatamente no preço (Simples e Lucro Real); preclusão com fundamento por tipo (repactuação: IN 05/2017, art. 57, § 7º, e TCU 1.827/2008; reajuste: cláusula e mesmo acórdão; reequilíbrio: art. 131, p. ú.); contagem "inclui o mês"/"número-índice" no reajuste dos insumos da repactuação; reequilíbrio na 6ª faixa do Simples exige o ISS; nota da limitação dos créditos de PIS/COFINS no Lucro Real; base do afastamento-maternidade pelos cadernos da SEGES (13º + 1/3 de férias + benefícios); fontes das alíquotas CBS 11,3% (TCU) e IBS 18,7% (Resolução CGIBS 14/2026).
 - 01/12: busca da Biblioteca ~10× mais rápida (texto normalizado uma vez por documento, espera 180 ms após a digitação, lista em páginas de 60 com "Mostrar mais"); a busca passa a exigir todas as palavras digitadas, em qualquer ordem. A página-fonte (artifact do Acervo) ainda tem a busca antiga.
 - 01/12: analisados o PDF "O TCU e a Reforma Tributária" e a planilha de reequilíbrio tributário; propostas para a calculadora (conferir o pedido da empresa, créditos por nota fiscal, conferência da composição) aguardando decisão.
 - 23/11: a leitura antecipada (segunda 7h50) não rodou antes das coletas do RJ (atraso do agendamento do GitHub); as
