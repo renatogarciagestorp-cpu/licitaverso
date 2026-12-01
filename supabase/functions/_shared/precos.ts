@@ -74,7 +74,7 @@ export const TIPOS_REGIME_ANALISE: Record<string, string[]> = {
   "lei-13303": ["edital", "direta", "etp", "tr", "riscos", "memoria_calculo", "planilha_mo", "planilha_obras"],
   "lei-13019": ["edital", "direta", "plano_trabalho", "planilha_parceria", "memoria_calculo", "planilha_mo", "planilha_obras"],
 };
-export const MAX_DOCS_ANALISE = 60; // sem limite prático de documentos: o que limita é a soma das páginas
+export const MAX_DOCS_ANALISE = 5; // até 5 documentos e 300 páginas somadas por análise; mais documentos = nova análise
 export const ANALISE_AVULSA = 290;
 /** Não assinante: R$ 290 por análise. Básico 10% e Premium 15% de desconto; Pro: 8 por mês incluídas e, acima disso, 30% de desconto. */
 export const DESCONTO_ANALISE: Record<string, number> = { basico: 0.1, premium: 0.15, pro: 0.3 };

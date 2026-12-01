@@ -7659,7 +7659,7 @@ const CONSULTORIA = [
 ];
 const AN_DOC_NOME = { edital: "Edital", etp: "Estudo Técnico Preliminar", tr: "Termo de Referência", riscos: "Matriz de Riscos", planilha: "Planilha de custos", plano_trabalho: "Plano de trabalho", multiplos: "Análise de documentos" };
 const AN_REGIMES = [["lei-14133", "Lei 14.133/2021", "Administração pública"], ["lei-13303", "Lei 13.303/2016", "Empresas estatais"], ["lei-13019", "Lei 13.019/2014", "Parcerias com OSC"]];
-// documentos aceitos (até 60 por análise, 300 páginas somadas). formato pdf = só PDF; planilha = Excel (recomendado) ou PDF
+// documentos aceitos (até 5 por análise, 300 páginas somadas). formato pdf = só PDF; planilha = Excel (recomendado) ou PDF
 const AN_TIPOS = [
   ["edital", "Edital (com minutas)", "pdf", "Edital e anexos: minuta do contrato, da ata ou do termo de colaboração."],
   ["direta", "Contratação direta (dispensa ou inexigibilidade)", "pdf", "Processo de dispensa ou inexigibilidade: justificativa, enquadramento, razão da escolha, preço, habilitação e autorização. Na Lei 13.019, dispensa ou inexigibilidade de chamamento público."],
@@ -7681,7 +7681,7 @@ const AN_TIPOS_REGIME = {
   "lei-13019": ["edital", "direta", "plano_trabalho", "planilha_parceria", "memoria_calculo", "planilha_mo", "planilha_obras"]
 };
 const anTipoNoRegime = (regime, tipo) => (AN_TIPOS_REGIME[regime] || AN_TIPOS_REGIME["lei-14133"]).includes(tipo);
-const AN_MAX_DOCS = 60; // sem limite prático: o que limita é a soma das páginas
+const AN_MAX_DOCS = 5; // até 5 documentos e 300 páginas somadas por análise; mais que isso, nova análise
 const AN_MAX_PAGINAS = 300; // soma das páginas dos documentos da análise
 const AN_ANEXO_MB = 25;
 const AN_PRECO = 290;
@@ -17357,7 +17357,7 @@ class Component extends DCLogic {
       ],
       anPrecisa: AN_TIPOS.map(([, nome, formato, dica]) => ({ nome, formato: formato === "pdf" ? "PDF" : "Excel (recomendado) ou PDF", dica })),
       anRegras: [
-        "Quantos documentos quiser por análise, até 300 páginas somadas e 25 MB por arquivo. Pode repetir o tipo (por exemplo, duas planilhas).",
+        "Até 5 documentos por análise, com até 300 páginas somadas e 25 MB por arquivo. Pode repetir o tipo (por exemplo, duas planilhas). Para analisar mais documentos, faça outra análise.",
         "Obras e serviços de engenharia: a planilha orçamentária é obrigatória.",
         "Serviço com dedicação exclusiva de mão de obra: a planilha de custos de mão de obra (IN 05/2017) é obrigatória, e a convenção ou acordo coletivo vai como anexo extra (não conta no limite de 3).",
         "Parceria pela Lei 13.019/2014: a planilha de custos da parceria é obrigatória; o plano de trabalho substitui o termo de referência.",

@@ -15,7 +15,7 @@
   painel em `painel.html`; Gestão Contratual (planilhas e painéis, Excel/PDF, reforma tributária EC 132/LC 214 já considerada).
 - **Planos**: Pro com 8 ações/mês (elaborações + análises); equipes 6 por acesso, somadas. Teste de 7 dias com franquia do Pro.
   Preços e limites em `supabase/functions/_shared/precos.ts`; validação no `mp-checkout`.
-- **O Parecerista** (`scripts/agente/analisar.py`, fila `fila.py`): até 60 documentos e 300 páginas somadas por análise (planilhas incluídas),
+- **O Parecerista** (`scripts/agente/analisar.py`, fila `fila.py`): até 5 documentos e 300 páginas somadas por análise (decisão do especialista em 01/12: mais documentos = nova análise, que consome outra ação do mês) (planilhas incluídas),
   tipos repetidos permitidos. Pareceres e minutas apagados 7 dias após a conclusão (`limpeza-lgpd.yml`; resumo fica).
 - **O Elaborador** (`scripts/agente/elaborar.py`): TR, ETP, Projeto Básico, matriz de riscos, edital, plano de trabalho,
   justificativas. Documentos de apoio (ETP, matriz, planilhas, orçamento, "outros", vários arquivos) somam até 300 páginas

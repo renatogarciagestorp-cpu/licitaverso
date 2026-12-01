@@ -20,7 +20,7 @@ Site sobre licitações, contratos e parcerias (Lei 13.019) para a administraç�
 
 ## Regras do produto
 - Cada assinante tem 8 ações por mês no Pro (elaborações do Elaborador + análises do Parecerista); equipes: 6 por acesso, somadas para a equipe.
-- Documentos de apoio (ETP, matriz de riscos, planilhas, orçamento, outros) somam no máximo **300 páginas por ação**, em qualquer número de arquivos. Vale para TR, ETP, Projeto Básico, Plano de Trabalho, Edital e para o Parecerista. O agente lê os documentos inteiros (sem resumir).
+- Documentos de apoio (ETP, matriz de riscos, planilhas, orçamento, outros) somam no máximo **300 páginas por ação**, em qualquer número de arquivos no Elaborador (TR, ETP, Projeto Básico, Plano de Trabalho, Edital). **No Parecerista: no máximo 5 documentos e 300 páginas somadas por análise**; para mais documentos, o assinante faz outra análise (consome outra ação do mês). O agente lê os documentos inteiros (sem resumir).
 - Os modelos (AGU etc.) são padrão: o conteúdo se ajusta à contratação a partir dos documentos do processo; divergências viram pendências.
 - Pendências devem ser perguntadas ao assinante antes do download do documento.
 

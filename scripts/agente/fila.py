@@ -13,7 +13,7 @@ RAIZ = pathlib.Path(__file__).resolve().parents[2]
 REF = os.environ.get("PROJECT_REF", "umnhhztdqersjfrzqcea")
 SUPA = f"https://{REF}.supabase.co"
 MAX_PAGINAS = 300  # soma das páginas dos documentos de uma análise
-MAX_DOCUMENTOS = 60  # documentos por análise (o mesmo de MAX_DOCS_ANALISE em supabase/functions/_shared/precos.ts)
+MAX_DOCUMENTOS = 5  # documentos por análise (o mesmo de MAX_DOCS_ANALISE em supabase/functions/_shared/precos.ts)
 MAX_ANEXOS = 5  # anexos extras (convenção coletiva)
 CARACTERES_POR_PAGINA = 3000  # planilha (Excel) entra no limite de páginas pela quantidade de texto, como no Elaborador
 MAX_POR_EXECUCAO = 3
@@ -126,7 +126,7 @@ def resumo_de(analise):
 
 
 def a_lista(a, campo, limite=None):
-    """Arquivos do pedido. Documentos: todos os enviados (até 60, o limite do site e do checkout); anexos extras
+    """Arquivos do pedido. Documentos: todos os enviados (até 5, o limite do site e do checkout); anexos extras
     (convenção coletiva): até 5."""
     v = a.get(campo) or []
     if isinstance(v, str):
@@ -212,7 +212,7 @@ def objetos_da_analise(a, tipos=()):
 
 
 def preparar_documentos(a, pasta):
-    """Todos os documentos enviados (até 60), até 300 páginas somadas (planilhas incluídas): baixa e extrai o texto (PDF com OCR;
+    """Todos os documentos enviados (até 5), até 300 páginas somadas (planilhas incluídas): baixa e extrai o texto (PDF com OCR;
     Excel célula a célula) e monta os argumentos do analisar.py. Nada aqui tem custo de API.
     Devolve (texto_principal, tipo_principal, paginas_total, args_extra, textos[(tipo, nome, caminho_txt)])."""
     docs = sorted(a_lista(a, "documentos"), key=lambda d: PRIORIDADE.index(d["tipo"]) if d["tipo"] in PRIORIDADE else 99)
@@ -306,7 +306,7 @@ def processar(a):
         pasta = pathlib.Path(tmp)
         try:
             extra, compra, textos = [], None, []
-            if a_lista(a, "documentos"):  # fluxo atual: documentos enviados pelo assinante (até 60, 300 páginas somadas)
+            if a_lista(a, "documentos"):  # fluxo atual: documentos enviados pelo assinante (até 5, 300 páginas somadas)
                 txt, doc_p, paginas, extra, textos = preparar_documentos(a, pasta)
                 m3 = re.search(r"(\d{14})/(\d{4})/(\d+)", a.get("pncp_link") or "")
                 if m3:  # link do PNCP opcional: só os dados da contratação (prazos e itens), sem baixar documento
