@@ -60,6 +60,16 @@
 ## 4. Últimas mudanças (mais recentes primeiro)
 - 01/12: busca rápida publicada no site e na página do Acervo; revisão com agentes do Parecerista, Elaborador e Calculadora (`reviews/revisao-2026-12-01.md`).
 - 01/12: Calculadora/Gestão Contratual corrigida pela revisão de 01/12 (C1–C3 e baixas): tributos "por dentro" fecham exatamente no preço (Simples e Lucro Real); preclusão com fundamento por tipo (repactuação: IN 05/2017, art. 57, § 7º, e TCU 1.827/2008; reajuste: cláusula e mesmo acórdão; reequilíbrio: art. 131, p. ú.); contagem "inclui o mês"/"número-índice" no reajuste dos insumos da repactuação; reequilíbrio na 6ª faixa do Simples exige o ISS; nota da limitação dos créditos de PIS/COFINS no Lucro Real; base do afastamento-maternidade pelos cadernos da SEGES (13º + 1/3 de férias + benefícios); fontes das alíquotas CBS 11,3% (TCU) e IBS 18,7% (Resolução CGIBS 14/2026).
+- 01/12: correções do Elaborador (revisão de 01/12, E1–E10, E12 e baixas): divergência documento × questionário vira lacuna
+  "[PREENCHER: confirmar …]" perguntada antes do download, e pendências do modelo sem lacuna também viram perguntas (P#n);
+  respostas às lacunas guardadas pela chave curta (#n) sem corte de 7.900 caracteres (o mp-checkout recusa acima de 200 mil;
+  JSON ilegível é erro explícito no elaborar.py; chave antiga = texto da lacuna continua aceita); mais de 60 lacunas → nova
+  rodada na fase "completar" (`--sem-perguntas` na entrega de emergência da fila); modelo AGU: forma de seleção conforme a
+  escolha (dispensa/inexigibilidade/adesão sem "LICITAÇÃO"), parcelas de maior relevância ≥ 4% (art. 67, § 1º), valor estimado
+  perguntado quando falta, obra/reforma sem pregão (site e modelo), preço unitário medido por quantidades executadas, INs
+  federais só para órgão federal ou que as adota, prazo de pagamento/ME-EPP/consórcio/nota de empenho no texto, locação sem
+  textos de serviço; limite de ME/EPP pela LC 238/2026 (conferida no planalto.gov.br) no site e no modelo_tr_geral; Lei 13.019:
+  art. 24, § 1º, IV e custos indiretos em qualquer proporção (art. 46, III). Fixtures de teste atualizadas para o modelo AGU.
 - 01/12: busca da Biblioteca ~10× mais rápida (texto normalizado uma vez por documento, espera 180 ms após a digitação, lista em páginas de 60 com "Mostrar mais"); a busca passa a exigir todas as palavras digitadas, em qualquer ordem. A página-fonte (artifact do Acervo) ainda tem a busca antiga.
 - 01/12: analisados o PDF "O TCU e a Reforma Tributária" e a planilha de reequilíbrio tributário; propostas para a calculadora (conferir o pedido da empresa, créditos por nota fiscal, conferência da composição) aguardando decisão.
 - 23/11: a leitura antecipada (segunda 7h50) não rodou antes das coletas do RJ (atraso do agendamento do GitHub); as
@@ -76,6 +86,8 @@
 
 ## 5. Pendências
 - **Revisão de 01/12** (`reviews/revisao-2026-12-01.md`): 9 achados ALTA, 21 MÉDIA no Parecerista, Elaborador e Calculadora, aguardando decisão do que corrigir; P8 e P10 dependem de posição do especialista.
+- Elaborador: atualizar `LIMITE_ART75_I` (modelo_etp.py) e `ELAB_LIMITE_ART75_I` (site) com o decreto de 2027 (art. 182).
+  A Pesquisa de preços do site (`PP_ME_EPP = 80000`) ainda usa R$ 80 mil fixo (fora do Elaborador; ajustar em 2027).
 - **14/12/2026 10h**: conferir se o TCE-RJ e o TJ-RJ voltaram a ser lidos pelo Firecrawl (lembrete agendado
   trig_01K2qKM6tZVmba9G16xcNR3y). Até 09/12 essas duas fontes falham com 402 (sem custo).
 - **30/11/2026**: primeira leitura antecipada de domingo (29/11) e coletas do RJ de segunda — conferir `lidas/rj-20261130` e

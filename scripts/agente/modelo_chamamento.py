@@ -573,8 +573,8 @@ def justificativa(R, decreto="", plano=""):
 # - "objetivo geral" de realizar o chamamento (o objetivo é o da parceria);
 # - diagnóstico e tabelas repetidos; atendimentos tratados como se fossem animais (percentual da população);
 # - metas sem quantidade ("de acordo com a demanda") e metas repetidas entre unidades;
-# - custos indiretos como percentual fixo sobre o total (art. 45, I, veda taxa de administração; art. 46, III, exige
-#   custos indiretos demonstrados e proporcionais);
+# - taxa de administração como percentual fixo sobre o total (art. 45, I) e custos indiretos sem memória nem critério de
+#   rateio (o art. 46, III admite custos indiretos em qualquer proporção, inclusive em percentual, desde que demonstrados);
 # - parcelas do desembolso que não somam o total por arredondamento e sem ligação com as metas;
 # - aplicação em caderneta de poupança "se o uso for igual ou superior a um mês" (regra de convênios; na Lei 13.019 os
 #   recursos ficam em conta específica isenta de tarifa e os rendimentos vão para o objeto, art. 51);
@@ -852,7 +852,9 @@ def plano(R, decreto=""):
          if (R.get("rateio") or "").strip() else
          "[PREENCHER: critério de rateio de cada custo indireto (ex.: horas dedicadas, área ocupada, número de atendidos)]"
          if any(d[0] == "Custos indiretos" for d in ds) else "Não há custos indiretos previstos."),
-        "Não se admite percentual fixo a título de taxa de administração, de gerência ou similar (arts. 45, I, e 46, III).",
+        "Os custos indiretos podem ser previstos em qualquer proporção do valor da parceria, inclusive em percentual, desde que "
+        "demonstrados por memória de cálculo e pelo critério de rateio acima (art. 46, III); não se admite taxa de administração, de "
+        "gerência ou similar (art. 45, I).",
         ("É vedado usar os recursos para:", [
             "a) taxa de administração, de gerência ou similar;",
             "b) finalidade diversa da pactuada, ainda que em caráter de emergência;",

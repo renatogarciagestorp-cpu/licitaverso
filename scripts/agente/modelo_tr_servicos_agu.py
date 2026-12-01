@@ -6,7 +6,7 @@ exclusiva: volta o que a AGU prevê para ela, como uniformes, fiscalização tra
 ou pagamento pelo fato gerador e custos mínimos da convenção coletiva; as regras de compensação de jornada e férias do
 Decreto 12.174/2024 e da IN SEGES/MGI 81/2024 só para órgão federal), "loc" (locação de bens: entrega, manutenção,
 substituição e devolução dos bens) e "eng" (obra ou serviço de engenharia, com o título de Projeto Básico: regime de
-execução, medição por etapa, garantia adicional do art. 59, § 5º, aceitabilidade de preços, CREA/CAU, responsável técnico,
+execução, medição por etapa do cronograma (ou, na empreitada por preço unitário, pelas quantidades executadas), garantia adicional do art. 59, § 5º, aceitabilidade de preços, CREA/CAU, responsável técnico,
 diário de obra, reajuste pelas planilhas SINAPI/SICRO e responsabilidade de 5 anos do art. 140, § 6º).
 
 O texto vem do próprio arquivo da AGU, no layout do Licitacon. Das cláusulas alternativas ("OU") fica a escolhida pelas
@@ -19,10 +19,13 @@ substitui o contrato). Os campos entre colchetes viram dados do assinante ou lac
 Os índices abaixo são os parágrafos do modelo de maio/2026; conferir() verifica o início de alguns e acusa se a AGU
 mudar o arquivo.
 """
-import pathlib, re
+import importlib.util, pathlib, re
 
 RAIZ = pathlib.Path(__file__).resolve().parents[2]
 MODELO = RAIZ / "agente" / "modelos" / "tr-servicos-agu.docx"
+_spec_etp = importlib.util.spec_from_file_location("modelo_etp_limites", RAIZ / "scripts" / "agente" / "modelo_etp.py")
+_etp = importlib.util.module_from_spec(_spec_etp); _spec_etp.loader.exec_module(_etp)
+limite_exclusiva = _etp.limite_exclusiva  # art. 48, I, da LC 123/2006 (redação da LC 238/2026 a partir de 2027)
 
 ANCORAS = {6: "CONDIÇÕES GERAIS DA CONTRATAÇÃO", 122: "MODELO DE EXECUÇÃO DO OBJETO", 194: "MODELO DE GESTÃO DO CONTRATO",
            323: "CRITÉRIOS DE MEDIÇÃO E PAGAMENTO", 515: "INFRAÇÕES E SANÇÕES ADMINISTRATIVAS",
@@ -99,6 +102,67 @@ def _intervalos(lista):
     return {i for a, b in lista for i in range(a, b + 1)}
 
 
+def obra_ou_reforma(R, doc="tr"):
+    """Obra ou reforma (não serviço de engenharia): o pregão é vedado (art. 29, parágrafo único, da Lei 14.133/2021)."""
+    nat = str((R or {}).get("natureza") or "")
+    return bool(re.search(r"\bobra|reforma", nat, re.I)) and not re.search(r"servi[cç]o", nat, re.I)
+
+
+def texto_selecao(R, criterio, doc="tr"):
+    """Forma de seleção do fornecedor (item do TR/PB) conforme a escolha do questionário; contratação direta sem 'LICITAÇÃO'."""
+    sel = str((R or {}).get("selecao") or "").strip()
+    s_ = sel.lower()
+    crit = f", com adoção do critério de julgamento pelo {criterio}"
+    hip = str((R or {}).get("hipotese") or "").strip()
+    if "preg" in s_:
+        if obra_ou_reforma(R, doc):
+            return ("O fornecedor será selecionado por meio de [PREENCHER: forma de seleção — o pregão não se aplica a obras nem a "
+                    "serviços especiais de engenharia (art. 29, parágrafo único, da Lei nº 14.133, de 2021); indique a concorrência ou a "
+                    "hipótese de contratação direta].")
+        return f"O fornecedor será selecionado por meio da realização de procedimento de LICITAÇÃO, na modalidade PREGÃO, sob a forma ELETRÔNICA{crit}."
+    if "concorr" in s_:
+        return f"O fornecedor será selecionado por meio da realização de procedimento de LICITAÇÃO, na modalidade CONCORRÊNCIA, sob a forma ELETRÔNICA{crit}."
+    if "concurso" in s_:
+        return ("O fornecedor será selecionado por meio da realização de procedimento de LICITAÇÃO, na modalidade CONCURSO, com adoção "
+                "do critério de julgamento pela melhor técnica ou conteúdo artístico, nos termos do art. 6º, XXXIX, e do art. 30 da Lei nº "
+                "14.133, de 2021, com a premiação ou remuneração definida no edital.")
+    if "diálogo" in s_ or "dialogo" in s_:
+        return ("O fornecedor será selecionado por meio da realização de procedimento de LICITAÇÃO, na modalidade DIÁLOGO COMPETITIVO, "
+                f"nos termos do art. 32 da Lei nº 14.133, de 2021{crit}.")
+    if "inexig" in s_:
+        return ("O fornecedor será selecionado por meio de contratação direta, por inexigibilidade de licitação, com fundamento no art. 74, "
+                + (f"{hip}" if hip else "[PREENCHER: inciso do art. 74 e caracterização da inviabilidade de competição]")
+                + ", da Lei nº 14.133, de 2021, instruído o processo com os documentos do art. 72 da mesma Lei.")
+    if "dispensa" in s_:
+        return ("O fornecedor será selecionado por meio de contratação direta, por dispensa de licitação, com fundamento no art. 75, "
+                + (f"{hip}" if hip else "[PREENCHER: inciso do art. 75 e fundamento da dispensa]")
+                + ", da Lei nº 14.133, de 2021, instruído o processo com os documentos do art. 72 da mesma Lei"
+                + (", observado o art. 75, § 4º, quanto à preferência pela dispensa eletrônica" if not hip else "") + ".")
+    if "ades" in s_:
+        return ("A contratação será feita por adesão à ata de registro de preços [PREENCHER: número da ata, órgão gerenciador e "
+                "licitação de origem], nos termos do art. 86, §§ 2º a 8º, da Lei nº 14.133, de 2021, demonstrados o ganho de eficiência, "
+                "a viabilidade e a economicidade, a compatibilidade dos valores com os de mercado e a prévia consulta e aceitação do "
+                "órgão gerenciador e do fornecedor.")
+    return "O fornecedor será selecionado por meio de [PREENCHER: forma de seleção do fornecedor (modalidade de licitação ou hipótese de contratação direta)]" + crit + "."
+
+
+def _sem_in_federal(t, ref):
+    """Órgão não federal que não declarou adotar as instruções normativas federais: o TR remete ao regulamento do ente."""
+    do_ref = ("da " if re.match(r"^(lei|portaria|instru|resolu|delibera)", ref, re.I) else "do ") + ref
+    trocas = [(r"nos termos do art\. 7º, ?§ ?3º da Instrução Normativa SEGES/ME nº 77/2022", f"nos termos {do_ref}"),
+              (r"nos termos da Instrução Normativa SEGES/ME nº 77, de 2022", f"nos termos {do_ref}"),
+              (r"na forma da Instrução Normativa SEGES/ME nº 26, de 13 de abril de 2022", f"na forma {do_ref}"),
+              (r"de que trata a Instrução Normativa SEGES/MGI nº 82, de 21 de fevereiro de 2025, as quais ficam por esta regidas",
+               f"previstas n{do_ref[1:]}, quando houver, as quais ficam por ele regidas"),
+              (r", cuja incidência se admite por força da Instrução Normativa Seges/Me nº 98, de 26 de dezembro de 2022",
+               f", adotado como referência técnica no que não contrariar {('a ' if do_ref.startswith('da') else 'o ') + ref}"),
+              (r", aplicável por força do art\. 1º da IN SEGES/ME nº 98, de 2022,",
+               f", adotado como referência técnica no que não contrariar {('a ' if do_ref.startswith('da') else 'o ') + ref},")]
+    for a, b in trocas:
+        t = re.sub(a, b, t)
+    return t
+
+
 def termo(R, pars=None, doc="tr"):
     R = dict(R or {})
     pars = pars or ler()
@@ -115,7 +179,13 @@ def termo(R, pars=None, doc="tr"):
     vistoria = str(R.get("vistoria") or "").startswith("Sim")
     srp = str(R.get("srp") or "").startswith("Sim")
     cons = str(R.get("consorcio") or "").startswith("Sim")
-    federal = str(R.get("normas") or "").startswith("Órgão federal")
+    normas = str(R.get("normas") or "")
+    federal = normas.startswith("Órgão federal")
+    # instruções normativas federais (IN 77/2022, 82/2025, 26/2022, 05/2017, 98/2022): obrigatórias só para órgão federal ou
+    # para o ente que declara adotá-las; nos demais casos o TR remete ao regulamento do ente
+    in_federais = federal or normas.startswith("Adota")
+    ref_ente = ((R.get("normas_ref") or "").strip().rstrip(".") if normas.startswith("Regulamento") else "") or \
+        "regulamento de licitações e contratos do órgão"
     imr = bool(re.search(r"\bimr\b|medição de resultado", str(R.get("execucao") or ""), re.I))
 
     fora = _intervalos(SEMPRE_FORA)
@@ -128,7 +198,7 @@ def termo(R, pars=None, doc="tr"):
         fora.update([340, 341, 458, 459])  # medição por etapa (337-339) e reajuste pelas planilhas referenciais (460)
         if unitario:
             fora.add(325)  # medição por etapas do cronograma só nos regimes de preço global, integral, tarefa e integrada
-        if not re.search(r"preg", str(R.get("selecao") or ""), re.I):
+        if not re.search(r"preg", str(R.get("selecao") or ""), re.I) or obra_ou_reforma(R, doc):
             fora.discard(14); fora.add(12)  # obra ou serviço especial de engenharia não é serviço comum
     fora.update([16, 17, 20, 21, 23] if continuo else [17, 18, 21, 22, 23])
     fora.update([] if federal else [690])
@@ -153,15 +223,49 @@ def termo(R, pars=None, doc="tr"):
     prazo = str(R.get("prazo_outro") or "") if prazo == "Outro" else prazo
     prazo = prazo or "[PREENCHER: prazo de vigência]"
     ano = (re.search(r"20\d\d", str(R.get("pca_item") or "")) or re.search(r"20\d\d", str(R.get("processo") or "")) or [None])[0]
-    selecao = str(R.get("selecao") or "")
-    modal = "CONCORRÊNCIA" if "concorr" in selecao.lower() else "PREGÃO"
     criterio = str(R.get("criterio") or "menor preço").upper()
     pct = re.sub(r" \(.*", "", gar) if com_garantia else ""
     cadastro = (R.get("cadastro") or "").strip() if not federal else "SICAF"
     cadastro = cadastro if cadastro and cadastro != "Outro" else (R.get("cadastro_outro") or "").strip() or ("SICAF" if federal else "cadastro de fornecedores do órgão")
+    # sem valor: lacuna perguntada ao assinante antes do download (não é trocada pelo texto automático de preço)
+    valor_txt = (str(R.get("valor") or "").strip().rstrip(".") or
+                 "[PREENCHER: valor estimado total: informe o valor total da contratação em R$ e por extenso, apurado na pesquisa de "
+                 "preços (art. 23 da Lei nº 14.133, de 2021)]")
     dot = {"Gestão/unidade": R.get("dot_unidade"), "Fonte de recursos": R.get("dot_fonte"),
            "Programa de trabalho": R.get("dot_programa"), "Elemento de despesa": R.get("dot_elemento")}
     linhas = [x.strip(" .;") for x in re.split(r"\n+|;\s*", str(R.get("quantidades") or "")) if x.strip(" .;")]
+    s_sel = str(R.get("selecao") or "").lower()
+    direta = bool(re.search(r"dispensa|inexig|ades", s_sel))
+    pg = str(R.get("pagamento_prazo") or "").strip()
+    prazo_pg = {"10 dias úteis": "10 (dez) dias úteis", "30 dias": "30 (trinta) dias"}.get(pg, pg) or "10 (dez) dias úteis"
+    me = str(R.get("me_epp") or "")
+    me_txt = []
+    if me.startswith("Exclusiva"):
+        me_txt = ["A participação é exclusiva de microempresas e empresas de pequeno porte nos itens de valor estimado até o limite do "
+                  f"art. 48, I, da Lei Complementar nº 123, de 2006 ({limite_exclusiva()}), ressalvadas as hipóteses do art. 49 da mesma Lei."]
+    elif me.startswith("Cota"):
+        me_txt = ["[PREENCHER: tratamento de ME/EPP — a cota reservada (art. 48, III, da LC nº 123/2006) vale só para aquisição de bens "
+                  "divisíveis; para serviço ou locação, indique ampla participação ou participação exclusiva até o limite do art. 48, I]"]
+    elif me.startswith("Ampla"):
+        me_txt = ["A participação é ampla, assegurados às microempresas e às empresas de pequeno porte os benefícios dos arts. 42 a 49 "
+                  "da Lei Complementar nº 123, de 2006, observado o art. 4º da Lei nº 14.133, de 2021."]
+    inst = str(R.get("instrumento") or "")
+    inst_txt = []
+    if "empenho" in inst.lower():
+        inst_txt = (["O contrato será substituído por nota de empenho de despesa, nos termos do art. 95, I, da Lei nº 14.133, de 2021, "
+                     "aplicando-se a ela, no que couber, as disposições deste instrumento."]
+                    if "dispensa" in s_sel and not continuo and perfil != "eng" else
+                    ["[PREENCHER: confirmar o instrumento da contratação — a nota de empenho só substitui o contrato na dispensa em razão "
+                     "do valor ou na compra com entrega imediata e integral, sem obrigações futuras (art. 95 da Lei nº 14.133, de 2021); "
+                     "indique se será firmado contrato]"])
+    cons_txt = []
+    if not direta and str(R.get("consorcio") or "").strip():
+        cons_txt = (["É admitida a participação de empresas reunidas em consórcio, nas condições do art. 15 da Lei nº 14.133, de 2021, "
+                     "com responsabilidade solidária das consorciadas e acréscimo de 10% (dez por cento) a 30% (trinta por cento) sobre o "
+                     "valor exigido de licitante individual para a habilitação econômico-financeira, salvo consórcio formado "
+                     "exclusivamente por microempresas e empresas de pequeno porte (art. 15, § 1º)."] if cons else
+                    ["Não será admitida a participação de empresas reunidas em consórcio, conforme justificativa constante do processo "
+                     "(art. 15, caput, da Lei nº 14.133, de 2021)."])
 
     subst = {
         7: f"Contratação de serviços {'contínuos ' if continuo else ''}de {_meio(obj_sem)}, nos termos da tabela abaixo, conforme "
@@ -215,8 +319,9 @@ def termo(R, pars=None, doc="tr"):
         537: "Compensatória, para a infração descrita acima na alínea “a”, de 0,5% (meio por cento) a 10% (dez por cento) do valor da contratação.",
         543: "A multa poderá ser recolhida administrativamente no prazo máximo de 30 (trinta) dias, a contar da data do recebimento "
              "da comunicação enviada pela autoridade competente.",
-        561: f"O fornecedor será selecionado por meio da realização de procedimento de LICITAÇÃO, na modalidade {modal}, sob a forma "
-             f"ELETRÔNICA, com adoção do critério de julgamento pelo {criterio}.",
+        561: [texto_selecao(R, criterio, doc)] + cons_txt,
+        385: f"O pagamento será efetuado no prazo máximo de até {prazo_pg}, contados da finalização da liquidação da despesa, conforme "
+             "seção anterior, nos termos da Instrução Normativa SEGES/ME nº 77, de 2022.",
         609: "balanço patrimonial, demonstração de resultado de exercício e demais demonstrações contábeis dos dois últimos "
              "exercícios sociais, já exigíveis e apresentados na forma da lei, comprovando índices de Liquidez Geral (LG), Liquidez "
              "Corrente (LC) e Solvência Geral (SG) superiores a 1 (um), obtidos por meio da aplicação das seguintes fórmulas:",
@@ -230,7 +335,7 @@ def termo(R, pars=None, doc="tr"):
              "sucessivos ou não, sendo aceito o somatório de atestados de períodos diferentes;",
         634: "contrato(s) que comprove(m) a execução, pelo fornecedor, de serviços equivalentes a até 50% (cinquenta por cento) do "
              "quantitativo das parcelas de maior relevância do objeto;",
-        673: f"O custo estimado total da contratação, que é o máximo aceitável, é de {_v(R, 'valor', 'valor estimado (R$ e por extenso)')}, "
+        673: f"O custo estimado total da contratação, que é o máximo aceitável, é de {valor_txt}, "
              "conforme custos unitários apostos na tabela contida no item 1.1 acima.",
         684: "As despesas decorrentes da presente contratação correrão à conta de recursos específicos consignados no orçamento do "
              + ("ente." if not federal else "Orçamento Geral da União."),
@@ -304,10 +409,49 @@ def termo(R, pars=None, doc="tr"):
                                                                "em dias úteis, no horário de expediente do Contratante."),
             12: "O objeto desta contratação é caracterizado como comum, conforme justificativa constante do Estudo Técnico Preliminar.",
             129: "Local e horário de entrega e de atendimento",
+            43: "observância das normas ambientais e sanitárias aplicáveis aos bens locados, inclusive na destinação de peças e insumos substituídos.",
+            109: "Não há necessidade de realização de avaliação prévia do local de instalação dos bens.",
+            125: "Início da execução do objeto: " + (f"{R['inicio'].strip()}." if (R.get("inicio") or "").strip() else
+                                                    "em até 10 (dez) dias da emissão da ordem de fornecimento."),
+            201: "O Contratado designará formalmente o preposto da empresa, antes do início da execução, indicando no instrumento os "
+                 "poderes e deveres em relação à execução do objeto Contratado.",
+            329: "deixou de manter os bens em perfeito funcionamento ou de prestar a manutenção e o atendimento técnico exigidos, ou os "
+                 "prestou com qualidade ou prazo inferior ao demandado.",
+            336: "Os bens locados serão recebidos provisoriamente, na entrega e instalação e, depois, a cada período mensal de locação, no "
+                 "prazo de 15 (quinze) dias, pelos fiscais técnico e administrativo, mediante termos detalhados, quando verificado o "
+                 "cumprimento das exigências de caráter técnico e administrativo.",
+            341: "Para fins de recebimento provisório, será considerada a entrega e instalação dos bens em perfeito funcionamento e, "
+                 "depois, a conclusão de cada período mensal de locação.",
+            342: "O prazo para recebimento provisório será contado do recebimento de comunicação de cobrança oriunda do Contratado com a "
+                 "comprovação da disponibilidade dos bens no período a que se refere a parcela a ser paga.",
+            346: "Para efeito de recebimento provisório, será considerado para fins de faturamento o período mensal de locação.",
+            352: "A fiscalização não efetuará o ateste do último período de locação até que sejam sanadas todas as eventuais pendências "
+                 "que possam vir a ser apontadas no recebimento provisório.",
+            354: "Os bens poderão ser rejeitados, no todo ou em parte, quando em desacordo com as especificações constantes neste Termo "
+                 "de Referência e na proposta, devendo ser substituídos pelo Contratado, sem prejuízo da aplicação das penalidades.",
+            356: "Os bens locados e cada período de locação serão recebidos definitivamente no prazo de 15 (quinze) dias, contados do "
+                 "recebimento provisório, por servidor ou comissão designada pela autoridade competente, após a verificação da "
+                 "quantidade, das características e do funcionamento dos bens e consequente aceitação mediante termo detalhado, "
+                 "obedecendo os seguintes procedimentos:",
+            359: "Emitir Termo Detalhado para efeito de recebimento definitivo, com base nos relatórios e documentações apresentadas; e",
+            364: "O recebimento provisório ou definitivo não excluirá a responsabilidade civil pelo funcionamento e pela segurança dos "
+                 "bens locados nem a responsabilidade ético-profissional pela perfeita execução do contrato.",
+            631: "Comprovação de aptidão para a locação de bens similares, de complexidade tecnológica e operacional equivalente ou "
+                 "superior à do objeto desta contratação, ou do item pertinente, por meio da apresentação de certidões ou atestados "
+                 "emitidos por pessoas jurídicas de direito público ou privado.",
+            633: "contrato(s) que comprove(m) a locação ou o fornecimento, pelo fornecedor, de bens compatíveis em características com o "
+                 "objeto, em quantidade equivalente a até 50% (cinquenta por cento) da quantidade a ser contratada;",
+            636: "Serão admitidos, para fins de comprovação de quantitativo mínimo, a apresentação e o somatório de diferentes atestados "
+                 "de locações executadas de forma concomitante, pois essa situação equivale, para fins de comprovação de capacidade "
+                 "técnico-operacional, a uma única contratação.",
+            639: "Os atestados deverão referir-se a atividades exercidas no âmbito da atividade econômica principal ou secundária "
+                 "especificada no contrato social vigente.",
             173: "Garantia de funcionamento dos bens locados",
             174: "Durante toda a vigência, o Contratado garante o perfeito funcionamento dos bens locados, mantendo-os em estado de servir "
                  "ao uso a que se destinam, nos termos dos arts. 566 e 568 do Código Civil.",
         })
+        fora.add(634)  # o atestado de locação já traz a quantidade (633)
+        fora.discard(633)
     if perfil == "eng":
         nat_eng = natureza.lower()
         obra = not ("serviço" in nat_eng)
@@ -377,16 +521,30 @@ def termo(R, pars=None, doc="tr"):
                  "atestado de responsabilidade técnica por execução de obra ou serviço de características semelhantes às parcelas de "
                  "maior relevância a seguir:",
             645: "Para o responsável técnico (engenheiro civil ou arquiteto): " + _meio(_v(R, "parcelas_relevantes",
-                 "parcelas de maior relevância técnica e valor significativo do objeto (até 4% do valor total cada)")).rstrip(".") + ".",
+                 "parcelas de maior relevância técnica e valor significativo do objeto, cada uma de valor individual igual ou superior a 4% "
+                 "do valor total estimado da contratação (art. 67, § 1º)")).rstrip(".") + ".",
             634: "contrato(s) que comprove(m) a execução, pelo fornecedor, de quantitativos de até 50% (cinquenta por cento) das parcelas "
                  "de maior relevância técnica ou de valor significativo do objeto;",
-            673: f"O custo estimado total da contratação, que é o máximo aceitável, é de {_v(R, 'valor', 'valor estimado (R$ e por extenso)')}, "
+            673: f"O custo estimado total da contratação, que é o máximo aceitável, é de {valor_txt}, "
                  "conforme o orçamento detalhado em planilhas, com as composições de custos unitários e o BDI, anexo a este Projeto Básico.",
         })
         if unitario:
             subst[569] = ("Para o objeto ou parte dele sujeito ao regime de empreitada por preço unitário, o critério de aceitabilidade de "
                           "preços será o valor global estimado e os custos unitários das composições do orçamento de referência.")
             fora.discard(569)
+            # empreitada por preço unitário: mede-se o que foi executado, não a etapa do cronograma
+            subst.update({
+                127: "Cronograma de realização dos serviços: o cronograma físico-financeiro anexo a este Projeto Básico, com medições "
+                     "mensais das quantidades efetivamente executadas.",
+                337: "Ao final de cada período mensal, o Contratado apresentará a medição prévia das quantidades de serviços efetivamente "
+                     "executadas no período, por meio de planilha e memória de cálculo detalhada, que a fiscalização conferirá no local.",
+                338: "Serão medidas e pagas somente as quantidades efetivamente executadas e aceitas pela fiscalização, segundo os "
+                     "critérios de medição das composições do orçamento de referência, multiplicadas pelos preços unitários contratados.",
+                339: "O Contratado também apresentará, a cada medição, os documentos comprobatórios da procedência legal dos produtos e "
+                     "subprodutos florestais utilizados no período, quando for o caso.",
+                346: "Para efeito de recebimento provisório, será considerado para fins de faturamento o período mensal de execução, "
+                     "conforme a medição das quantidades executadas aprovada pela fiscalização.",
+            })
         if (R.get("fonte") or "").strip() and not any((v or "").strip() for v in dot.values()):
             subst[686] = f"Dotação orçamentária: {R['fonte'].strip()}."
             fora.update(range(687, 690))
@@ -435,6 +593,14 @@ def termo(R, pars=None, doc="tr"):
             continue
         if i != 7 and i not in subst and filtro.search(t):
             continue
+        if not in_federais:
+            t = _sem_in_federal(t, ref_ente)
+        if perfil == "loc":
+            t = (t.replace("local de execução dos serviços", "local de instalação dos bens")
+                  .replace("locais da prestação dos serviços", "locais de instalação dos bens")
+                  .replace("qualidade da prestação dos serviços realizados", "qualidade da locação, da manutenção e do atendimento técnico")
+                  .replace("última e/ou única medição de serviços", "último período de locação")
+                  .replace("local em que foram prestados os serviços", "local em que os bens foram fornecidos"))
         if not federal:
             t = (t.replace("SICAF", cadastro).replace("Orçamento Geral da União", "orçamento do ente")
                   .replace("Advocacia-Geral da União", "órgão de representação judicial do ente"))
@@ -462,6 +628,8 @@ def termo(R, pars=None, doc="tr"):
             cur["paragrafos"] += tab_itens
             if (R.get("especificacoes") or "").strip():
                 adiciona("Especificações e requisitos: " + R["especificacoes"].strip().rstrip(".") + ".", 1)
+            for x in me_txt + inst_txt:
+                adiciona(x, 1)
 
     secoes = [s for s in secoes if s["paragrafos"]]
     return {"titulo": doc_nome.upper(), "preambulo": [], "secoes": secoes, "pendencias": [], "jurisprudencia_ids": []}

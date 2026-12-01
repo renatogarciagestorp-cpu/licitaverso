@@ -238,6 +238,12 @@ Deno.serve(async (req) => {
 
     // ---------------------------------------------------------------- respostas às perguntas do agente durante a elaboração
     if (acao === "responder_geracao") {
+      const MAX_RESPOSTAS_ELAB = 200000;  // por campo (até 60 perguntas por rodada × 2.000 caracteres, em várias rodadas)
+      const chaveLacuna = (p: any): string => {
+        if (p.chave && /^P?#\d+$/.test(String(p.chave))) return String(p.chave);
+        const m = /^\[PREENCHER#(\d+)/.exec(String(p.lacuna));
+        return m ? "#" + m[1] : String(p.lacuna);
+      };
       const id = String(corpo.id ?? "");
       const { data: g } = await admin.from("analises").select("id, usuario_id, status, tipo, perguntas, respostas, fase").eq("id", id).maybeSingle();
       if (!g || g.usuario_id !== usuario.id || g.tipo !== "geracao") return erro("Elaboração não encontrada.", 404);
@@ -253,12 +259,17 @@ Deno.serve(async (req) => {
         const resp = String(e.resposta ?? "").trim().slice(0, 2000), semInfo = !!e.sem_info || !resp;
         if (!resp && !e.sem_info) return erro("Responda a todas as perguntas ou marque que não tem a informação.");
         if (semInfo) sem += (sem ? "\n" : "") + `[${String(p.tema || "").slice(0, 60)}] ${String(p.pergunta || "").slice(0, 300)}`;
-        if (p.lacuna) lac[String(p.lacuna)] = semInfo ? "" : resp;
+        // chave curta da lacuna (#n, ou P#n para pendência sem lacuna); registros antigos usavam o texto inteiro da lacuna
+        if (p.lacuna) lac[chaveLacuna(p)] = semInfo ? "" : resp;
         else escl.push({ tema: p.tema, pergunta: p.pergunta, resposta: semInfo ? "Não tenho essa informação (completar depois)." : resp });
       }
-      r.esclarecimentos = JSON.stringify(escl).slice(0, 7900);
-      r.lacunas = JSON.stringify(lac).slice(0, 7900);
-      r.sem_info = sem.slice(0, 7900);
+      // nada é cortado: um JSON cortado fica ilegível e todas as respostas se perdem; acima do limite, recusa com aviso
+      const esclJson = JSON.stringify(escl), lacJson = JSON.stringify(lac);
+      if (esclJson.length > MAX_RESPOSTAS_ELAB || lacJson.length > MAX_RESPOSTAS_ELAB || sem.length > MAX_RESPOSTAS_ELAB)
+        return erro("As respostas ficaram longas demais para guardar. Resuma as respostas mais longas e envie de novo; nada foi perdido do que já estava salvo.");
+      r.esclarecimentos = esclJson;
+      r.lacunas = lacJson;
+      r.sem_info = sem;
       if (g.fase !== "completar") r.pre_rodadas = String(Number(r.pre_rodadas || 0) + 1);
       const { error } = await admin.from("analises").update({ respostas: r, status: "na_fila", perguntas: null, progresso: null, avisado_status: null })
         .eq("id", id).eq("status", "aguardando_informacoes");
