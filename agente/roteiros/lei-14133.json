@@ -1,7 +1,7 @@
 {
  "_sobre": "Roteiros de verificação do Agente Licitacon para contratações regidas pela Lei 14.133/2021. Cada item aponta o dispositivo legal (norma, art, disp) conferido automaticamente contra agente/normas/<norma>.json. disp usa os ids do arquivo da norma: caput, I, II, p1 (§ 1º), p1.I (§ 1º, inciso I), pu (parágrafo único), XXIII.a (inciso XXIII, alínea a). gravidade: alta = vício que compromete a legalidade ou a competitividade; media = falha que exige correção ou motivação; baixa = boa prática ou melhoria. obrigatorio: sim | condicional (ver 'quando') | recomendado. Fase de testes: somente a Lei 14.133/2021 é usada como fundamento.",
  "regime": "lei-14133",
- "versao": "2026-11-12",
+ "versao": "2026-12-01",
  "revisado_por_especialista": false,
  "documentos": {
   "etp": "Estudo Técnico Preliminar",
@@ -1245,7 +1245,7 @@
    "id": "ed-10",
    "doc": "edital",
    "titulo": "Tratamento diferenciado a ME e EPP",
-   "verificar": "O edital aplica o tratamento favorecido às microempresas e empresas de pequeno porte (LC 123/2006), observados os limites do art. 4º da Lei 14.133.",
+   "verificar": "O edital aplica o tratamento favorecido às microempresas e empresas de pequeno porte (LC 123/2006, arts. 42 a 49), observados os limites do art. 4º da Lei 14.133: empate ficto, regularidade fiscal tardia e, conforme o art. 48 da LC 123/2006, licitação exclusiva para ME/EPP nos itens de até R$ 80.000,00 (inciso I) e cota de até 25% nos bens divisíveis (inciso III), salvo as exceções do art. 49 devidamente justificadas.",
    "fundamento": [
     {
      "norma": "lei-14133",
@@ -1256,6 +1256,16 @@
      "norma": "lei-14133",
      "art": "4",
      "disp": "p1"
+    },
+    {
+     "norma": "lc-123",
+     "art": "48",
+     "disp": "I"
+    },
+    {
+     "norma": "lc-123",
+     "art": "48",
+     "disp": "III"
     }
    ],
    "obrigatorio": "sim",
@@ -1265,7 +1275,10 @@
    "temas": [
     "microempresa",
     "empresa de pequeno porte",
-    "tratamento diferenciado"
+    "tratamento diferenciado",
+    "cota reservada",
+    "licitação exclusiva",
+    "art. 48 LC 123"
    ]
   },
   {
@@ -1350,7 +1363,7 @@
    "id": "ed-14",
    "doc": "edital",
    "titulo": "Orçamento sigiloso motivado",
-   "verificar": "Se o orçamento estimado é sigiloso, há motivação e o sigilo não alcança os órgãos de controle; o valor é divulgado após o julgamento.",
+   "verificar": "Se o orçamento estimado é sigiloso, há motivação e o sigilo não alcança os órgãos de controle; o valor é divulgado após o julgamento. No critério de maior desconto, o preço estimado ou o máximo aceitável deve constar do edital (art. 24, parágrafo único): orçamento sigiloso nesse critério é falha.",
    "fundamento": [
     {
      "norma": "lei-14133",
@@ -1359,12 +1372,17 @@
     },
     {
      "norma": "lei-14133",
+     "art": "24",
+     "disp": "pu"
+    },
+    {
+     "norma": "lei-14133",
      "art": "18",
      "disp": "XI"
     }
    ],
    "obrigatorio": "condicional",
-   "quando": "Quando o orçamento for sigiloso.",
+   "quando": "Quando o orçamento for sigiloso ou o critério de julgamento for o maior desconto.",
    "gravidade": "media",
    "risco": "Sigilo sem motivação, ou com valor divulgado indevidamente, compromete a estratégia de preços e a transparência.",
    "dica": "Registre no processo o motivo do sigilo e o momento da divulgação.",

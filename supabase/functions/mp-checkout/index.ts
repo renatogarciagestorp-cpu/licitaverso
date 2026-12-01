@@ -12,7 +12,7 @@
 import {
   aplicarPagamento, clienteServico, conferirRenovacao, CORS, env, erro, mp, resposta, usuarioDaRequisicao, nivelDoToken } from "../_shared/comum.ts";
 import {
-  CONSULTORIA, type Ciclo, FRANQUIA_PRO_MES, FRANQUIA_PRO_SEMANA, inicioMesBR, MAX_DOCS_ANALISE, MAX_PAGINAS_ANALISE, MAX_PAGINAS_FRANQUIA, type Modalidade, type Plano, PLANOS,
+  CONSULTORIA, type Ciclo, FRANQUIA_PRO_MES, FRANQUIA_PRO_SEMANA, inicioMesBR, MAX_DOCS_ANALISE, MAX_PAGINAS_ANALISE, TIPOS_REGIME_ANALISE, type Modalidade, type Plano, PLANOS,
   precoAnalise, precoConsultoria, DOC_GERACAO, REGIMES_GERACAO, MAX_RESPOSTAS_GERACAO, precoPlano, TIPOS_DOC_ANALISE, FRANQUIA_EQUIPE_MES, MIN_ACESSOS_EQUIPE, MAX_ACESSOS_EQUIPE, precoEquipe,
 } from "../_shared/precos.ts";
 import { avisarEquipeNovaConsultoria } from "../_shared/consultoria.ts";
@@ -127,6 +127,15 @@ Deno.serve(async (req) => {
       const tipos = new Set(documentos.map((d) => d.tipo));
       if (regime !== "lei-13019" && (tipos.has("plano_trabalho") || tipos.has("planilha_parceria"))) {
         return erro("Plano de trabalho e planilha de custos da parceria são documentos da Lei 13.019/2014.");
+      }
+      // só tipos com roteiro de análise no regime escolhido (na Lei 13.019 não há ETP, TR nem matriz de riscos)
+      const semRoteiro = [...tipos].filter((t) => !TIPOS_REGIME_ANALISE[regime].includes(t));
+      if (semRoteiro.length) {
+        return erro("Nesse regime não há roteiro de análise para: " + semRoteiro.map((t) => TIPOS_DOC_ANALISE[t].nome).join(", ") + "."
+          + (regime === "lei-13019" ? " Na Lei 13.019/2014, envie o edital de chamamento, a dispensa ou inexigibilidade, o plano de trabalho e a planilha de custos da parceria." : ""));
+      }
+      if ([...tipos].every((t) => t === "memoria_calculo")) {
+        return erro("A memória de cálculo é analisada junto com o documento a que se refere (ETP, termo de referência, edital ou planilha). Envie também esse documento.");
       }
       if (corpo.obras && !tipos.has("planilha_obras")) return erro("Obras e serviços de engenharia: inclua a planilha orçamentária entre os documentos.");
       if (corpo.mao_de_obra && !tipos.has("planilha_mo")) return erro("Dedicação exclusiva de mão de obra: inclua a planilha de custos de mão de obra (IN 05/2017).");

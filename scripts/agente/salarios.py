@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""Referência de mercado para o custo de mão de obra: média salarial do estado no site salario.com.br (dados do Novo CAGED,
-salário-base em carteira, últimos 12 meses). Não é parâmetro normativo — serve como indicador de mercado para o parecer.
+"""Referência de mercado para o SALÁRIO-BASE: média salarial do estado no site salario.com.br (dados do Novo CAGED,
+salário-base em carteira, últimos 12 meses). Não é parâmetro normativo.
+
+Decisão do especialista (01/12/2026): o parâmetro principal do salário é o piso da convenção coletiva (CCT) da categoria e da
+base territorial. Esta referência serve só quando a administração adota salário-base MAIOR que o piso da CCT: compara-se então
+salário-base (planilha) × salário-base médio de mercado (site), ajustado à jornada, para ver se o valor maior é compatível.
+Nunca se compara o custo total da planilha (Módulos 1 a 4 ou preço do posto) com salário + encargos do site.
 
 Entrada: JSON de postos (saída de extrair-postos.py): {"uf": "RJ", "postos": [{"funcao", "cbo", "uf", "salario_base",
 "jornada_semanal", "custo_total_mensal", "quantidade"}]}
 Saída: mesmo JSON com "referencia" em cada posto e a situação da comparação.
 
-Uso: python3 scripts/agente/salarios.py postos.json saida.json
+Uso: python3 scripts/agente/salarios.py postos.json saida.json [--uf RJ]
 """
 import difflib, html as htmllib, json, re, sys, time, unicodedata, urllib.request
 
@@ -92,18 +97,17 @@ def media_estado(url_prof, uf):
 
 
 def comparar(p, ref):
-    """Economicidade: custo do profissional na planilha (Módulos 1 a 4 — remuneração, encargos e benefícios, provisão para rescisão e
-    reposição do ausente, ou seja, o custo total do empregado antes de insumos, custos indiretos, tributos e lucro) × "custo para a
-    empresa" informado pelo site para o salário médio do estado (salário + encargos), ajustado à jornada da planilha."""
-    base = p.get("custo_modulos_1_a_4")
-    if not base or not ref or not ref.get("custo_empresa"):
+    """Salário-base da planilha × salário-base médio do estado (salario.com.br), ajustado à jornada da planilha.
+    Mesma base dos dois lados (salário em carteira, sem adicionais, encargos ou benefícios)."""
+    base = p.get("salario_base")
+    if not base or not ref or not ref.get("media"):
         return None, None
-    ref_custo = ref["custo_empresa"]
+    ref_sal = ref["media"]
     if ref.get("jornada") and p.get("jornada_semanal"):
-        ref_custo = ref_custo * float(p["jornada_semanal"]) / ref["jornada"]
-    desvio = float(base) / ref_custo - 1
+        ref_sal = ref_sal * float(p["jornada_semanal"]) / ref["jornada"]
+    desvio = float(base) / ref_sal - 1
     sit = "acima" if desvio > TOLERANCIA else ("atencao" if desvio > 0 else "compativel")
-    return sit, {"custo_referencia_ajustado": round(ref_custo, 2), "desvio": round(desvio, 4)}
+    return sit, {"salario_referencia_ajustado": round(ref_sal, 2), "desvio": round(desvio, 4)}
 
 
 ARQUIVO = ("não analisado: {o_que} no arquivo fornecido, em razão da qualidade da digitalização; a análise não foi realizada para "
@@ -112,10 +116,16 @@ ARQUIVO = ("não analisado: {o_que} no arquivo fornecido, em razão da qualidade
 
 def main():
     dados = json.load(open(sys.argv[1], encoding="utf-8"))
+    # UF do órgão contratante (PNCP ou extração dos itens), quando conhecida: prevalece sobre a sigla lida na planilha
+    uf_orgao = sys.argv[sys.argv.index("--uf") + 1].upper() if "--uf" in sys.argv else ""
+    if uf_orgao in UFS:
+        dados["uf"] = uf_orgao
+    else:
+        uf_orgao = ""
     cache = {}
     for p in dados.get("postos", []):
         cbo = re.sub(r"\D", "", str(p.get("cbo") or ""))[:6]
-        uf = (p.get("uf") or dados.get("uf") or "").upper()
+        uf = (uf_orgao or p.get("uf") or dados.get("uf") or "").upper()
         p["referencia"], p["situacao"] = None, "sem_referencia"
         if p.get("legivel") is False or len(cbo) != 6:
             p["situacao"] = "nao_analisado_arquivo"
@@ -124,9 +134,9 @@ def main():
         if uf not in UFS:
             p["motivo"] = "UF da prestação não identificada"
             continue
-        if not p.get("custo_modulos_1_a_4"):
+        if not p.get("salario_base"):
             p["situacao"] = "nao_analisado_arquivo"
-            p["motivo"] = ARQUIVO.format(o_que="o custo do profissional (Módulos 1 a 4) não pôde ser lido com segurança")
+            p["motivo"] = ARQUIVO.format(o_que="o salário-base do posto não pôde ser lido com segurança")
             continue
         if cbo not in cache:
             cache[cbo] = paginas_do_cbo(cbo)
@@ -137,8 +147,8 @@ def main():
                            "forneceu o arquivo confirmar o CBO em versão legível")
             continue
         ref = media_estado(prof["url"], uf)
-        if not ref or not ref.get("custo_empresa"):
-            p["motivo"] = "o site não informa média e custo para a empresa no estado"
+        if not ref or not ref.get("media"):
+            p["motivo"] = "o site não informa a média salarial da ocupação no estado"
             continue
         ref["ocupacao_site"] = prof["nome"]
         p["referencia"] = ref
@@ -147,7 +157,8 @@ def main():
             p["situacao"] = sit
             p.update(comp)
         time.sleep(1)
-    dados["fonte"] = {"nome": "Salario.com.br — pesquisa salarial (dados do Novo CAGED/MTE, últimos 12 meses): salário médio do estado e custo para a empresa",
+    dados["fonte"] = {"nome": "Salario.com.br — pesquisa salarial (dados do Novo CAGED/MTE, últimos 12 meses): salário-base médio do estado",
+                      "uso": "só para avaliar salário-base adotado acima do piso da convenção coletiva",
                       "url": BASE, "tolerancia": TOLERANCIA}
     json.dump(dados, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for p in dados.get("postos", []):

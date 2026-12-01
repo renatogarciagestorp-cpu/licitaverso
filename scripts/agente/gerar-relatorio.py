@@ -798,45 +798,44 @@ def _brl(v):
 SIT_PRECO = {"indicio": ("Indício de sobrepreço", "alta"), "atencao": ("Ponto de atenção", "media"), "compativel": ("Compatível", "ok"),
              "amostra_insuficiente": ("Amostra insuficiente", "na"), "amostra_heterogenea": ("Amostra heterogênea", "na")}
 
-SIT_SAL = {"acima": ("Acima da referência", "alta"), "atencao": ("Ligeiramente acima", "media"), "compativel": ("Compatível", "ok"),
+SIT_SAL = {"acima": ("Acima da média", "media"), "atencao": ("Ligeiramente acima", "baixa"), "compativel": ("Compatível", "ok"),
            "sem_referencia": ("Sem referência", "na"), "nao_analisado_arquivo": ("Não analisado (arquivo)", "media")}
 
 
 def secao_salarios(doc, sal, num):
-    titulo(doc, f"{num} Custo da mão de obra: referência de mercado")
-    paragrafo(doc, "A economicidade do custo da mão de obra foi avaliada pelo custo total do profissional na planilha de custos e formação "
-                   "de preços — Módulos 1 a 4: remuneração, encargos e benefícios, provisão para rescisão e reposição do profissional ausente "
-                   "—, e não pelo salário-base. Esse custo foi comparado com o custo para a empresa correspondente ao salário médio da "
-                   "mesma ocupação (CBO) no estado, divulgado pelo sítio Salario.com.br a partir dos registros do Novo CAGED (Ministério do "
-                   "Trabalho e Emprego, últimos 12 meses), ajustado à jornada semanal da planilha. Insumos, custos indiretos, tributos e lucro "
-                   "(Módulos 5 e 6) não entram na comparação, porque não compõem o custo do empregado informado pela fonte. Não há norma que "
-                   "adote essa fonte como balizador: a comparação é um indicador de mercado, que aponta pontos a verificar.", depois=6)
+    titulo(doc, f"{num} Salário-base da mão de obra: referência de mercado")
+    paragrafo(doc, "O parâmetro do salário é o piso da convenção coletiva da categoria e da base territorial do serviço, examinado na "
+                   "análise dos itens. A referência de mercado abaixo serve apenas para os postos em que a administração adotou salário-base "
+                   "maior que o piso da convenção: compara-se o salário-base da planilha com o salário-base médio da mesma ocupação (CBO) no "
+                   "estado, divulgado pelo sítio Salario.com.br a partir dos registros do Novo CAGED (Ministério do Trabalho e Emprego, últimos "
+                   "12 meses), ajustado à jornada semanal da planilha — mesma base dos dois lados, sem encargos nem benefícios. Para o posto "
+                   "com salário-base igual ao piso da convenção, a comparação é só informativa. Não há norma que adote essa fonte como "
+                   "balizador: a diferença indica ponto a justificar, e não sobrepreço.", depois=6)
     postos = sal.get("postos", [])
     t = tabela_sem_bordas(doc, len(postos) + 1, 6, [4.2, 2.5, 2.5, 2.3, 1.3, 3.2])
-    for i, h in enumerate(["Função (CBO)", "Custo do profissional (mês)", "Mercado: referência ajustada", "Diferença (mês)", "Dif. %", "Situação"]):
+    for i, h in enumerate(["Função (CBO)", "Salário-base (planilha)", "Mercado: média ajustada", "Diferença (mês)", "Dif. %", "Situação"]):
         c = t.rows[0].cells[i]; sombrear(c, C["marinho"]); margens_celula(c, 0.1)
         p = c.paragraphs[0]; fmt(p, recuo1=0, entre=1.0, alinh=WD_ALIGN_PARAGRAPH.LEFT); run(p, h.upper(), negrito=True, tam=7.5, hexa="FFFFFF")
     for k, r in enumerate(postos, 1):
         rot, cor_ = SIT_SAL.get(r.get("situacao"), (r.get("situacao", ""), "na"))
-        vals = [f"{r.get('funcao', '')[:60]} ({r.get('cbo') or '—'})", _brl(r["custo_modulos_1_a_4"]) if r.get("custo_modulos_1_a_4") and r.get("situacao") != "nao_analisado_arquivo" else "—",
-                _brl(r["custo_referencia_ajustado"]) if r.get("custo_referencia_ajustado") else "—",
-                _brl_s(r["custo_modulos_1_a_4"] - r["custo_referencia_ajustado"]) if r.get("custo_referencia_ajustado") and r.get("custo_modulos_1_a_4") else "—",
-                _pct(r["desvio"]) if r.get("desvio") is not None else "—", rot]
+        ref_aj = r.get("salario_referencia_ajustado")
+        vals = [f"{r.get('funcao', '')[:60]} ({r.get('cbo') or '—'})", _brl(r["salario_base"]) if r.get("salario_base") and r.get("situacao") != "nao_analisado_arquivo" else "—",
+                _brl(ref_aj) if ref_aj else "—",
+                _brl_s(r["salario_base"] - ref_aj) if ref_aj and r.get("salario_base") else "—",
+                _pct(r["desvio"]) if r.get("desvio") is not None and ref_aj else "—", rot]
         for i, v in enumerate(vals):
             c = t.rows[k].cells[i]; bordas(c, bottom=(C["linha"], 4)); margens_celula(c, 0.1)
             if k % 2 == 0: sombrear(c, "FAFBFC")
             p = c.paragraphs[0]; fmt(p, recuo1=0, entre=1.0, alinh=WD_ALIGN_PARAGRAPH.LEFT)
             run(p, v, tam=8, negrito=(i == 5), hexa=C[cor_] if i == 5 else None)
-    for r in [x for x in postos if x.get("situacao") in ("acima", "atencao")]:
+    for r in [x for x in postos if x.get("situacao") in ("acima", "atencao") and x.get("salario_referencia_ajustado")]:
         ref = r["referencia"]
         p = fmt(doc.add_paragraph(), recuo1=0, depois=4, antes=4, alinh=WD_ALIGN_PARAGRAPH.LEFT)
         run(p, f"{r.get('funcao')}: ", negrito=True, hexa=C[SIT_SAL[r['situacao']][1]])
-        run(p, f"custo do profissional de {_brl(r['custo_modulos_1_a_4'])} por mês"
-               + (f" (custo total do posto: {_brl(r['custo_total_mensal'])})" if r.get("custo_total_mensal") else "")
-               + f", contra custo para a empresa de {_brl(ref['custo_empresa'])} no estado (salário médio de {_brl(ref['media'])}, "
-               f"{ref.get('jornada') or '—'} h semanais), {format(r['desvio'], '+.1%').replace('.', ',')} em relação à referência ajustada. "
-               "Recomenda-se rever a composição da planilha — salário e piso da convenção da categoria e da base territorial, encargos, "
-               "benefícios e provisões — e, se mantido o valor, registrar a justificativa no processo. ")
+        run(p, f"salário-base de {_brl(r['salario_base'])} por mês, contra salário-base médio de {_brl(ref['media'])} no estado "
+               f"({ref.get('jornada') or '—'} h semanais), {format(r['desvio'], '+.1%').replace('.', ',')} em relação à média ajustada à jornada. "
+               "Se o salário-base adotado for maior que o piso da convenção coletiva, recomenda-se registrar no processo a motivação do valor "
+               "maior (por exemplo, qualificação exigida ou dificuldade de contratação); se for igual ao piso, a diferença não requer providência. ")
         link(p, "[fonte]", ref["url"], tam=8.5)
     for r in [x for x in postos if x.get("situacao") in ("nao_analisado_arquivo", "sem_referencia")]:
         p = fmt(doc.add_paragraph(), recuo1=0, depois=4, antes=2, alinh=WD_ALIGN_PARAGRAPH.LEFT)

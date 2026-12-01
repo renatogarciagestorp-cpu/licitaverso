@@ -7682,7 +7682,7 @@ const CONSULTORIA = [
 ];
 const AN_DOC_NOME = { edital: "Edital", etp: "Estudo Técnico Preliminar", tr: "Termo de Referência", riscos: "Matriz de Riscos", planilha: "Planilha de custos", plano_trabalho: "Plano de trabalho", multiplos: "Análise de documentos" };
 const AN_REGIMES = [["lei-14133", "Lei 14.133/2021", "Administração pública"], ["lei-13303", "Lei 13.303/2016", "Empresas estatais"], ["lei-13019", "Lei 13.019/2014", "Parcerias com OSC"]];
-// documentos aceitos (até 3 por análise). formato pdf = só PDF; planilha = Excel (recomendado) ou PDF
+// documentos aceitos (até 60 por análise, 300 páginas somadas). formato pdf = só PDF; planilha = Excel (recomendado) ou PDF
 const AN_TIPOS = [
   ["edital", "Edital (com minutas)", "pdf", "Edital e anexos: minuta do contrato, da ata ou do termo de colaboração."],
   ["direta", "Contratação direta (dispensa ou inexigibilidade)", "pdf", "Processo de dispensa ou inexigibilidade: justificativa, enquadramento, razão da escolha, preço, habilitação e autorização. Na Lei 13.019, dispensa ou inexigibilidade de chamamento público."],
@@ -7696,9 +7696,16 @@ const AN_TIPOS = [
   ["planilha_parceria", "Planilha de custos da parceria (Lei 13.019)", "planilha", "Detalhamento de tudo o que será implementado e adquirido na execução, com o custo total da parceria."]
 ];
 const AN_TIPO = Object.fromEntries(AN_TIPOS.map(([id, nome, formato, dica]) => [id, { id, nome, formato, dica }]));
+// tipos com roteiro de análise em cada regime (o mesmo de TIPOS_REGIME_ANALISE em supabase/functions/_shared/precos.ts):
+// na Lei 13.019 não há ETP, TR nem matriz de riscos (o plano de trabalho e a planilha da parceria fazem esse papel)
+const AN_TIPOS_REGIME = {
+  "lei-14133": ["edital", "direta", "etp", "tr", "riscos", "memoria_calculo", "planilha_mo", "planilha_obras"],
+  "lei-13303": ["edital", "direta", "etp", "tr", "riscos", "memoria_calculo", "planilha_mo", "planilha_obras"],
+  "lei-13019": ["edital", "direta", "plano_trabalho", "planilha_parceria", "memoria_calculo", "planilha_mo", "planilha_obras"]
+};
+const anTipoNoRegime = (regime, tipo) => (AN_TIPOS_REGIME[regime] || AN_TIPOS_REGIME["lei-14133"]).includes(tipo);
 const AN_MAX_DOCS = 60; // sem limite prático: o que limita é a soma das páginas
 const AN_MAX_PAGINAS = 300; // soma das páginas dos documentos da análise
-const AN_MAX_PAGINAS_FRANQUIA = 300; // análise da franquia (Pro, teste e equipes): soma das páginas
 const AN_ANEXO_MB = 25;
 const AN_PRECO = 290;
 const DESCONTO_FUNDADOR = 0.3; // o mesmo de supabase/functions/_shared/precos.ts
@@ -8183,11 +8190,11 @@ const AN_DESCONTO = { basico: 0.1, premium: 0.15, pro: 0.3 };
 const AN_MAX_MB = 25;
 const AN_MAX_NORMAS = 3;
 const AN_NORMA_MB = 15;
-const AN_TERMO_VERSAO = "2026-11-13";
+const AN_TERMO_VERSAO = "2026-12-01";
 const AN_TERMO = [
   "Natureza: parecer técnico em gestão de licitações e contratos, elaborado de forma automatizada por inteligência artificial a partir do roteiro de verificação do Licitacon. Não é parecer jurídico e não substitui a análise jurídica prévia do órgão (Lei 14.133/2021, art. 53).",
   "Parecer opinativo: o parecer aponta todos os aspectos identificados, dos críticos aos de baixa vulnerabilidade, e recomenda providências, mas não vincula quem o recebe. A decisão de ajustar ou manter cada ponto, e a responsabilidade por ela, é exclusivamente sua (STF, MS 24.631/DF; Decreto-Lei 4.657/1942, art. 28).",
-  "Escopo: os documentos que você escolher, até 300 páginas somadas por análise, entre ETP, termo de referência, matriz de riscos, edital, memória de cálculo, plano de trabalho, planilha de custos de mão de obra (IN 05/2017), planilha orçamentária de obras e serviços de engenharia e planilha de custos da parceria (Lei 13.019), cada um com até 200 páginas e 25 MB. Documentos digitalizados (imagem) são lidos por reconhecimento óptico de caracteres (OCR); com digitalização de baixa qualidade, trechos podem ser lidos com erro. Regime: a análise segue a lei que rege a contratação (Lei 14.133/2021; Lei 13.303/2016, para empresas estatais; ou Lei 13.019/2014, para parcerias com organizações da sociedade civil). Obras e serviços de engenharia exigem a planilha orçamentária; serviços com dedicação exclusiva de mão de obra exigem a planilha de custos de mão de obra e, como anexo extra, a convenção coletiva; parcerias exigem a planilha de custos da parceria. Sem esses arquivos não é possível avaliar a economicidade, a vantajosidade e o sobrepreço. Arquivo ou trecho ilegível não é presumido: o parecer registra que não foi possível analisá-lo. A análise considera a legislação nacional aplicável a todos os entes (Constituição Federal, Lei 14.133/2021, LRF, LC 123/2006, LINDB, entre outras) e, como parâmetro técnico, instruções normativas, cadernos e manuais federais e do TCU.",
+  "Escopo: os documentos que você escolher, até 300 páginas somadas por análise, entre ETP, termo de referência, matriz de riscos, edital, memória de cálculo, plano de trabalho, planilha de custos de mão de obra (IN 05/2017), planilha orçamentária de obras e serviços de engenharia e planilha de custos da parceria (Lei 13.019), conforme o regime (na Lei 13.019 não há ETP, termo de referência nem matriz de riscos), cada arquivo com até 25 MB; planilhas em Excel entram na soma pela quantidade de texto (cerca de 3.000 caracteres por página). Documentos digitalizados (imagem) são lidos por reconhecimento óptico de caracteres (OCR); com digitalização de baixa qualidade, trechos podem ser lidos com erro. Regime: a análise segue a lei que rege a contratação (Lei 14.133/2021; Lei 13.303/2016, para empresas estatais; ou Lei 13.019/2014, para parcerias com organizações da sociedade civil). Obras e serviços de engenharia exigem a planilha orçamentária; serviços com dedicação exclusiva de mão de obra exigem a planilha de custos de mão de obra e, como anexo extra, a convenção coletiva; parcerias exigem a planilha de custos da parceria. Sem esses arquivos não é possível avaliar a economicidade, a vantajosidade e o sobrepreço. Arquivo ou trecho ilegível não é presumido: o parecer registra que não foi possível analisá-lo. A análise considera a legislação nacional aplicável a todos os entes (Constituição Federal, Lei 14.133/2021, LRF, LC 123/2006, LINDB, entre outras) e, como parâmetro técnico, instruções normativas, cadernos e manuais federais e do TCU.",
   "Regulamentação específica (opcional): você pode anexar até 3 normas próprias (decreto estadual ou municipal, regulamento interno de licitações de estatal etc.), em PDF ou Word, que o agente aplica em complemento à legislação nacional, apontando eventual conflito. Você é responsável pela vigência e fidelidade do texto enviado.",
   "Prazo: o tempo de análise depende da quantidade de documentos, da qualidade dos arquivos (documento digitalizado exige reconhecimento de texto) e da complexidade da contratação. A estimativa é calculada na página de envio, a partir dos arquivos escolhidos. Você recebe um aviso por e-mail e baixa o parecer em PDF e Word nesta página.",
   "Valores e cota: análise a R$ 290,00 para quem não é assinante; assinantes do Básico têm 10% de desconto e do Premium, 15%, e pagam antes de enviar os documentos. O plano Pro inclui 8 por mês (do dia 1º ao último dia do mês, sem acúmulo), somando análises e documentos criados, sem custo adicional; acima disso, a análise sai com 30% de desconto. A análise incluída no plano aceita até 300 páginas, somando os documentos. Análise que não puder ser concluída por falha técnica não consome a cota; a paga é reprocessada ou estornada.",
@@ -15668,6 +15675,24 @@ class Component extends DCLogic {
       const buf = new Uint8Array(await f.arrayBuffer());
       let txt = "";
       for (let k = 0; k < buf.length; k += 65536) txt += String.fromCharCode.apply(null, buf.subarray(k, k + 65536));
+      // PDF com "object streams" (PDF 1.5+): os objetos das páginas ficam comprimidos; descomprime esses fluxos (FlateDecode) no navegador
+      if (!/\/Type\s*\/Page(?![a-zA-Z])/.test(txt) && /\/Type\s*\/ObjStm/.test(txt) && typeof DecompressionStream !== "undefined") {
+        const re = /\/Type\s*\/ObjStm[^]*?stream\r?\n/g;
+        let m, n = 0, extra = "";
+        while ((m = re.exec(txt)) && n++ < 300) {
+          const ini = m.index + m[0].length, fim = txt.indexOf("endstream", ini);
+          if (fim < 0) break;
+          let f2 = fim;
+          while (f2 > ini && (buf[f2 - 1] === 10 || buf[f2 - 1] === 13)) f2--;  // fim de linha antes de "endstream" não é dado comprimido
+          try {
+            const fluxo = new Blob([buf.subarray(ini, f2)]).stream().pipeThrough(new DecompressionStream("deflate"));
+            const dec = new Uint8Array(await new Response(fluxo).arrayBuffer());
+            for (let k = 0; k < dec.length; k += 65536) extra += String.fromCharCode.apply(null, dec.subarray(k, k + 65536));
+          } catch (e) { /* fluxo com outro filtro ou corrompido: segue */ }
+          re.lastIndex = fim;
+        }
+        txt += extra;
+      }
       let pg = (txt.match(/\/Type\s*\/Page(?![a-zA-Z])/g) || []).length;
       if (!pg) { const c = [...txt.matchAll(/\/Count\s+(\d+)/g)].map((m) => +m[1]); pg = c.length ? Math.max(...c) : 0; }
       const fontes = (txt.match(/\/Font\b/g) || []).length;
@@ -15760,6 +15785,12 @@ class Component extends DCLogic {
     if (docs.some((d) => !d.tipo || !d.arquivo)) { erro("Cada documento precisa do tipo e do arquivo."); return; }
     const tipos = docs.map((d) => d.tipo);
     if (an.regime !== "lei-13019" && tipos.some((t) => t === "plano_trabalho" || t === "planilha_parceria")) { erro("Plano de trabalho e planilha de custos da parceria são documentos da Lei 13.019/2014."); return; }
+    const semRoteiro = [...new Set(tipos.filter((t) => !anTipoNoRegime(an.regime, t)))];
+    if (semRoteiro.length) {
+      erro("Nesse regime não há roteiro de análise para: " + semRoteiro.map((t) => AN_TIPO[t].nome).join(", ") + "."
+        + (an.regime === "lei-13019" ? " Na Lei 13.019/2014, envie o edital de chamamento, a dispensa ou inexigibilidade, o plano de trabalho e a planilha de custos da parceria." : "")); return;
+    }
+    if (tipos.every((t) => t === "memoria_calculo")) { erro("A memória de cálculo é analisada junto com o documento a que se refere (ETP, termo de referência, edital ou planilha). Inclua também esse documento."); return; }
     const falta = this.tiposExigidos(an).find((t) => !tipos.includes(t));
     if (falta) { erro("Inclua entre os documentos: " + AN_TIPO[falta].nome + ". Sem esse arquivo não é possível avaliar a economicidade e o sobrepreço."); return; }
     if (an.mdo && !an.cct) { erro("Anexe a convenção ou acordo coletivo usado na composição do salário (PDF ou Word)."); return; }
@@ -15781,16 +15812,21 @@ class Component extends DCLogic {
     };
     const enviados = [];
     let cct = null;
+    // envio recusado ou interrompido: apaga do armazenamento o que já subiu (LGPD; a limpeza diária também remove órfãos após 30 dias)
+    const apagarEnviados = async () => {
+      const caminhos = enviados.map((x) => x.arquivo).concat(cct ? [cct.arquivo] : []);
+      if (caminhos.length) { try { await this.sb.storage.from("analises").remove(caminhos); } catch (e) {} }
+    };
     try {
       for (const d of docs) enviados.push({ tipo: d.tipo, arquivo: await subir(d.arquivo, d.tipo), nome_arquivo: d.arquivo.name, paginas: d.paginas });
       if (an.mdo && an.cct) cct = { arquivo: await subir(an.cct, "cct"), nome_arquivo: an.cct.name };
-    } catch (e) { erro("Não foi possível enviar o arquivo " + e.message + ". Tente de novo."); return; }
+    } catch (e) { await apagarEnviados(); erro("Não foi possível enviar o arquivo " + e.message + ". Tente de novo."); return; }
     const est = this.estimativaAnalise(an);
     const { error } = await this.sb.functions.invoke("mp-checkout", {
       body: { acao: "enviar_analise", id: cred.id, regime: an.regime, obras: !!an.obras, mao_de_obra: !!an.mdo, documentos: enviados, cct,
               normas: (an.normas || []).slice(0, AN_MAX_NORMAS), pncp_link: (an.pncp || "").trim() }
     });
-    if (error) { erro(await erroDaFuncao(error)); return; }
+    if (error) { const msg = await erroDaFuncao(error); await apagarEnviados(); erro(msg); return; }
     this.setState({ an: { ...this.state.an, enviando: false, etapa: "info", aceite: false, obras: null, mdo: null, cct: null, pncp: "", normas: [],
       docs: [{ tipo: "", arquivo: null, paginas: null, escaneado: false }],
       ok: "✓ Documentos recebidos. Estimativa: " + (est ? "entre " + est.min + " e " + est.max + " minutos" : "em instantes") + ". Você recebe um e-mail quando o parecer estiver pronto." } });
@@ -17383,7 +17419,7 @@ class Component extends DCLogic {
       anPedeRilc: s.an.regime === "lei-13303" && !((s.an.normas || []).length),
       anRegimes: AN_REGIMES.map(([id, nome, sub]) => ({ nome, sub, ativo: s.an.regime === id, ...corBotao(s.an.regime === id),
         escolher: () => this.setState({ an: { ...this.state.an, regime: id, erro: "",
-          docs: this.state.an.docs.map((d) => (id !== "lei-13019" && (d.tipo === "plano_trabalho" || d.tipo === "planilha_parceria") ? { tipo: "", arquivo: null, paginas: null, escaneado: false } : d)) } }) })),
+          docs: this.state.an.docs.map((d) => (d.tipo && !anTipoNoRegime(id, d.tipo) ? { tipo: "", arquivo: null, paginas: null, escaneado: false } : d)) } }) })),
       anPerguntas: [
         ["mdo", "A contratação é de profissional para prestar serviço com dedicação exclusiva (mão de obra residente)?", "Se sim, inclua a planilha de custos de mão de obra (IN 05/2017) e anexe a convenção coletiva."],
         ["obras", "É obra ou serviço de engenharia?", "Se sim, inclua a planilha orçamentária (com e sem BDI, tabelas e datas-base)."]
@@ -17395,7 +17431,7 @@ class Component extends DCLogic {
         return t.length ? "Obrigatório nesta análise: " + t.join("; ") + (s.an.mdo ? "; e a convenção coletiva como anexo extra." : ".") : "";
       })(),
       anSlots: s.an.docs.map((d, i) => {
-        const opcoes = AN_TIPOS.filter(([id]) => (s.an.regime === "lei-13019" || (id !== "plano_trabalho" && id !== "planilha_parceria")))
+        const opcoes = AN_TIPOS.filter(([id]) => anTipoNoRegime(s.an.regime, id))
           .map(([id, nome]) => ({ id, nome, sel: d.tipo === id }));
         const t = AN_TIPO[d.tipo];
         return { n: i + 1, opcoes, temTipo: !!t, dica: t ? t.dica : "Escolha o tipo do documento.",
