@@ -58,6 +58,7 @@
 - Ambiente de nuvem `licitaverso`: rede limitada; tribunais não estão liberados (por isso o leitor do GitHub).
 
 ## 4. Últimas mudanças (mais recentes primeiro)
+- 01/12: busca rápida publicada no site e na página do Acervo; revisão com agentes do Parecerista, Elaborador e Calculadora (`reviews/revisao-2026-12-01.md`).
 - 01/12: busca da Biblioteca ~10× mais rápida (texto normalizado uma vez por documento, espera 180 ms após a digitação, lista em páginas de 60 com "Mostrar mais"); a busca passa a exigir todas as palavras digitadas, em qualquer ordem. A página-fonte (artifact do Acervo) ainda tem a busca antiga.
 - 01/12: analisados o PDF "O TCU e a Reforma Tributária" e a planilha de reequilíbrio tributário; propostas para a calculadora (conferir o pedido da empresa, créditos por nota fiscal, conferência da composição) aguardando decisão.
 - 23/11: a leitura antecipada (segunda 7h50) não rodou antes das coletas do RJ (atraso do agendamento do GitHub); as
@@ -73,6 +74,7 @@
   edital sem exigência de 3 documentos; Parecerista com 300 páginas somadas.
 
 ## 5. Pendências
+- **Revisão de 01/12** (`reviews/revisao-2026-12-01.md`): 9 achados ALTA, 21 MÉDIA no Parecerista, Elaborador e Calculadora, aguardando decisão do que corrigir; P8 e P10 dependem de posição do especialista.
 - **14/12/2026 10h**: conferir se o TCE-RJ e o TJ-RJ voltaram a ser lidos pelo Firecrawl (lembrete agendado
   trig_01K2qKM6tZVmba9G16xcNR3y). Até 09/12 essas duas fontes falham com 402 (sem custo).
 - **30/11/2026**: primeira leitura antecipada de domingo (29/11) e coletas do RJ de segunda — conferir `lidas/rj-20261130` e
