@@ -101,7 +101,7 @@
   edital sem exigência de 3 documentos; Parecerista com 300 páginas somadas.
 
 ## 5. Pendências
-- **Revisão de 01/12** (`reviews/revisao-2026-12-01.md`): 9 achados ALTA, 21 MÉDIA no Parecerista, Elaborador e Calculadora, aguardando decisão do que corrigir; P8 e P10 dependem de posição do especialista.
+- **Revisão de 01/12** (`reviews/revisao-2026-12-01.md`): achados ALTA e MÉDIA corrigidos no ramo de trabalho (decisões do especialista: salario.com.br só quando o salário adotado passa do piso da CCT; IN 05/2017 continua obrigatória na equipe da parceria). Falta publicar; depois, rodar o workflow do Supabase para os SQL novos (zz-zj, zz-zk).
 - Elaborador: atualizar `LIMITE_ART75_I` (modelo_etp.py) e `ELAB_LIMITE_ART75_I` (site) com o decreto de 2027 (art. 182).
   A Pesquisa de preços do site (`PP_ME_EPP = 80000`) ainda usa R$ 80 mil fixo (fora do Elaborador; ajustar em 2027).
 - Parecerista: acrescentar a `VALORES_14133` (scripts/agente/analisar.py) o decreto de cada novo ano (art. 182), todo janeiro.
