@@ -52,6 +52,7 @@
 | Coleta Sul e Centro-Oeste | trig_01JDWVhzkgzayDYgQ2yoKyMy | sex 7h37 |
 | Atualizar site (reconciliação) | trig_014M6zqCFtnWP2ggrL2DBEnL | dias úteis 9h03 |
 | Resumo semanal | trig_01DoLvqv74fESijknkGD5mY9 | semanal |
+| Conferir alíquotas CBS/IBS e (em janeiro) valores da Lei 14.133 e limite ME/EPP | trig_01Te2foaGTD3yzx98P9Ysrfp | dia 6 de cada mês, 10h23 (só relata) |
 
 - As coletas do RJ não têm conector de envio ao GitHub (só leem o repositório); as regionais têm o conector Claude Code Remote.
 - `create_trigger` não consegue definir conectores nesta organização; `update_trigger` preserva conectores, modelo e permissões.
