@@ -105,7 +105,7 @@
   edital sem exigência de 3 documentos; Parecerista com 300 páginas somadas.
 
 ## 5. Pendências
-- **Chave `SUPABASE_ACCESS_TOKEN`** (GitHub → Supabase, projeto Sitelicitateca), criada em 02/12/2026 com validade de menos de 1 ano: conferir a data em supabase.com/dashboard/account/tokens e trocar antes de vencer (senão a publicação das funções de pagamento falha).
+- **Chave `SUPABASE_ACCESS_TOKEN`** (GitHub → Supabase, projeto Sitelicitateca), criada em 02/12/2026, **vence em 30/11/2027** (se a tela não aceitou data personalizada, conferir em supabase.com/dashboard/account/tokens): trocar antes de vencer; lembrete agendado para 01/11/2027 (senão a publicação das funções de pagamento falha).
 - **Revisão de 01/12** (`reviews/revisao-2026-12-01.md`): achados ALTA e MÉDIA corrigidos no ramo de trabalho (decisões do especialista: salario.com.br só quando o salário adotado passa do piso da CCT; IN 05/2017 continua obrigatória na equipe da parceria). Publicado em 02/12 (site, funções e SQL).
 - Elaborador: atualizar `LIMITE_ART75_I` (modelo_etp.py) e `ELAB_LIMITE_ART75_I` (site) com o decreto de 2027 (art. 182).
 - Parecerista: acrescentar a `VALORES_14133` (scripts/agente/analisar.py) o decreto de cada novo ano (art. 182), todo janeiro.
