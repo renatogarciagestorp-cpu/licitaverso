@@ -66,14 +66,21 @@ export const TIPOS_DOC_ANALISE: Record<string, { nome: string; formato: "pdf" | 
   planilha_obras: { nome: "Planilha orçamentária (obras e serviços de engenharia)", formato: "planilha" },
   planilha_parceria: { nome: "Planilha de custos da parceria (Lei 13.019)", formato: "planilha" },
 };
-export const MAX_DOCS_ANALISE = 60; // sem limite prático de documentos: o que limita é a soma das páginas
+/** Tipos de documento com roteiro de análise em cada regime (agente/roteiros e módulos; o mesmo de TIPOS_REGIME em
+ *  scripts/agente/fila.py e AN_TIPOS_REGIME no site). Na Lei 13.019 não há ETP, TR nem matriz de riscos: o plano de trabalho
+ *  e a planilha da parceria fazem esse papel. A memória de cálculo só acompanha outro documento. */
+export const TIPOS_REGIME_ANALISE: Record<string, string[]> = {
+  "lei-14133": ["edital", "direta", "etp", "tr", "riscos", "memoria_calculo", "planilha_mo", "planilha_obras"],
+  "lei-13303": ["edital", "direta", "etp", "tr", "riscos", "memoria_calculo", "planilha_mo", "planilha_obras"],
+  "lei-13019": ["edital", "direta", "plano_trabalho", "planilha_parceria", "memoria_calculo", "planilha_mo", "planilha_obras"],
+};
+export const MAX_DOCS_ANALISE = 5; // até 5 documentos e 300 páginas somadas por análise; mais documentos = nova análise
 export const ANALISE_AVULSA = 290;
 /** Não assinante: R$ 290 por análise. Básico 10% e Premium 15% de desconto; Pro: 8 por mês incluídas e, acima disso, 30% de desconto. */
 export const DESCONTO_ANALISE: Record<string, number> = { basico: 0.1, premium: 0.15, pro: 0.3 };
 export const FRANQUIA_PRO_MES = 8; // Pro individual: análises e elaborações somadas, por mês (horário de Brasília)
 export const FRANQUIA_PRO_SEMANA = 2; // teste grátis de 7 dias
 export const MAX_PAGINAS_ANALISE = 300; // soma das páginas dos documentos de uma análise (qualquer forma de cobrança)
-export const MAX_PAGINAS_FRANQUIA = 300;
 
 /** Elaboração de documento pelo agente (Lei 14.133/2021). Mesmo preço e descontos da análise; no Pro, entra na mesma
  *  franquia (8 por mês somando análises e elaborações; equipes: 6 por acesso por mês, somados). */

@@ -368,6 +368,7 @@ details.add .sub{color:var(--muted);font-size:13px;margin:6px 0 0}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--hl-y:#5A4A12;--hl-g:#1E4A2A;--hl-r:#5A2433;--hl-b:#1E3A5C}}
 :root[data-theme="dark"]{--hl-y:#5A4A12;--hl-g:#1E4A2A;--hl-r:#5A2433;--hl-b:#1E3A5C}
 mark{color:inherit;border-radius:2px;padding:0 1px}
+mark.bq{background:var(--hl-y,#FFE9A8);box-shadow:0 0 0 1px rgba(160,120,0,.35);font-weight:600}
 mark.hl-y{background:var(--hl-y)} mark.hl-g{background:var(--hl-g)} mark.hl-r{background:var(--hl-r)} mark.hl-b{background:var(--hl-b)}
 .acts{display:inline-flex;gap:6px;align-items:center}
 .nbtn{font:500 12.5px var(--f-body);background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:4px 9px;color:var(--ink);cursor:pointer}
@@ -735,8 +736,35 @@ ORGAOS.forEach(o=>$("f_orgao").add(new Option(o,o)));
 
 const LIM_PAG=60;
 function base(){return S.docs.filter(d=>!S.nat||d._nat===S.nat)}
+/* Busca: cada termo casa no início de uma palavra, com as formas relacionadas (edital/editais, licitação/licitações);
+   os termos encontrados são marcados no título, no número e no resumo de cada registro. */
+const txtBusca=s=>" "+norm(s).replace(/[^a-z0-9]+/g," ").trim()+" ";
+function formasDe(w){
+  const f=new Set([w]),add=x=>{if(x&&x.length>=2)f.add(x)};
+  if(!/^[a-z]+$/.test(w)||w.length<3)return [...f];
+  const r=(suf,novo)=>{if(w.endsWith(suf))add(w.slice(0,-suf.length)+novo)};
+  r("ais","al");r("eis","el");r("eis","il");r("ois","ol");r("is","il");r("oes","ao");r("aes","ao");r("aos","ao");r("ns","m");
+  r("res","r");r("zes","z");r("ses","s");if(/[aeiou]s$/.test(w))add(w.slice(0,-1));
+  r("al","ais");r("el","eis");r("ol","ois");r("il","is");r("ao","oes");r("ao","aes");r("m","ns");r("r","res");r("z","zes");
+  return [...f];
+}
+function termosBusca(){
+  if(S._qChave===S.q)return S._qTermos;
+  const termos=norm(S.q).split(/\s+/).map(t=>t.replace(/[^a-z0-9]+/g," ").trim()).filter(Boolean)
+    .map(t=>t.includes(" ")?[t]:formasDe(t));
+  const ACC={a:"[aáàâãä]",e:"[eéèêë]",i:"[iíìîï]",o:"[oóòôõö]",u:"[uúùûü]",c:"[cç]",n:"[nñ]"};
+  const pat=f=>f.split(" ").map(p=>[...p].map(c=>ACC[c]||c.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("")).join("[^\\p{L}\\p{N}]+");
+  let re=null;try{if(termos.length)re=new RegExp("(?<![\\p{L}\\p{N}])(?:"+termos.flat().sort((a,b)=>b.length-a.length).map(pat).join("|")+")[\\p{L}\\p{N}]*","giu")}catch(e){re=null}
+  S._qChave=S.q;S._qTermos={termos,re};return S._qTermos;
+}
+function marcar(txt){
+  txt=(txt??"").toString();const re=termosBusca().re;if(!re||!txt)return esc(txt);
+  let out="",ult=0;re.lastIndex=0;let m;
+  while((m=re.exec(txt))){if(!m[0]){re.lastIndex++;continue}out+=esc(txt.slice(ult,m.index))+'<mark class="bq">'+esc(m[0])+"</mark>";ult=m.index+m[0].length}
+  return out+esc(txt.slice(ult));
+}
 function filtered(){
-  const q=norm(S.q).split(/\s+/).filter(Boolean);
+  const q=termosBusca().termos;
   return base().filter(d=>{const n=S.notes[d.id];
     if(S.only&&!S.only.has(d.id))return false;
     if(S.dos&&!((S.dossies[S.dos]||{}).itens||[]).includes(d.id))return false;
@@ -748,7 +776,7 @@ function filtered(){
     if(S.nf&&S.nf!=="any"&&!(n&&(n.marcas||[]).includes(S.nf)))return false;
     return (!S.orgao||d.orgao===S.orgao)&&(!S.tema||d.tema===S.tema)&&(!S.lei||d._leis.includes(S.lei))&&(!S.tipo||d.tipo===S.tipo)
     &&(!S.de||d.data>=S.de)&&(!S.ate||d.data<=S.ate)
-    &&(!q.length||(t=>q.every(w=>t.includes(w)))(n&&n.texto?d._txt+" "+norm(n.texto):d._txt))})
+    &&(!q.length||(t=>q.every(fs=>fs.some(w=>t.includes(" "+w))))(n&&n.texto?d._txt+txtBusca(n.texto):d._txt))})
    .sort((a,b)=>S.ordem==="desc"?(b.data||"").localeCompare(a.data||""):(a.data||"").localeCompare(b.data||""));
 }
 function listButtons(el,rows,cur,set){
@@ -815,13 +843,14 @@ function render(){
     const el=document.createElement("article");el.className="item";el.id="it-"+d.id;
     const n=S.notes[d.id];const mk=(n&&n.marcas)||[];const temTexto=!!(n&&n.texto);
     el.innerHTML=`<div><div class="date">${fmt(d.data)}</div><span class="org ${esc(d.orgao)} g-${esc(grupoDe(d.orgao))}">${esc(lbl(d.orgao))}</span></div>
-      <div><div class="ref">${d._nat==="legislacao"?'<span class="leg">Legislação</span>':''}${esc(d.tipo)}${d.numero?" · "+esc(d.numero):""}${d.colegiado?" · "+esc(d.colegiado):""}</div>
-      <h3>${esc(d.titulo)}</h3><p class="resumo">${esc(d.resumo)}</p>
+      <div><div class="ref">${d._nat==="legislacao"?'<span class="leg">Legislação</span>':''}${esc(d.tipo)}${d.numero?" · "+marcar(d.numero):""}${d.colegiado?" · "+esc(d.colegiado):""}</div>
+      <h3>${marcar(d.titulo)}</h3><p class="resumo">${marcar(d.resumo)}</p>
       ${temTexto?`<div class="mynote" data-note="${esc(d.id)}"><b>Minha anotação</b>${esc(n.texto.length>220?n.texto.slice(0,220)+"…":n.texto)}</div>`:""}
       <div class="meta">${S.canNote?`<span class="acts"><button class="fav" type="button" data-fav="${esc(d.id)}" aria-pressed="${mk.includes("fav")}" aria-label="Favorito" title="Favorito">★</button><button class="nbtn${temTexto||mk.length?" has":""}" type="button" data-note="${esc(d.id)}">${temTexto?"Editar anotação":"Anotar"}</button></span>`:""}
       ${mk.filter(k=>k!=="fav").map(k=>`<span class="mk">${esc(MARCA_L[k]||k)}</span>`).join("")}
-      <span class="tag">${esc(d.tema)}</span>${d._leis.slice(0,3).map(l=>`<span class="tag law">${esc(l)}</span>`).join("")}
-      ${d.relator?`<span>Relator: ${esc(d.relator)}</span>`:""}${d.entidade?`<span>${esc(d.entidade)}</span>`:""}
+      <span class="tag">${marcar(d.tema)}</span>${(S.q?d._leis.filter(l=>marcar(l).includes("<mark")).concat(d._leis).filter((l,i,a)=>a.indexOf(l)===i):d._leis).slice(0,3).map(l=>`<span class="tag law">${marcar(l)}</span>`).join("")}
+      ${d.relator?`<span>Relator: ${marcar(d.relator)}</span>`:""}${d.entidade?`<span>${marcar(d.entidade)}</span>`:""}
+      ${S.q&&(d.tags||[]).some(t=>marcar(t).includes("<mark"))?`<span>Palavras-chave: ${(d.tags||[]).map(marcar).join(", ")}</span>`:""}
       ${d.fonte_url?`<a href="${esc(d.fonte_url)}" target="_blank" rel="noopener">Fonte: ${esc(d.fonte_nome||"abrir")}</a>`:""}
       ${d.capturado_em?`<span class="vbadge" title="Data em que o item foi conferido na fonte oficial">Verificado em ${new Date(d.capturado_em).toLocaleDateString("pt-BR")}</span>`:""}
       <button class="nbtn" type="button" data-cit="${esc(d.id)}">Copiar citação</button>
@@ -1292,7 +1321,7 @@ function exportarMd(){
   if(S.canEdit)$("addBox").hidden=false;
   S.col=db.collection("decisoes");
   S.col.onSnapshot(snap=>{
-    S.docs=snap.docs.map(d=>{const x={id:d.id,...d.data()};x._leis=leisDe(x);x._nat=natOf(x);x._arts=artigosDe(x);x._txt=norm([x.titulo,x.resumo,x.numero,x.relator,x.colegiado,x.entidade,x.orgao,x.tema,x.tipo,(x.tags||[]).join(" "),x._leis.join(" ")].join(" "));return x});
+    S.docs=snap.docs.map(d=>{const x={id:d.id,...d.data()};x._leis=leisDe(x);x._nat=natOf(x);x._arts=artigosDe(x);x._txt=txtBusca([x.titulo,x.resumo,x.numero,x.relator,x.colegiado,x.entidade,x.orgao,x.tema,x.tipo,(x.tags||[]).join(" "),x._leis.join(" ")].join(" "));return x});
     S.byId=new Map(S.docs.map(d=>[d.id,d]));
     const last=S.docs.map(d=>d.capturado_em||"").sort().pop();
     $("stamp").innerHTML=`${S.docs.length} registros<br>Última captação: ${last?new Date(last).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}):"—"}`;

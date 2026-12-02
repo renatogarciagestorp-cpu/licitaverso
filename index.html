@@ -4215,7 +4215,9 @@
                   <label class="lmo-campo"><span>Índice previsto no contrato</span><select value="{{ moRjIndiceSel }}" sc-camel-on-change="{{ onMoRjIndice }}"><sc-for list="{{ moRjIndices }}" as="o" hint-placeholder-count="3"><option value="{{ o.id }}" selected="{{ o.sel }}">{{ o.nome }}</option></sc-for></select></label>
                   <label class="lmo-campo"><span>Mês do orçamento estimado</span><input type="month" value="{{ moRjOrc }}" sc-camel-on-input="{{ onMoRjOrc }}"></label>
                   <label class="lmo-campo"><span>Calcular até (em branco: último índice divulgado)</span><input type="month" value="{{ moRjRef }}" sc-camel-on-input="{{ onMoRjRef }}"></label>
+                  <label class="lmo-campo"><span>Contagem dos 12 meses (cláusula do contrato)</span><select value="{{ moRjContagemSel }}" sc-camel-on-change="{{ onMoRjContagem }}"><sc-for list="{{ moRjContagens }}" as="o" hint-placeholder-count="2"><option value="{{ o.id }}" selected="{{ o.sel }}">{{ o.nome }}</option></sc-for></select></label>
                 </div>
+                <p class="lmo-nota">Use a mesma contagem da calculadora de reajuste. "Inclui o mês do orçamento": orçamento em fev/2025 → variações de fev/2025 a jan/2026 (Calculadora do Cidadão). "Número-índice": o índice inicial é o do mês do orçamento e o final, o do mês do aniversário (Decreto 1.054/1994, art. 5º): orçamento em jan/2025 → variações de fev/2025 a jan/2026.</p>
                 <div class="lvc-chips" style="margin-top: 10px"><sc-for list="{{ moRjItens }}" as="o" hint-placeholder-count="4"><button type="button" class="lvc-chip" aria-pressed="{{ o.sel }}" sc-camel-on-click="{{ o.alternar }}">{{ o.nome }}</button></sc-for></div>
                 <p class="{{ moRjCls }}">{{ moRjMsg }}</p>
               </sc-if>
@@ -4389,7 +4391,7 @@
                 </div>
                 <sc-if value="{{ moRtEscolhe }}" hint-placeholder-val="{{ true }}"><div class="rt-vinc"><span>{{ moRtTxt }}</span><button type="button" class="lve-voltar" sc-camel-on-click="{{ moRtEscolher }}">Escolher na base oficial</button><sc-if value="{{ moRtTem }}" hint-placeholder-val="{{ false }}"><button type="button" class="lve-voltar" sc-camel-on-click="{{ moRtTirar }}">Tirar a redução</button></sc-if></div></sc-if>
                 <p class="lmo-nota">Redutor das compras governamentais (LC 214/2025, art. 472): reduz por igual a CBS e o IBS nas compras de órgãos e entidades de direito público, de 2027 em diante. Ainda não foi fixado; deixe em branco até a publicação. Não vale para empresas estatais, compras presenciais com dispensa de licitação, itens com alíquota nacional uniforme e fornecedores do Simples Nacional ou MEI (art. 472, parágrafo único).</p>
-                <p class="lmo-nota">CBS: 11,3% é a referência calculada pelo TCU para 2027 (o Senado deve fixá-la até 15/12/2026). IBS: a referência ainda não foi fixada; 18,7% é estimativa. Atualize os dois campos quando as alíquotas forem publicadas.</p>
+                <p class="lmo-nota">CBS: 11,3% é a referência calculada pelo TCU para 2027 (cálculo aprovado em 28/10/2026; o Senado deve fixá-la até 15/12/2026). IBS: a referência ainda não foi fixada; 18,7% é a estimativa da Secretaria Extraordinária da Reforma Tributária (Ministério da Fazenda) adotada pelo Comitê Gestor do IBS (Resolução CGIBS nº 14/2026, que usa CBS de 9,21% e IBS de 18,7%). Atualize os dois campos quando as alíquotas forem publicadas.</p>
                 <div class="lmo-tabela" style="margin-top: 10px" role="table" aria-label="Período de transição">
                   <div class="lmo-lin lmo-trans lmo-cab" role="row"><span>Ano</span><span>PIS e COFINS</span><span>CBS</span><span>IBS</span><span>ISS</span><span>Tributos no preço</span><span>Preço por empregado</span><span>Valor mensal</span></div>
                   <sc-for list="{{ moTransicao }}" as="t" hint-placeholder-count="8">
@@ -4821,7 +4823,7 @@
                           <label class="lmo-campo"><span>Alíquota de referência do IBS (%, estimativa)</span><input type="text" inputmode="decimal" value="{{ c.P.moRfIbs }}" sc-camel-on-input="{{ c.P.onMoRfIbs }}"></label>
                           <label class="lmo-campo"><span>Redutor das compras governamentais (%)</span><input type="text" inputmode="decimal" value="{{ c.P.moRfRedutor }}" sc-camel-on-input="{{ c.P.onMoRfRedutor }}" placeholder="Ainda não fixado" title="Redutor das compras governamentais (LC 214/2025, art. 472): reduz por igual a CBS e o IBS nas compras de órgãos e entidades de direito público, de 2027 em diante. Ainda não foi fixado; deixe em branco até a publicação. Não vale para empresas estatais, compras presenciais com dispensa de licitação, itens com alíquota nacional uniforme e fornecedores do Simples Nacional ou MEI (art. 472, parágrafo único)."></label>
                         </div>
-                        <p class="lmo-nota">CBS: 11,3% é a referência calculada pelo TCU para 2027 (o Senado deve fixá-la até 15/12/2026). IBS: a referência ainda não foi fixada; 18,7% é estimativa. Atualize os dois campos quando as alíquotas forem publicadas.</p>
+                        <p class="lmo-nota">CBS: 11,3% é a referência calculada pelo TCU para 2027 (cálculo aprovado em 28/10/2026; o Senado deve fixá-la até 15/12/2026). IBS: a referência ainda não foi fixada; 18,7% é a estimativa da Secretaria Extraordinária da Reforma Tributária (Ministério da Fazenda) adotada pelo Comitê Gestor do IBS (Resolução CGIBS nº 14/2026, que usa CBS de 9,21% e IBS de 18,7%). Atualize os dois campos quando as alíquotas forem publicadas.</p>
                         <div class="lmo-tabela" style="margin-top: 10px" role="table" aria-label="Período de transição">
                           <div class="lmo-lin lmo-trans lmo-cab" role="row"><span>Ano</span><span>PIS e COFINS</span><span>CBS</span><span>IBS</span><span>ISS</span><span>Tributos no preço</span><span>Preço por empregado</span><span>Valor mensal</span></div>
                           <sc-for list="{{ c.P.moTransicao }}" as="t" hint-placeholder-count="8">
@@ -4982,7 +4984,7 @@
               <div class="rt-vinc"><span>{{ rqRtTxt }}</span><button type="button" class="lve-voltar" sc-camel-on-click="{{ rqRtEscolher }}">Escolher na base oficial</button><sc-if value="{{ rqRtTem }}" hint-placeholder-val="{{ false }}"><button type="button" class="lve-voltar" sc-camel-on-click="{{ rqRtTirar }}">Tirar a redução</button></sc-if></div>
               <p class="lmo-nota">Redutor das compras governamentais (LC 214/2025, art. 472): reduz por igual a CBS e o IBS nas compras de órgãos e entidades de direito público, de 2027 em diante. Ainda não foi fixado; deixe em branco até a publicação. Não vale para empresas estatais, compras presenciais com dispensa de licitação, itens com alíquota nacional uniforme e fornecedores do Simples Nacional ou MEI (art. 472, parágrafo único).</p>
               <sc-if value="{{ rqLeiAviso }}" hint-placeholder-val="{{ false }}"><p class="lve-aviso" role="note" style="margin-top: 8px">{{ rqLeiAviso }}</p></sc-if>
-              <p class="lmo-nota">CBS: 11,3% é a referência calculada pelo TCU para 2027. IBS: 18,7% é estimativa. Atualize os dois campos quando as alíquotas forem publicadas.</p>
+              <p class="lmo-nota">CBS: 11,3% é a referência calculada pelo TCU para 2027 (aprovada em 28/10/2026; o Senado deve fixá-la até 15/12/2026). IBS: a referência ainda não foi fixada; 18,7% é a estimativa da Secretaria Extraordinária da Reforma Tributária (Ministério da Fazenda) adotada pelo Comitê Gestor do IBS (Resolução CGIBS nº 14/2026, que usa CBS de 9,21% e IBS de 18,7%). Atualize os dois campos quando as alíquotas forem publicadas.</p>
               <sc-if value="{{ rqAnoEdit }}" hint-placeholder-val="{{ false }}">
                 <div class="lmo-campos" style="margin-top: 8px">
                   <label class="lmo-campo"><span>CBS no ano analisado (%)</span><input type="text" inputmode="decimal" value="{{ rqAnoCbs }}" sc-camel-on-input="{{ onRqAnoCbs }}" placeholder="{{ rqAnoPh.cbs }}"></label>
@@ -5070,7 +5072,7 @@
                 <label class="lmo-campo"><span>Alíquota de referência do IBS (%, estimativa)</span><input type="text" inputmode="decimal" value="{{ rtIbs }}" sc-camel-on-input="{{ onRtIbs }}"></label>
                 <label class="lmo-campo"><span>Redutor das compras governamentais (%)</span><input type="text" inputmode="decimal" value="{{ rtRedutorCampo }}" sc-camel-on-input="{{ onRtRedutor }}" placeholder="Ainda não fixado"></label>
               </div>
-              <p class="lmo-nota">A base oficial só traz as alíquotas de 2026 (ano de teste: CBS 0,9% e IBS 0,1%). Para 2027 em diante, use 11,3% de CBS (referência calculada pelo TCU) e 18,7% de IBS (estimativa) até a publicação oficial. A transição segue a LC 214/2025: em 2027 e 2028, IBS de 0,1%; de 2029 a 2032, IBS crescendo 10% ao ano enquanto o ICMS e o ISS diminuem.</p>
+              <p class="lmo-nota">A base oficial só traz as alíquotas de 2026 (ano de teste: CBS 0,9% e IBS 0,1%). Para 2027 em diante, use 11,3% de CBS (referência calculada pelo TCU em 28/10/2026) e 18,7% de IBS (estimativa da Secretaria Extraordinária da Reforma Tributária adotada na Resolução CGIBS nº 14/2026) até a publicação oficial. A transição segue a LC 214/2025: em 2027 e 2028, IBS de 0,1%; de 2029 a 2032, IBS crescendo 10% ao ano enquanto o ICMS e o ISS diminuem.</p>
               <sc-if value="{{ rtPresencial }}" hint-placeholder-val="{{ false }}"><p class="lve-aviso" role="note">Compra presencial com dispensa de licitação: não se aplica a destinação ao ente comprador (LC 214/2025, art. 473, § 2º) nem o redutor das compras governamentais (art. 472, parágrafo único, I). A CBS fica com a União e o IBS com o estado e o município, pelas regras gerais.</p></sc-if>
               <sc-if value="{{ rtTemLinhas }}" hint-placeholder-val="{{ false }}">
                 <div class="rt-tab-wrap" role="table" aria-label="Destino da CBS e do IBS por ano">
@@ -5380,7 +5382,7 @@
             <sc-if value="{{ gpTemPed }}" hint-placeholder-val="{{ true }}"><ul class="gp-lista"><sc-for list="{{ gpPed }}" as="x" hint-placeholder-count="3"><li class="{{ x.cls }}"><button type="button" class="gp-li-b" sc-camel-on-click="{{ x.ir }}"><b>{{ x.t }}</b><span>{{ x.d }}</span></button></li></sc-for></ul></sc-if>
             <sc-if value="{{ gpSemPed }}" hint-placeholder-val="{{ false }}"><p class="gp-sub">Nenhum pedido em aberto.</p></sc-if>
           </div>
-          <sc-if value="{{ gpTemCct }}" hint-placeholder-val="{{ false }}"><div class="gp-card"><h3>Convenção coletiva e repactuação</h3><p class="gp-nota">Com a nova convenção registrada, peça a repactuação com a planilha de custos (art. 135). O pedido deve sair antes da prorrogação ou do fim do contrato, sob pena de preclusão (art. 131, parágrafo único).</p>
+          <sc-if value="{{ gpTemCct }}" hint-placeholder-val="{{ false }}"><div class="gp-card"><h3>Convenção coletiva e repactuação</h3><p class="gp-nota">Com a nova convenção registrada, peça a repactuação com a planilha de custos (art. 135). O pedido deve sair antes da prorrogação ou do fim do contrato, sob pena de preclusão lógica (IN 05/2017, art. 57, § 7º; TCU, Acórdão 1.827/2008-Plenário).</p>
             <ul class="gp-lista"><sc-for list="{{ gpCct }}" as="x" hint-placeholder-count="3"><li class="{{ x.cls }}"><button type="button" class="gp-li-b" sc-camel-on-click="{{ x.ir }}"><b>{{ x.t }}</b><span>{{ x.d }}</span></button></li></sc-for></ul></div></sc-if>
           <sc-if value="{{ gpTemAt }}" hint-placeholder-val="{{ false }}"><div class="gp-card"><h3>Atestados de capacidade técnica</h3>
             <div class="gp-prev"><b>{{ gpAtV }}</b><span>{{ gpAtSub }}</span></div>
@@ -5721,7 +5723,7 @@
                                     <li><b>Interesse das partes:</b> consulta formal à contratada e manifestação do fiscal ou gestor sobre a execução.</li>
                                     <li><b>Vantajosidade:</b> pesquisa de preços e atestado da autoridade de que condições e preços continuam vantajosos, podendo haver negociação (art. 107).</li>
                                     <li><b>Habilitação:</b> certidões de regularidade, Ceis e Cnep atualizados; disponibilidade orçamentária.</li>
-                                    <li><b>Antes de prorrogar:</b> peça o reajuste, a repactuação ou o reequilíbrio pendente; depois da prorrogação o direito pode se perder (art. 131, parágrafo único).</li>
+                                    <li><b>Antes de prorrogar:</b> peça o reajuste, a repactuação ou o reequilíbrio pendente; depois da prorrogação o direito pode se perder (reajuste: cláusula do contrato e TCU, Acórdão 1.827/2008-Plenário; repactuação: IN 05/2017, art. 57, § 7º; reequilíbrio: art. 131, parágrafo único).</li>
                                     <li><b>Formalização:</b> parecer jurídico, termo aditivo assinado e publicado no PNCP.</li>
                                   </ul>
                                 </div>
@@ -7682,7 +7684,7 @@ const CONSULTORIA = [
 ];
 const AN_DOC_NOME = { edital: "Edital", etp: "Estudo Técnico Preliminar", tr: "Termo de Referência", riscos: "Matriz de Riscos", planilha: "Planilha de custos", plano_trabalho: "Plano de trabalho", multiplos: "Análise de documentos" };
 const AN_REGIMES = [["lei-14133", "Lei 14.133/2021", "Administração pública"], ["lei-13303", "Lei 13.303/2016", "Empresas estatais"], ["lei-13019", "Lei 13.019/2014", "Parcerias com OSC"]];
-// documentos aceitos (até 3 por análise). formato pdf = só PDF; planilha = Excel (recomendado) ou PDF
+// documentos aceitos (até 5 por análise, 300 páginas somadas). formato pdf = só PDF; planilha = Excel (recomendado) ou PDF
 const AN_TIPOS = [
   ["edital", "Edital (com minutas)", "pdf", "Edital e anexos: minuta do contrato, da ata ou do termo de colaboração."],
   ["direta", "Contratação direta (dispensa ou inexigibilidade)", "pdf", "Processo de dispensa ou inexigibilidade: justificativa, enquadramento, razão da escolha, preço, habilitação e autorização. Na Lei 13.019, dispensa ou inexigibilidade de chamamento público."],
@@ -7696,9 +7698,16 @@ const AN_TIPOS = [
   ["planilha_parceria", "Planilha de custos da parceria (Lei 13.019)", "planilha", "Detalhamento de tudo o que será implementado e adquirido na execução, com o custo total da parceria."]
 ];
 const AN_TIPO = Object.fromEntries(AN_TIPOS.map(([id, nome, formato, dica]) => [id, { id, nome, formato, dica }]));
-const AN_MAX_DOCS = 60; // sem limite prático: o que limita é a soma das páginas
+// tipos com roteiro de análise em cada regime (o mesmo de TIPOS_REGIME_ANALISE em supabase/functions/_shared/precos.ts):
+// na Lei 13.019 não há ETP, TR nem matriz de riscos (o plano de trabalho e a planilha da parceria fazem esse papel)
+const AN_TIPOS_REGIME = {
+  "lei-14133": ["edital", "direta", "etp", "tr", "riscos", "memoria_calculo", "planilha_mo", "planilha_obras"],
+  "lei-13303": ["edital", "direta", "etp", "tr", "riscos", "memoria_calculo", "planilha_mo", "planilha_obras"],
+  "lei-13019": ["edital", "direta", "plano_trabalho", "planilha_parceria", "memoria_calculo", "planilha_mo", "planilha_obras"]
+};
+const anTipoNoRegime = (regime, tipo) => (AN_TIPOS_REGIME[regime] || AN_TIPOS_REGIME["lei-14133"]).includes(tipo);
+const AN_MAX_DOCS = 5; // até 5 documentos e 300 páginas somadas por análise; mais que isso, nova análise
 const AN_MAX_PAGINAS = 300; // soma das páginas dos documentos da análise
-const AN_MAX_PAGINAS_FRANQUIA = 300; // análise da franquia (Pro, teste e equipes): soma das páginas
 const AN_ANEXO_MB = 25;
 const AN_PRECO = 290;
 const DESCONTO_FUNDADOR = 0.3; // o mesmo de supabase/functions/_shared/precos.ts
@@ -7826,6 +7835,17 @@ const ELAB_NECESSARIOS = { etp: ["processo", "unidade", "gestor", "fiscais", "fo
   tr: ["processo", "unidade", "gestor", "fiscais", "normas", "dot_programa", "dot_elemento", "dot_fonte", "municipio", "autoridade"], projeto_basico: ["processo", "unidade", "gestor", "fiscais", "fonte", "municipio", "autoridade"],
   edital: ["processo", "unidade", "agente", "fonte", "municipio", "autoridade"], direta: ["processo", "unidade", "contratado", "fonte", "municipio", "autoridade"],
   riscos: ["processo", "unidade", "municipio", "autoridade"], plano_trabalho: ["processo", "unidade", "osc", "gestor", "fonte", "municipio", "autoridade"] };
+// limite da licitação exclusiva para ME/EPP (art. 48, I, da LC 123/2006); a LC 238/2026 (art. 8º e art. 10) troca os R$ 80 mil
+// pelo valor do art. 75, I, da Lei 14.133 a partir de 1º/1/2027. Mesmo texto de limite_exclusiva() em scripts/agente/modelo_etp.py
+const ELAB_LIMITE_ART75_I = { 2026: 130984.20 };  // atualizar com o decreto anual (art. 182)
+function elabLimiteExclusiva() {
+  const ano = Math.max(...Object.keys(ELAB_LIMITE_ART75_I).map(Number));
+  return "R$ 80.000,00 por item para editais publicados até 31/12/2026; para editais publicados a partir de 1º/1/2027, o valor do art. 75, I, "
+    + "da Lei nº 14.133/2021 vigente na publicação (redação da LC nº 238/2026), que em " + ano + " é de R$ "
+    + ELAB_LIMITE_ART75_I[ano].toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".") + ", atualizado anualmente por decreto (art. 182)";
+}
+// obra ou reforma não admite pregão (art. 29, parágrafo único, da Lei 14.133/2021)
+const elabObraOuReforma = (R) => /^(Obra|Reforma)/.test(String((R || {}).natureza || ""));
 const ELAB_MODALIDADES = ["Pregão", "Concorrência", "Concurso", "Diálogo competitivo", "Dispensa", "Inexigibilidade", "Adesão a ata"];
 const ELAB_CRITERIOS = ["Menor preço", "Maior desconto", "Melhor técnica ou conteúdo artístico", "Técnica e preço", "Maior retorno econômico"];
 const ELAB_REC = "Analisar no ETP e recomendar";
@@ -7898,7 +7918,7 @@ const ELAB_RAPIDO = {
     { k: "indice", etapa: "mercado", rot: "Índice de reajuste", tipo: "chips", op: ["IPCA", "IPCA-E", "INPC", "IGP-M"], dica: "Com mão de obra exclusiva, vale para os insumos na repactuação; salários seguem a convenção coletiva." },
     { k: "valor", etapa: "mercado", rot: "Valor estimado da sua pesquisa de preços", tipo: "linha", aviso: ELAB_AVISO_ITENS_PP, ph: "Ex.: R$ 850.000,00 por ano", dica: "Se fez a Pesquisa de preços aqui (ou ratificou nela a planilha de mão de obra), use o botão \"Levar ao Termo de Referência\" e o valor vem preenchido. Se ainda não tiver, deixe em branco: pesquisamos contratações e preços praticados como referência." },
     { k: "srp", etapa: "mercado", depois: true, rot: "Registro de preços?", tipo: "chips", op: ["Não", "Sim"], dica: "Para entregas parceladas ou demanda incerta (art. 82). Gera a seção de ata, cadastro de reserva e adesão." },
-    { k: "me_epp", etapa: "mercado", depois: true, rot: "Participação de microempresas e empresas de pequeno porte", tipo: "chips", op: ["Ampla participação", "Exclusiva ME/EPP (itens até R$ 80 mil)", "Cota reservada de até 25% (bens divisíveis)"], dica: "LC 123/2006, art. 48. A cota reservada vale só para compra de bens divisíveis." },
+    { k: "me_epp", etapa: "mercado", depois: true, rot: "Participação de microempresas e empresas de pequeno porte", tipo: "chips", op: ["Ampla participação", "Exclusiva ME/EPP (itens até o limite do art. 48, I)", "Cota reservada de até 25% (bens divisíveis)"], dica: "LC 123/2006, art. 48. Limite da participação exclusiva: " + elabLimiteExclusiva() + ". A cota reservada vale só para compra de bens divisíveis." },
     { k: "garantia_contratual", etapa: "mercado", depois: true, rot: "Garantia contratual", tipo: "chips", op: ["Não", "5%", "10% (complexidade ou risco justificados)"] },
     { k: "subcontratacao", etapa: "mercado", depois: true, rot: "Admite subcontratação?", tipo: "chips", op: ["Não", "Sim, de partes acessórias"] },
     { k: "consorcio", etapa: "mercado", depois: true, rot: "Admite consórcio?", tipo: "chips", op: ["Não", "Sim"] },
@@ -7941,7 +7961,8 @@ const ELAB_RAPIDO = {
     ELAB_PROCESSO,
     { k: "regime_exec", etapa: "mercado", rot: "Regime de execução", tipo: "chips", obrig: true, op: ["Empreitada por preço unitário", "Empreitada por preço global", "Empreitada integral", "Contratação por tarefa"] },
     { k: "adjudicacao", etapa: "mercado", rot: "Parcelamento", tipo: "chips", obrig: true, op: ["Lote único", "Por lotes ou etapas"] },
-    { k: "selecao", etapa: "mercado", rot: "Forma de seleção", tipo: "chips", obrig: true, op: ["Concorrência", "Pregão (serviço comum de engenharia)", "Dispensa"] },
+    { k: "selecao", etapa: "mercado", se: (R) => !elabObraOuReforma(R), rot: "Forma de seleção", tipo: "chips", obrig: true, op: ["Concorrência", "Pregão (serviço comum de engenharia)", "Dispensa"] },
+    { k: "selecao", etapa: "mercado", se: elabObraOuReforma, rot: "Forma de seleção", tipo: "chips", obrig: true, op: ["Concorrência", "Dispensa"], dica: "Obra e reforma não admitem pregão (art. 29, parágrafo único, da Lei 14.133/2021)." },
     { k: "criterio", etapa: "mercado", rot: "Critério de julgamento", tipo: "chips", obrig: true, op: ["Menor preço", "Maior desconto", "Técnica e preço"] },
     { k: "valor", etapa: "mercado", rot: "Orçamento, se já tiver", tipo: "linha", ph: "Ex.: R$ 1.250.000,00 (SINAPI 09/2026)", dica: "Se não tiver, o orçamento fica marcado para completar. Informe a tabela de referência e o mês (ex.: SINAPI-RJ 09/2026): são a base do reajuste." },
     { k: "parcelas_relevantes", etapa: "mercado", depois: true, rot: "Parcelas de maior relevância (atestados)", tipo: "texto", ph: "Ex.: cobertura em telha metálica termoacústica (300 m²); rampa de acesso em concreto (1 unidade)", dica: "Cada uma com valor de pelo menos 4% do total; o atestado pode exigir até 50% da quantidade (art. 67, §§ 1º e 2º)." },
@@ -8164,6 +8185,8 @@ function elFaltando(doc, R, etapa) {
     if (c.se && !c.se(R)) return;
     const nome = (ELAB_ROT[c.k] || c.rot).toLowerCase();
     if (elabObrig(c, R) && vazio(c.k)) f.push(nome);
+    else if (c.k === "selecao" && (doc === "projeto_basico" || doc === "tr") && elabObraOuReforma(R) && /^preg/i.test(String(R.selecao || "")))
+      f.push("outra forma de seleção: obra e reforma não admitem pregão (art. 29, parágrafo único, da Lei 14.133/2021)");
     else if (c.tipo === "docbase" && R[c.k] === "dispensado" && vazio(c.k + "_motivo")) f.push("o motivo da dispensa de \"" + nome + "\"");
     else if (c.outro && String(R[c.k] || "").split("; ").includes("Outro") && vazio(c.k + "_outro")) f.push("o detalhe de \"" + nome + "\" (você marcou Outro)");
   });
@@ -8183,11 +8206,11 @@ const AN_DESCONTO = { basico: 0.1, premium: 0.15, pro: 0.3 };
 const AN_MAX_MB = 25;
 const AN_MAX_NORMAS = 3;
 const AN_NORMA_MB = 15;
-const AN_TERMO_VERSAO = "2026-11-13";
+const AN_TERMO_VERSAO = "2026-12-01";
 const AN_TERMO = [
   "Natureza: parecer técnico em gestão de licitações e contratos, elaborado de forma automatizada por inteligência artificial a partir do roteiro de verificação do Licitacon. Não é parecer jurídico e não substitui a análise jurídica prévia do órgão (Lei 14.133/2021, art. 53).",
   "Parecer opinativo: o parecer aponta todos os aspectos identificados, dos críticos aos de baixa vulnerabilidade, e recomenda providências, mas não vincula quem o recebe. A decisão de ajustar ou manter cada ponto, e a responsabilidade por ela, é exclusivamente sua (STF, MS 24.631/DF; Decreto-Lei 4.657/1942, art. 28).",
-  "Escopo: os documentos que você escolher, até 300 páginas somadas por análise, entre ETP, termo de referência, matriz de riscos, edital, memória de cálculo, plano de trabalho, planilha de custos de mão de obra (IN 05/2017), planilha orçamentária de obras e serviços de engenharia e planilha de custos da parceria (Lei 13.019), cada um com até 200 páginas e 25 MB. Documentos digitalizados (imagem) são lidos por reconhecimento óptico de caracteres (OCR); com digitalização de baixa qualidade, trechos podem ser lidos com erro. Regime: a análise segue a lei que rege a contratação (Lei 14.133/2021; Lei 13.303/2016, para empresas estatais; ou Lei 13.019/2014, para parcerias com organizações da sociedade civil). Obras e serviços de engenharia exigem a planilha orçamentária; serviços com dedicação exclusiva de mão de obra exigem a planilha de custos de mão de obra e, como anexo extra, a convenção coletiva; parcerias exigem a planilha de custos da parceria. Sem esses arquivos não é possível avaliar a economicidade, a vantajosidade e o sobrepreço. Arquivo ou trecho ilegível não é presumido: o parecer registra que não foi possível analisá-lo. A análise considera a legislação nacional aplicável a todos os entes (Constituição Federal, Lei 14.133/2021, LRF, LC 123/2006, LINDB, entre outras) e, como parâmetro técnico, instruções normativas, cadernos e manuais federais e do TCU.",
+  "Escopo: os documentos que você escolher, até 300 páginas somadas por análise, entre ETP, termo de referência, matriz de riscos, edital, memória de cálculo, plano de trabalho, planilha de custos de mão de obra (IN 05/2017), planilha orçamentária de obras e serviços de engenharia e planilha de custos da parceria (Lei 13.019), conforme o regime (na Lei 13.019 não há ETP, termo de referência nem matriz de riscos), cada arquivo com até 25 MB; planilhas em Excel entram na soma pela quantidade de texto (cerca de 3.000 caracteres por página). Documentos digitalizados (imagem) são lidos por reconhecimento óptico de caracteres (OCR); com digitalização de baixa qualidade, trechos podem ser lidos com erro. Regime: a análise segue a lei que rege a contratação (Lei 14.133/2021; Lei 13.303/2016, para empresas estatais; ou Lei 13.019/2014, para parcerias com organizações da sociedade civil). Obras e serviços de engenharia exigem a planilha orçamentária; serviços com dedicação exclusiva de mão de obra exigem a planilha de custos de mão de obra e, como anexo extra, a convenção coletiva; parcerias exigem a planilha de custos da parceria. Sem esses arquivos não é possível avaliar a economicidade, a vantajosidade e o sobrepreço. Arquivo ou trecho ilegível não é presumido: o parecer registra que não foi possível analisá-lo. A análise considera a legislação nacional aplicável a todos os entes (Constituição Federal, Lei 14.133/2021, LRF, LC 123/2006, LINDB, entre outras) e, como parâmetro técnico, instruções normativas, cadernos e manuais federais e do TCU.",
   "Regulamentação específica (opcional): você pode anexar até 3 normas próprias (decreto estadual ou municipal, regulamento interno de licitações de estatal etc.), em PDF ou Word, que o agente aplica em complemento à legislação nacional, apontando eventual conflito. Você é responsável pela vigência e fidelidade do texto enviado.",
   "Prazo: o tempo de análise depende da quantidade de documentos, da qualidade dos arquivos (documento digitalizado exige reconhecimento de texto) e da complexidade da contratação. A estimativa é calculada na página de envio, a partir dos arquivos escolhidos. Você recebe um aviso por e-mail e baixa o parecer em PDF e Word nesta página.",
   "Valores e cota: análise a R$ 290,00 para quem não é assinante; assinantes do Básico têm 10% de desconto e do Premium, 15%, e pagam antes de enviar os documentos. O plano Pro inclui 8 por mês (do dia 1º ao último dia do mês, sem acúmulo), somando análises e documentos criados, sem custo adicional; acima disso, a análise sai com 30% de desconto. A análise incluída no plano aceita até 300 páginas, somando os documentos. Análise que não puder ser concluída por falha técnica não consome a cota; a paga é reprocessada ou estornada.",
@@ -8240,7 +8263,7 @@ const MO_PADRAO = {
   inf_api: "", inf_fgts_api: "", inf_multa_api: "", inf_apt: "", inf_inc_apt: "", inf_multa_apt: "",
   gt_tipo: "", gt_multa: "4", rp_db_ant: "", rp_pedido: "", rp_prorrog: "", rp_fim: "", rp_inicio: "", rp_contrato: "", rp_orgao: "", rp_empresa: "",
   regime: "", rbt12: "", reforma: "", rf_ano: "", rf_cbs: "11,3", rf_ibs: "18,7",
-  rj_ativo: "", rj_indice: "ipca", rj_orcamento: "", rj_ref: "", rj_unif: "sim", rj_materiais: "sim", rj_equip: "sim", rj_outros5: "sim"
+  rj_ativo: "", rj_indice: "ipca", rj_orcamento: "", rj_ref: "", rj_contagem: "base", rj_unif: "sim", rj_materiais: "sim", rj_equip: "sim", rj_outros5: "sim"
 };
 // Dimensionamento da equipe pelos cadernos técnicos (IN SEGES/MP nº 5/2017)
 // Limpeza e conservação: Anexo VI-B, item 3 (produtividade por servente em jornada de 8 h; faixa mínima–máxima)
@@ -8514,8 +8537,10 @@ function moConferir(d, r, modo) {
 }
 const MO_MODS = [["M1", "Módulo 1 – Remuneração"], ["M2", "Módulo 2 – Encargos e benefícios"], ["M3", "Módulo 3 – Rescisão"], ["M4", "Módulo 4 – Reposição do ausente"], ["M5", "Módulo 5 – Insumos"], ["M6", "Módulo 6 – CI, tributos e lucro"], ["total", "Preço por empregado"]];
 const MO_INSUMOS = [["unif", "Uniformes e EPI"], ["materiais", "Materiais"], ["equip", "Equipamentos"], ["outros5", "Outros insumos"]];
-// reajuste dos insumos por índice: ciclos de 12 meses a partir do mês do orçamento estimado (mesma contagem da calculadora:
-// do mês do orçamento ao 11º mês seguinte, 12 variações mensais), acumulados até o mês de referência
+// reajuste dos insumos por índice: ciclos de 12 variações mensais a partir do mês do orçamento estimado, acumulados até o mês
+// de referência, com a mesma contagem da calculadora de reajuste (calcularReajuste), conforme a cláusula do contrato (rj_contagem):
+//  "base" (padrão): inclui o mês do orçamento (Calculadora do Cidadão): orçamento fev/2025 → fev/2025 a jan/2026
+//  "indice": número-índice (I0 = mês do orçamento; Decreto 1.054/1994, art. 5º): orçamento jan/2025 → fev/2025 a jan/2026
 function moReajuste(d, indices) {
   const serie = indices && indices.series && indices.series[d.rj_indice];
   const mesNum = (v) => { const m = /^(\d{4})-(\d{2})/.exec(v || ""); return m ? Number(m[1]) * 12 + Number(m[2]) - 1 : null; };
@@ -8526,15 +8551,15 @@ function moReajuste(d, indices) {
   const meses = Object.keys(serie.mensal).sort(), ult = meses[meses.length - 1];
   const base = mesNum(d.rj_orcamento), ref = mesNum(d.rj_ref) ?? mesNum(ult);
   if (base === null) return { ativo: true, pronto: false, fator: 1, msg: "Informe o mês do orçamento estimado que deu origem à contratação." };
-  const ciclos = []; let fator = 1, falta = false;
-  for (let k = 1; base + 12 * (k - 1) + 11 <= ref && k <= 10; k++) {
-    const ini = base + 12 * (k - 1); let f = 1; const meses = [];
+  const ciclos = [], desl = d.rj_contagem === "indice" ? 1 : 0; let fator = 1, falta = false;
+  for (let k = 1; base + 12 * (k - 1) + 11 + desl <= ref && k <= 10; k++) {
+    const ini = base + 12 * (k - 1) + desl; let f = 1; const meses = [];
     for (let m = ini; m < ini + 12; m++) { const v = serie.mensal[ym(m)]; if (typeof v !== "number") { falta = true; meses.push({ mes: mesBR(ym(m)), v: null, acum: f }); continue; } f *= 1 + v / 100; meses.push({ mes: mesBR(ym(m)), v, acum: f }); }
     fator *= f; ciclos.push({ ini: mesBR(ym(ini)), fim: mesBR(ym(ini + 11)), pct: (f - 1) * 100, fator: f, meses });
   }
   if (!ciclos.length) return { ativo: true, pronto: false, fator: 1, msg: "Ainda não se completaram 12 meses do orçamento estimado até " + mesBR(ym(ref)) + ": não há reajuste dos insumos." };
-  return { ativo: true, pronto: true, fator, falta, ciclos, serieNome: serie.nome, fonte: serie.fonte, ult: mesBR(ult),
-    msg: serie.nome + ": " + ciclos.map((c) => c.ini + " a " + c.fim + " = " + c.pct.toLocaleString("pt-BR", { maximumFractionDigits: 4 }) + "%").join("; ")
+  return { ativo: true, pronto: true, fator, falta, ciclos, serieNome: serie.nome, fonte: serie.fonte, ult: mesBR(ult), contagem: desl ? "indice" : "base",
+    msg: serie.nome + (desl ? " (número-índice, Decreto 1.054/1994, art. 5º)" : " (inclui o mês do orçamento)") + ": " + ciclos.map((c) => c.ini + " a " + c.fim + " = " + c.pct.toLocaleString("pt-BR", { maximumFractionDigits: 4 }) + "%").join("; ")
       + " · fator acumulado " + fator.toLocaleString("pt-BR", { minimumFractionDigits: 6, maximumFractionDigits: 6 }) + (falta ? " (há mês sem índice divulgado)" : "") };
 }
 const moNum = (v) => { if (/^\s*[1-9]\d{0,2}(\.\d{3}){2,}\s*$/.test(String(v == null ? "" : v))) v = String(v).replace(/\./g, ""); const n = parseFloat(String(v == null ? "" : v).replace(/\./g, (m, i, t) => (/,/.test(t) ? "" : m)).replace(",", ".")); return isFinite(n) ? n : 0; };
@@ -8658,6 +8683,11 @@ const CT_PECA_DICA = {
   consulta_prorrog: "Envie com antecedência (a agenda sugere 4 meses antes do fim). A prorrogação exige vantajosidade, manutenção das condições de habilitação e autorização (art. 107).",
   apostila: "O reajuste previsto no contrato se formaliza por apostila, sem termo aditivo (art. 136, I). A minuta usa o último reajuste registrado na linha do tempo." };
 const CT_PEDIDO = { pedido_reajuste: "reajuste", pedido_repactuacao: "repactuação", pedido_reequilibrio: "reequilíbrio" };
+// fundamento da preclusão de cada pedido: o art. 131, parágrafo único, da Lei 14.133/2021 trata só do reequilíbrio; a repactuação
+// preclui pela IN 05/2017 (art. 57, § 7º) e pela preclusão lógica (TCU, Acórdão 1.827/2008-Plenário); o reajuste, pela cláusula do contrato e pela mesma jurisprudência
+const CT_PRECLUSAO = { reajuste: "cláusula de reajuste do contrato e preclusão lógica (TCU, Acórdão 1.827/2008-Plenário); art. 131, parágrafo único, da Lei 14.133/2021, por analogia",
+  repactuacao: "preclusão lógica: TCU, Acórdão 1.827/2008-Plenário; IN 05/2017, art. 57, § 7º", reequilibrio: "art. 131, parágrafo único, da Lei 14.133/2021" };
+const CT_PRECLUSAO_TODOS = "reajuste: cláusula do contrato e preclusão lógica (TCU, Acórdão 1.827/2008-Plenário); repactuação: IN 05/2017, art. 57, § 7º, e o mesmo acórdão; reequilíbrio: art. 131, parágrafo único";
 // dias úteis (Lei 14.133/2021, art. 183): exclui o dia do começo e inclui o do vencimento; sábados, domingos e feriados nacionais não contam
 function ctFeriados(ano) {
   const a = ano % 19, b = Math.floor(ano / 100), c = ano % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30,
@@ -8876,8 +8906,6 @@ const PP_LIMITES = {
   2025: { decreto: "Decreto 12.343/2024", obras: 125451.15, outros: 62725.59, vulto: 250902323.87 },
   2026: { decreto: "Decreto 12.807/2025", obras: 130984.20, outros: 65492.11, vulto: 261968421.04 },
 };
-const PP_ME_EPP = 80000;        // LC 123/2006, art. 48, I e III
-const PP_EPP_RECEITA = 4800000; // receita bruta máxima da EPP (LC 123/2006, art. 3º, II) – Lei 14.133/2021, art. 4º, § 1º
 function ppLimites(hojeIso) { const ano = Number(String(hojeIso || "").slice(0, 4)) || new Date().getFullYear(); const anos = Object.keys(PP_LIMITES).map(Number).sort(); const a = anos.filter((x) => x <= ano).pop() || anos[0]; return { ano: a, ...PP_LIMITES[a] }; }
 function ppSigiloso(d) { return d.regime === "13019" ? false : (d.sigilo || (d.regime === "13303" ? "sigiloso" : "publico")) === "sigiloso"; }
 // código de verificação: resumo do conteúdo da pesquisa; qualquer alteração de dados, preços ou valores muda o código
@@ -8890,7 +8918,7 @@ function ppCodigo(d, res) {
   const x = ((h2 >>> 0).toString(36) + (h1 >>> 0).toString(36)).toUpperCase().padStart(12, "0").slice(-12);
   return x.slice(0, 4) + "-" + x.slice(4, 8) + "-" + x.slice(8, 12);
 }
-// enquadramentos que decorrem do valor estimado: dispensa por valor, grande vulto, ME/EPP (LC 123/2006)
+// enquadramento que decorre do valor estimado: dispensa por valor (regras de participação e exigências do edital, como ME/EPP e grande vulto, ficam no edital)
 function ppEnquadramentos(d, res, hojeIso) {
   const L = ppLimites(hojeIso), out = [], obras = d.objeto === "obras", total = obras ? (res.obras ? res.obras.total : null) : res.total;
   if (!(total > 0)) return out;
@@ -8899,23 +8927,12 @@ function ppEnquadramentos(d, res, hojeIso) {
     out.push(total <= lim
       ? { nivel: "info", t: "Dispensa em razão do valor possível", x: "O valor estimado (" + ppBRL(total) + ") não ultrapassa o limite de " + ppBRL(lim) + " para " + (obras ? "obras, serviços de engenharia e manutenção de veículos" : "compras e outros serviços") + ". A dispensa por valor exige somar o que a unidade gestora despender no exercício com objetos de mesma natureza (ou no mesmo ramo de atividade), para evitar o fracionamento, e o aviso será divulgado preferencialmente em sítio eletrônico oficial por 3 dias úteis.", f: "Lei 14.133/2021, art. 75, " + inc + ", §§ 1º e 3º; " + L.decreto + " (valores de " + L.ano + ")" }
       : { nivel: "info", t: "Acima do limite de dispensa por valor", x: "O valor estimado (" + ppBRL(total) + ") supera o limite de " + ppBRL(lim) + ": a contratação exige licitação, salvo outra hipótese de contratação direta devidamente fundamentada.", f: "Lei 14.133/2021, art. 75, " + inc + "; " + L.decreto + " (valores de " + L.ano + ")" });
-    if (total > L.vulto) out.push({ nivel: "alerta", t: "Contratação de grande vulto", x: "O valor estimado supera " + ppBRL(L.vulto) + ". O edital deve conter matriz de alocação de riscos, e o contratado deve implantar programa de integridade em até 6 meses da assinatura.", f: "Lei 14.133/2021, art. 6º, XXII; art. 22, § 3º; art. 25, § 4º; " + L.decreto });
   }
   if (d.regime === "13303") {
     const lim = obras ? 100000 : 50000;
     out.push({ nivel: "info", t: total <= lim ? "Dispensa em razão do valor possível" : "Acima do limite de dispensa por valor", x: "Limite legal de " + ppBRL(lim) + " para " + (obras ? "obras e serviços de engenharia" : "outros serviços e compras") + ", que pode ter sido alterado pelo conselho de administração: confira o regulamento da estatal. Valor estimado: " + ppBRL(total) + (total <= lim ? ". Observe a vedação ao fracionamento (parcelas de uma mesma obra, serviço ou compra)." : "."), f: "Lei 13.303/2016, art. 29, I e II, e § 3º" + (d.norma ? "; " + d.norma : "") });
   }
   if (d.regime === "13019") return out;
-  // ME/EPP
-  const exc = [], cota = [], semBenef = [];
-  if (obras) { if (total <= PP_ME_EPP) exc.push("obra (" + ppBRL(total) + ")"); }
-  else (res.itens || []).forEach((x, k) => { const t = x.st && x.st.total; if (!(t > 0)) return; const nome = "item " + (k + 1) + " – " + String(x.item.desc || "").slice(0, 50) + " (" + ppBRL(t) + ")";
-    if (t <= PP_ME_EPP) exc.push(nome); else if (d.objeto === "bens" && x.item.tipo !== "servico" && !(d.regime === "14133" && t > PP_EPP_RECEITA)) cota.push(nome);
-    if (d.regime === "14133" && t > PP_EPP_RECEITA) semBenef.push(nome); });
-  if (exc.length) out.push({ nivel: "info", t: "Participação exclusiva de ME e EPP", x: "Até " + ppBRL(PP_ME_EPP) + " por item, a participação deve ser exclusiva de microempresas e empresas de pequeno porte: " + exc.join("; ") + ". " + ((d.lotes || []).length ? "Com lotes, confira o critério adotado pelo órgão (aferição por item ou pelo valor do lote). " : "") + "A exclusividade é afastada nas hipóteses do art. 49 da LC 123/2006 (menos de 3 fornecedores ME/EPP competitivos sediados local ou regionalmente, ou tratamento diferenciado não vantajoso), com justificativa.", f: "LC 123/2006, art. 48, I, e art. 49, II e III" });
-  if (cota.length) out.push({ nivel: "info", t: "Cota reservada para ME e EPP", x: "Itens de bens de natureza divisível acima de " + ppBRL(PP_ME_EPP) + ": deve ser estabelecida cota de até 25% do objeto para ME e EPP, se o bem for divisível: " + cota.join("; ") + ".", f: "LC 123/2006, art. 48, III" });
-  if (obras && total > PP_EPP_RECEITA && d.regime === "14133") semBenef.push("obra (" + ppBRL(total) + ")");
-  if (semBenef.length) out.push({ nivel: "alerta", t: "Sem os benefícios da LC 123/2006", x: "O valor estimado supera a receita bruta máxima de empresa de pequeno porte (" + ppBRL(PP_EPP_RECEITA) + "), e os benefícios da LC 123/2006 não se aplicam: " + semBenef.join("; ") + ".", f: "Lei 14.133/2021, art. 4º, § 1º, I e II" });
   return out;
 }
 // finalidade da pesquisa: estimativa (planejamento), contratação direta, adesão a ata ou prorrogação
@@ -9641,11 +9658,11 @@ function ctPainelExtra(G, eventos, indices) {
   const prazos = [], pedidos = [], cctL = [], atest = { faltam: [], recebidos: 0 };
   PB.forEach((p) => { const c = p.c, evs = p.evs, fimIso = p.x.si.fim ? String(p.x.si.fim).slice(0, 10) : null, ativo = p.x.sit !== "exp";
     const depois = (e, tipos) => evs.some((y) => tipos.includes(y.tipo) && String(y.data) >= String(e.data) && y !== e);
-    // 1) pedido de reajuste ou repactuação antes da prorrogação e do fim do contrato (art. 131, parágrafo único)
+    // 1) pedido de reajuste ou repactuação antes da prorrogação e do fim do contrato (preclusão lógica: CT_PRECLUSAO)
     if (ativo && fimIso && p.x.pend && p.direitoN != null) {
       const jaPediu = evs.some((e) => (e.tipo === "pedido_reajuste" || e.tipo === "pedido_repactuacao") && ctMesN(e.data) >= p.direitoN);
       if (!jaPediu) prazos.push({ c, tipo: "preclusao", ate: fimIso, dias: diasAte(fimIso), t: emp ? "Pedir o reajuste antes da prorrogação" : "Reajuste pendente antes da prorrogação",
-        d: "Anualidade desde " + ym(p.direitoN) + ". O pedido precisa ser feito durante a vigência e antes de assinar a prorrogação; depois disso, o direito preclui (art. 131, parágrafo único).", acao: emp ? "Gerar pedido" : "Calcular reajuste" });
+        d: "Anualidade desde " + ym(p.direitoN) + ". O pedido precisa ser feito durante a vigência e antes de assinar a prorrogação; depois disso, o direito preclui (" + CT_PRECLUSAO.reajuste + "; na repactuação, IN 05/2017, art. 57, § 7º).", acao: emp ? "Gerar pedido" : "Calcular reajuste" });
     }
     // 2) notificações: defesa prévia em 15 dias úteis (arts. 157 e 158; Lei 13.303/2016: 10 dias úteis)
     evs.filter((e) => e.tipo === "notificacao" && !depois(e, ["defesa"])).forEach((e) => { const ate = e.prazo ? String(e.prazo).slice(0, 10) : ctDiasUteis(e.data, c.regime === "13303" ? 10 : 15);
@@ -9949,6 +9966,8 @@ function rqCalcular(d) {
     });
   }
   if (!simp && !(aIss > 0)) return { pronto: false, falta: "Informe a alíquota do ISS da proposta (de 2% a 5%)." };
+  // 6ª faixa do Simples: acima do sublimite de R$ 3,6 milhões o ISS é recolhido fora do DAS, pela alíquota do município (LC 123/2006, art. 13-A)
+  if (simp && simp.issFora && !(aIss > 0)) return { pronto: false, falta: "Na 6ª faixa do Simples Nacional (receita acima de R$ 3,6 milhões), o ISS é recolhido fora do DAS: informe a alíquota do ISS do município da prestação (de 2% a 5%)." };
   const a0 = aPis + aCof + aIss;
   if (!(a0 < 0.5)) return { pronto: false, falta: "Confira as alíquotas da proposta." };
   const Po = P0 * (1 - a0);                                   // receita líquida de tributos sobre o faturamento
@@ -9972,7 +9991,7 @@ function rqCalcular(d) {
     if (tem(k) && Math.abs(pc(k) - v) > 0.0000005) alertas.push(rot + " de " + p4(pc(k)) + " digitada para " + sel.ano + "; pela transição da LC 214/2025 (ADCT, arts. 125 a 133), com as referências informadas, seria " + p4(v) + "."); });
   if (!simp && d.regime === "presumido" && ((tem("pis") && Math.abs(aPis - 0.0065) > 0.0000005) || (tem("cofins") && Math.abs(aCof - 0.03) > 0.0000005)))
     alertas.push("No Lucro Presumido, o PIS e a COFINS cumulativos são de 0,65% e 3% (Lei 9.718/1998, art. 8º; Lei 10.637/2002, art. 8º; Lei 10.833/2003, art. 10). Confira se a proposta usou esses percentuais.");
-  if (!simp && (aIss > 0.05 + 0.0000005 || aIss < 0.02 - 0.0000005)) alertas.push("ISS de " + p4(aIss) + ": fora do intervalo de 2% a 5% (LC 116/2003, art. 8º, II, e art. 8º-A).");
+  if ((!simp || simp.issFora) && (aIss > 0.05 + 0.0000005 || aIss < 0.02 - 0.0000005)) alertas.push("ISS de " + p4(aIss) + ": fora do intervalo de 2% a 5% (LC 116/2003, art. 8º, II, e art. 8º-A).");
   return { pronto: true, P0, a0, Po, red, simp, aPis, aCof, aIss, anos, sel, meses: n("meses"), alertas, ref };
 }
 // APT nas repactuações e prorrogações: o aviso prévio trabalhado é custo não renovável (1,94% só no 1º ano);
@@ -10015,7 +10034,10 @@ function moCalcular(d, modo, rj) {
   r.M23 = moT2(r.vt + r.aux + r.ref + r.assist + r.seguro + r.outros23);
   // módulo 4 (desde a IN 07/2018, fora da base do 2.2)
   ["ferias", "aus", "pat", "acid"].forEach((k) => { r[k] = O(k, r.M1 * pc(k), r.M1); });
-  r.base_mat = r.p13 + r.pfa + r.assist + r.seguro; r.mat = O("mat", r.base_mat * pc("mat"), r.base_mat); r.outros41 = O("outros41", r.M1 * pc("outros41"), r.M1);
+  // afastamento maternidade: base dos cadernos técnicos da SEGES (custo de referência) = 13º + adicional de férias (1/3) + benefícios
+  // (assistência e seguro); o salário e as férias do período são cobertos pelo INSS e pelas provisões. O adicional é 1/4 da rubrica
+  // "férias e adicional" (1/3 ÷ 4/3). O percentual padrão (0,61%) = 120/30,4375 dias × % de mulheres × ocorrências/mês, como no caderno.
+  r.base_mat = r.p13 + r.pfa / 4 + r.assist + r.seguro; r.mat = O("mat", r.base_mat * pc("mat"), r.base_mat); r.outros41 = O("outros41", r.M1 * pc("outros41"), r.M1);
   r.M41 = moT2(r.ferias + r.aus + r.pat + r.acid + r.mat + r.outros41);
   r.M41p = ["ferias", "aus", "pat", "acid", "mat", "outros41"].some((k) => r.man[k] != null) ? (r.M1 ? r.M41 / r.M1 : 0) : moT4(pc("ferias") + pc("aus") + pc("pat") + pc("acid") + pc("mat") + pc("outros41"));
   r.intra = O("intra", r.M1 * pc("intra"), r.M1); r.M42 = moT2(r.intra); r.M4 = moT2(r.M41 + r.M42);
@@ -10027,6 +10049,8 @@ function moCalcular(d, modo, rj) {
   Object.entries(p22).forEach(([k, v]) => { r["g_" + k] = O("g_" + k, v * r.base22, r.base22); });
   r.M22 = moT2(Object.keys(p22).reduce((a, k) => a + r["g_" + k], 0));
   r.M2 = moT2(r.M21 + r.M22 + r.M23);
+  // total do 2.2 pelo que foi digitado: recalculado antes do Módulo 3, porque a incidência sobre o aviso prévio trabalhado (m3f.inc_apt) usa esse percentual
+  if (Object.keys(p22).some((k) => r.man["g_" + k] != null) && r.base22) r.M22p = r.M22 / r.base22;
   // módulo 3: provisão para rescisão
   // na repactuação, o aviso prévio trabalhado parte de 0,194% (custo não renovável), mas pode ser digitado (apt_rep); acima disso, vira falha
   r.apt_p = modo === "repactuacao" ? (tem("apt_rep") ? pc("apt_rep") : MO_APT_PRORROGACAO / 100) : pc("apt");
@@ -10039,7 +10063,6 @@ function moCalcular(d, modo, rj) {
   r.m3p = { api: pc("api"), fgts_api: m3ov("fgts_api"), multa_api: m3ov("multa_api"), apt: r.apt_p, inc_apt: m3ov("inc_apt"), multa_apt: m3ov("multa_apt") };
   Object.entries(r.m3p).forEach(([k, v]) => { r["r_" + k] = O("r_" + k, r.M1 * v, r.M1); });
   r.M3 = moT2(Object.keys(r.m3p).reduce((a, k) => a + r["r_" + k], 0));
-  if (Object.keys(p22).some((k) => r.man["g_" + k] != null) && r.base22) r.M22p = r.M22 / r.base22; // total do 2.2 pelo que foi digitado
   r.M3p = Object.keys(r.m3p).some((k) => r.man["r_" + k] != null) ? (r.M1 ? r.M3 / r.M1 : 0) : moT4(Object.values(r.m3p).reduce((a, b) => a + b, 0));
   const fIns = (k) => (rj && rj.pronto && modo === "repactuacao" && d["rj_" + k] === "sim" ? rj.fator : 1);
   MO_INSUMOS.forEach(([k]) => { r["orig_" + k] = n(k); r[k] = moT2(O(k, n(k) * fIns(k))); r["rj_" + k] = fIns(k) !== 1 && n(k) > 0; });
@@ -10055,15 +10078,19 @@ function moCalcular(d, modo, rj) {
   if (simp) { if (tem("sp_pis")) aPis = pc("sp_pis"); if (tem("sp_cofins")) aCof = pc("sp_cofins"); if (!simp.issFora && tem("sp_iss")) aIss = pc("sp_iss"); }
   const tr = d.reforma === "depois" ? moReducao(moTransicao(n("rf_ano") || new Date().getFullYear(), pc("rf_cbs"), pc("rf_ibs")), d) : null;
   r.simp = simp; r.tr = tr; r.aPis = aPis; r.aCof = aCof; r.aIss = aIss; r.aCbs = 0; r.aIbs = 0; r.aIssT = aIss; r.cbs = 0; r.ibs = 0; r.porFora = false;
+  // tributos "por dentro": P1 = Po ÷ (1 − soma exata das alíquotas), sem cortar a soma (o corte fica só na exibição de r.To);
+  // cada tributo = alíquota × P1 e o último com alíquota positiva fecha a conta, para que Po + tributos = P1 sem diferença de centavo
+  const porDentro = (al) => { const soma = al.reduce((s, [, a]) => s + a, 0); r.ToEx = soma; r.To = moT4(soma); r.P1 = soma < 1 ? moT2(r.Po / (1 - soma)) : 0;
+    let ult = -1; al.forEach(([, a], i) => { if (a > 0) ult = i; });
+    let acum = 0; al.forEach(([k, a], i) => { if (i !== ult) { r[k] = moT2(a * r.P1); acum += r[k]; } });
+    if (ult >= 0) r[al[ult][0]] = Math.round((r.P1 - r.Po - acum) * 100) / 100; };
   if (!tr || tr.antigos) {
-    // PIS, COFINS e ISS "por dentro": P1 = Po ÷ (1 − tributos) (em 2026, a CBS de 0,9% e o IBS de 0,1% são compensados com PIS/COFINS)
-    r.To = moT4(aPis + aCof + aIss); r.P1 = r.To < 1 ? moT2(r.Po / (1 - r.To)) : 0;
-    r.pis = moT2(aPis * r.P1); r.cofins = moT2(aCof * r.P1); r.iss = moT2(aIss * r.P1);
+    // PIS, COFINS e ISS "por dentro" (em 2026, a CBS de 0,9% e o IBS de 0,1% são compensados com PIS/COFINS)
+    porDentro([["pis", aPis], ["cofins", aCof], ["iss", aIss]]);
   } else if (simp) {
     // Simples Nacional: CBS e IBS dentro do DAS, sobre a receita; a parcela de PIS/COFINS passa à CBS e a do ISS migra ao IBS na transição
     r.aCbs = tem("tr_cbs") ? pc("tr_cbs") : aPis + aCof; r.aIssT = aIss * tr.issF; r.aIbs = tem("tr_ibs") ? pc("tr_ibs") : aIss - r.aIssT;
-    r.To = moT4(r.aCbs + r.aIssT + r.aIbs); r.P1 = r.To < 1 ? moT2(r.Po / (1 - r.To)) : 0;
-    r.pis = 0; r.cofins = 0; r.cbs = moT2(r.aCbs * r.P1); r.ibs = moT2(r.aIbs * r.P1); r.iss = moT2(r.aIssT * r.P1);
+    r.pis = 0; r.cofins = 0; porDentro([["cbs", r.aCbs], ["ibs", r.aIbs], ["iss", r.aIssT]]);
   } else {
     // regime regular da reforma: ISS (enquanto existir) "por dentro"; CBS e IBS "por fora", sobre o valor sem eles e sem o ISS
     // (LC 214/2025, art. 12, § 2º); PIS e COFINS extintos a partir de 2027
@@ -10420,7 +10447,9 @@ function rtClassesDo(sel, base, ncm) {
 }
 // destino da CBS e do IBS por ano numa compra pública (regra do TributacaoCompraGovernamentalDomain da calculadora oficial):
 // até 2026 cada ente fica com o seu; a partir de 2027 a União compradora fica com tudo; o estado (ou município) comprador fica com
-// o IBS inteiro mais a parcela da CBS da tabela oficial de transferência (0% até 2028, 10% a 40% de 2029 a 2032, 100% a partir de 2033).
+// o IBS inteiro mais a parcela da CBS da tabela oficial de transferência (0% até 2028, 10% a 40% de 2029 a 2032, 100% a partir de 2033),
+// conferida com a LC 214/2025, art. 372 (transição) e art. 473 (destinação ao ente contratante); sem a tabela na base, vale a da lei
+const RT_TRANSF_CBS = { 2026: 0, 2027: 0, 2028: 0, 2029: 10, 2030: 20, 2031: 30, 2032: 40, 2033: 100 };
 function rtDestinos(base, V, cbsRef, ibsRef, redC, redI, ente, redutor) {
   const ref26 = (base.aliquotaReferencia || {})["2026"] || { cbs: 0.9, ibsuf: 0.1, ibsmun: 0 };
   return MO_ANOS_REFORMA.map((ano) => {
@@ -10430,7 +10459,7 @@ function rtDestinos(base, V, cbsRef, ibsRef, redC, redI, ente, redutor) {
     const fr = ano >= 2027 ? 1 - (redutor || 0) / 100 : 1;   // redutor das compras governamentais (art. 472), de 2027 em diante
     cbs *= fr; ibs *= fr;
     const vC = V * cbs * (1 - redC / 100), vI = V * ibs * (1 - redI / 100);
-    const p = (Number((base.compraGov.transferenciaCbs || {})[String(ano)]) || 0) / 100;
+    const tb = ((base.compraGov || {}).transferenciaCbs || {})[String(ano)], p = (tb != null && isFinite(Number(tb)) ? Number(tb) : (RT_TRANSF_CBS[ano] || 0)) / 100;
     let uniao = vC, estado = vI, mun = 0;
     if (ano >= 2027) {
       if (ente === "uniao") { uniao = vC + vI; estado = 0; mun = 0; }
@@ -11591,11 +11620,7 @@ class Component extends DCLogic {
     const nMesesCiclo = c.contagem === "indice" ? 13 : 12; // último mês do índice = data-base + 11 ("base") ou + 12 ("indice")
     // um ciclo entra no cálculo quando a data final alcança o último mês do índice daquele ciclo
     for (let k = 1; baseN + 12 * (k - 1) + nMesesCiclo - 1 <= refN && k <= 10; k++) {
-      // IPCA: metodologia da Calculadora do Cidadão (Banco Central), com os índices da data inicial e da final:
-      //   do mês da data-base ao 11º mês seguinte (ex.: fev/2025 a jan/2026), 12 variações.
-      // Demais índices (INCC, IGP-M, IGP-DI, INPC, IPCA-E): do mês da data-base ao mês do aniversário, inclusive
-      //   (ex.: jan/2025 a jan/2026), 13 variações.
-      // 12 variações mensais em todos os índices. Contagem conforme a cláusula do contrato:
+      // 12 variações mensais em todos os índices (IPCA, IPCA-E, INPC, IGP-M, IGP-DI, INCC). Contagem conforme a cláusula do contrato:
       //  "base": inclui o mês da data-base (Calculadora do Cidadão): data-base fev/2025 → fev/2025 a jan/2026
       //  "indice": número-índice (I0 = mês da data-base; Decreto 1.054/1994, art. 5º): data-base jan/2025 → fev/2025 a jan/2026
       const ini = baseN + 12 * (k - 1) + (c.contagem === "indice" ? 1 : 0), nMeses = 12;
@@ -12650,7 +12675,7 @@ class Component extends DCLogic {
   ctNotasDoc() {
     return ["Reajuste: data-base vinculada à data do orçamento estimado e periodicidade anual (Lei 14.133/2021, art. 25, § 7º, e art. 92, § 3º). A prorrogação não reinicia a contagem dos 12 meses; após o primeiro reajuste, conta-se da data-base do último reajuste.",
       "Prorrogação de serviços e fornecimentos contínuos: até 10 anos, com previsão no edital e atestado de que condições e preços permanecem vantajosos (art. 107). O termo aditivo deve ser assinado antes do fim da vigência; a antecedência de 4 meses é orientação de boa prática, não prazo legal.",
-      "Reajuste, repactuação e reequilíbrio pendentes devem ser pedidos antes da prorrogação ou do encerramento do contrato (art. 131, parágrafo único).",
+      "Reajuste, repactuação e reequilíbrio pendentes devem ser pedidos antes da prorrogação ou do encerramento do contrato (" + CT_PRECLUSAO_TODOS + ").",
       "Acréscimos e supressões: até 25% do valor inicial atualizado (50% para acréscimos em reforma de edifício ou de equipamento), computados separadamente, sem compensação (art. 125). O valor inicial atualizado é o valor inicial corrigido pelos reajustes, sem somar aditivos anteriores.",
       "Documento gerado a partir dos dados cadastrados pelo usuário na Gestão Contratual. Confira cada data e valor com o processo antes de juntá-lo aos autos."];
   }
@@ -12728,7 +12753,7 @@ class Component extends DCLogic {
         ["Valor vigente", brl(si.valor) + (c.periodicidade === "mensal" ? " por mês" : "")], ["Índice de reajuste", nomeIx], ["Orçamento estimado (data-base)", ymBR(c.data_proposta)], ["Último reajuste", si.ultReaj ? dBR(si.ultReaj) : "nenhum registrado"]] },
       { t: "texto", titulo: "Pedido", paragrafos: ["À " + contratante + "."].concat(pedido) },
       { t: "texto", titulo: "Ressalva e prazo", paragrafos: [
-        "A contratada ressalva expressamente o direito ao " + nomeTipo + " aqui requerido na hipótese de prorrogação, de assinatura de termo aditivo ou de encerramento do contrato antes da decisão deste pedido, para afastar a preclusão (" + (l13303 ? "pedido formulado durante a vigência" : "art. 131, parágrafo único, da Lei 14.133/2021") + ").",
+        "A contratada ressalva expressamente o direito ao " + nomeTipo + " aqui requerido na hipótese de prorrogação, de assinatura de termo aditivo ou de encerramento do contrato antes da decisão deste pedido, para afastar a preclusão (" + (l13303 ? (k.tipo === "reequilibrio" ? "pedido formulado durante a vigência" : "cláusula do contrato e preclusão lógica: TCU, Acórdão 1.827/2008-Plenário") : CT_PRECLUSAO[k.tipo]) + ").",
         l13303 ? "Requer decisão no prazo previsto no contrato ou no regulamento interno." : "Requer decisão no prazo previsto no contrato (art. 92, X e XI) ou, na falta dele, em 1 mês contado da conclusão da instrução do requerimento (art. 123, parágrafo único)."] },
       { t: "texto", titulo: "Documentos anexos", paragrafos: k.tipo === "reajuste" ? ["Memória de cálculo do reajuste (Calculadora · nota técnica).", "Cópia do contrato e dos aditivos."] : k.tipo === "repactuacao" ? ["Convenção coletiva de trabalho registrada.", "Planilha de custos e formação de preços com a variação.", "Cópia do contrato e dos aditivos."] : ["Nota técnica do reequilíbrio com a demonstração do impacto.", "Documentos que comprovam o fato superveniente.", "Cópia do contrato e dos aditivos."] },
       { t: "texto", titulo: "Assinatura", paragrafos: ["Local e data: ______________________, " + hoje + ".", "______________________________________", "Representante legal ou preposto da contratada"] }];
@@ -12777,7 +12802,7 @@ class Component extends DCLogic {
         { t: "texto", titulo: "Documentos anexos", paragrafos: ["[Fotos, relatórios, comprovantes da correção.]"] }, assEmp];
     } else if (k.tipo === "prorrog_int") {
       corpo = [dados, { t: "texto", titulo: "Manifestação de interesse na prorrogação", paragrafos: ["À " + contratante + ".", contratada + ", contratada no Contrato nº " + c.numero + ", com vigência até " + dBR(si.fim) + ", manifesta interesse na prorrogação do contrato por mais [__] meses, " + (l13303 ? "nos termos do contrato e do art. 71 da Lei nº 13.303/2016." : "nos termos do art. 107 da Lei nº 14.133/2021, mantidas as condições de habilitação."),
-        "A contratada ressalva expressamente o direito ao reajuste e à repactuação ainda não concedidos, cujos pedidos devem ser decididos antes ou junto com a prorrogação, para afastar a preclusão" + (l13303 ? "." : " (art. 131, parágrafo único)."),
+        "A contratada ressalva expressamente o direito ao reajuste e à repactuação ainda não concedidos, cujos pedidos devem ser decididos antes ou junto com a prorrogação, para afastar a preclusão lógica (TCU, Acórdão 1.827/2008-Plenário" + (l13303 ? ")." : "; IN 05/2017, art. 57, § 7º)."),
         "Dispõe-se a negociar condições ainda mais vantajosas para a Administração, se for o caso."] }, assEmp];
     } else if (k.tipo === "notificacao") {
       const limite = ctDiasUteis(k.data || new Date().toISOString().slice(0, 10), prazoDef);
@@ -12797,7 +12822,7 @@ class Component extends DCLogic {
     } else if (k.tipo === "consulta_prorrog") {
       corpo = [dados, { t: "texto", titulo: "Consulta de interesse na prorrogação", paragrafos: ["À " + contratada + ".", "O Contrato nº " + c.numero + " tem vigência até " + dBR(si.fim) + ". Consulta-se a contratada sobre o interesse na prorrogação por mais [__] meses, " + (l13303 ? "nos termos do contrato e do art. 71 da Lei nº 13.303/2016" : "nos termos do art. 107 da Lei nº 14.133/2021") + ", mantidas as condições contratuais.",
         "Solicita-se resposta em até [__] dias, acompanhada das certidões de regularidade fiscal, trabalhista e com o FGTS e da declaração de manutenção das condições de habilitação.",
-        "A Administração verificará a vantajosidade dos preços (pesquisa de mercado) e poderá negociar condições mais vantajosas. Pedidos de reajuste ou repactuação pendentes devem ser formulados antes da prorrogação, sob pena de preclusão" + (l13303 ? "." : " (art. 131, parágrafo único).")] }, assOrg()];
+        "A Administração verificará a vantajosidade dos preços (pesquisa de mercado) e poderá negociar condições mais vantajosas. Pedidos de reajuste ou repactuação pendentes devem ser formulados antes da prorrogação, sob pena de preclusão lógica (TCU, Acórdão 1.827/2008-Plenário" + (l13303 ? ")." : "; IN 05/2017, art. 57, § 7º).")] }, assOrg()];
     } else if (k.tipo === "apostila") {
       const pct = reaj && reaj.percentual != null ? Number(reaj.percentual).toLocaleString("pt-BR", { maximumFractionDigits: 4 }) + "%" : "[__]%";
       const nomeIx = { ipca: "IPCA", ipca_e: "IPCA-E", inpc: "INPC", igpm: "IGP-M", igpdi: "IGP-DI", incc: "INCC-DI" }[c.indice] || "previsto no contrato";
@@ -13005,7 +13030,8 @@ class Component extends DCLogic {
       r.simp ? "Simples Nacional: a CBS e o IBS ficam dentro do DAS; a parcela de PIS e COFINS passa à CBS e a parcela do ISS migra ao IBS na transição, sem alterar a alíquota efetiva. Se a contratada optar pelo regime regular da CBS e do IBS (LC 214/2025, art. 41), refaça o cálculo pelo Lucro Presumido ou Real."
         : "Em cada ano: ISS por dentro, a " + "100%, 90%, 80%, 70% e 60% da alíquota até 2032 e extinto em 2033; CBS e IBS por fora, sobre o valor sem eles e sem o ISS (LC 214/2025, art. 12, § 2º); PIS e COFINS extintos a partir de 2027.",
       "2026 é ano de teste: CBS de 0,9% e IBS de 0,1% compensáveis com PIS e COFINS, sem efeito no preço. 2027 e 2028: CBS pela referência reduzida em 0,1 ponto e IBS de 0,1%. 2029 a 2032: IBS cresce à medida que o ISS diminui (ADCT, arts. 125 a 133).",
-      "Valor mensal de equilíbrio = valor que mantém a mesma receita líquida de tributos da proposta. Diferença = valor de equilíbrio − valor atual."];
+      "Valor mensal de equilíbrio = valor que mantém a mesma receita líquida de tributos da proposta. Diferença = valor de equilíbrio − valor atual."]
+      .concat(d.regime === "real" ? ["Limitação: no Lucro Real, o cálculo não considera os créditos de PIS e COFINS que a contratada já aproveita hoje sobre os insumos (regime não cumulativo, Lei 10.637/2002 e Lei 10.833/2003, art. 3º). A redução dos insumos informada deve refletir só o ganho adicional do crédito da CBS e do IBS em relação a esses créditos atuais; sem esse ajuste, o efeito da não cumulatividade pode ficar superestimado. Confira com a escrituração da contratada (EFD-Contribuições)."] : []);
     const fund = ["LC 214/2025, arts. 373 a 377: reequilíbrio dos contratos administrativos pela mudança da carga tributária efetiva da CBS e do IBS, inclusive na transição, considerando a não cumulatividade, o repasse e os benefícios extintos (art. 374, § 1º); a matriz de riscos não afasta o direito (art. 374, § 2º).",
       "Pedido da contratada durante a vigência e antes da prorrogação, instruído com os cálculos (art. 376); decisão fundamentada em até 90 dias, prorrogáveis uma vez (art. 376, § 1º); recomposição provisória possível (art. 376, §§ 4º e 5º); revisão de ofício quando a carga diminuir (art. 375).",
       "Lei 14.133/2021, arts. 124, II, d, e 134, e Lei 13.303/2016, aplicadas subsidiariamente (LC 214/2025, art. 377). " + leiDe(d).tribForm,
@@ -13685,7 +13711,7 @@ class Component extends DCLogic {
       .concat([[String(i + 1) + "º ciclo", "Fator do ciclo (" + c.ini + " a " + c.fim + ")", c.pct.toLocaleString("pt-BR", { maximumFractionDigits: 4 }) + "%", f6(c.fator)]])) : [];
     const brlX = (v) => "R$ " + (Number(v) || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const rjIns = rep && rj && rj.pronto && r ? MO_INSUMOS.filter(([k]) => r["orig_" + k] > 0).map(([k, nome]) => [nome, brlX(r["orig_" + k]), d["rj_" + k] === "sim" ? f6(rj.fator) : "não reajustado", brlX(r[k])]) : [];
-    const rjCab = rep && rj && rj.pronto ? "Reajuste dos insumos pelo " + rj.serieNome + (rj.fonte ? " (" + rj.fonte + ")" : "") + ": ciclos de 12 meses contados do orçamento estimado (" + (d.rj_orcamento || "").split("-").reverse().join("/") + "), fator acumulado " + f6(rj.fator) + " (Lei 14.133/2021, art. 25, § 7º; IN 05/2017, art. 54, § 2º)." + (rj.falta ? " Há mês sem índice divulgado no período." : "") : "";
+    const rjCab = rep && rj && rj.pronto ? "Reajuste dos insumos pelo " + rj.serieNome + (rj.fonte ? " (" + rj.fonte + ")" : "") + ": ciclos de 12 meses contados do orçamento estimado (" + (d.rj_orcamento || "").split("-").reverse().join("/") + "; " + (rj.contagem === "indice" ? "contagem por número-índice, do mês seguinte ao do orçamento até o mês do aniversário, Decreto 1.054/1994, art. 5º" : "contagem que inclui o mês do orçamento") + "), fator acumulado " + f6(rj.fator) + " (Lei 14.133/2021, art. 25, § 7º; IN 05/2017, art. 54, § 2º)." + (rj.falta ? " Há mês sem índice divulgado no período." : "") : "";
     const listaCab = P.moTemLista ? (prop ? ["Por empregado"].concat(P.moCmpCols.map((c) => c.nome)) : ["Categoria", "Preço por empregado", "Empregados por posto", "Postos", "Empregados", "Valor mensal", "Valor global"]) : [];
     const listaTab = !P.moTemLista ? [] : prop ? P.moCmpLinhas.map((l) => [l.rot].concat(l.cels.map((c) => c.v + (c.alerta ? " ⚠" : ""))))
       : P.moLista.map((l) => [l.nome, l.preco, l.empPosto, l.postos, l.emp, l.mensal, l.global]).concat([["Total da contratação (" + P.moListaTot.cats + " categoria(s))", "", "", "", P.moListaTot.emp, P.moListaTot.mensal, P.moListaTot.global]]);
@@ -13842,7 +13868,7 @@ class Component extends DCLogic {
         r.vtGratis ? { c: ["Transporte", r.vtGratis + ": sem custo de vale-transporte (Lei 7.418/1985, art. 1º)", brlTxt(0)] } : { c: ["Transporte", "R$ " + f2b(nu("vt_tarifa")) + " × " + f2b(nu("vt_viagens")) + " viagens × " + f2b(r.vtDiasPagos) + " dias" + (r.vtDiasZero > 0 ? " com transporte pago (" + f2b(nu("dias")) + " trabalhados − " + f2b(r.vtDiasZero) + " de tarifa zero)" : "") + " − 6% de " + brlTxt(nu("salario")) + " (Lei 7.418/1985)", brlTxt(r.vt)] },
         { c: ["Auxílio-alimentação", "R$ " + f2b(nu("aux_dia")) + " × " + f2b(nu("dias")) + " dias × (1 − " + f2b(nu("aux_part")) + "% de participação)", brlTxt(r.aux)] },
         ...(r.ref > 0 ? [{ c: ["Auxílio-refeição", "R$ " + f2b(nu("ref_dia")) + " × " + f2b(nu("dias")) + " dias × (1 − " + f2b(nu("ref_part")) + "% de participação)", brlTxt(r.ref)] }] : []),
-        { c: ["Afastamento maternidade (4.1, E)", "(13º + férias e adicional + assistência + seguro = " + brlTxt(r.base_mat) + ") × " + f2b(nu("mat")) + "%", brlTxt(r.mat)] }], { alin: "llr", larg: [28, 54, 16] }));
+        { c: ["Afastamento maternidade (4.1, E)", "(13º + adicional de férias (1/3) + assistência + seguro = " + brlTxt(r.base_mat) + ") × " + f2b(nu("mat")) + "%", brlTxt(r.mat)] }], { alin: "llr", larg: [28, 54, 16] }));
       const trib = r.porFora
         ? [{ c: ["Po (Módulos 1 a 5 + custos indiretos + lucro)", brlTxt(r.sub) + " + " + brlTxt(r.ci) + " + " + brlTxt(r.lucro), brlTxt(r.Po)] },
            { c: ["ISS (por dentro, " + (r.aIssT * 100).toLocaleString("pt-BR", { maximumFractionDigits: 4 }) + "%)", "Po ÷ (1 - ISS) - Po", brlTxt(r.iss)] },
@@ -13850,8 +13876,8 @@ class Component extends DCLogic {
            { c: ["IBS (" + (r.aIbs * 100).toLocaleString("pt-BR", { maximumFractionDigits: 4 }) + "%)", "Po × IBS (por fora, sem tributos na base)", brlTxt(r.ibs)] },
            { c: ["Preço por empregado", "Po + ISS + CBS + IBS", brlTxt(r.total)], total: true }]
         : [{ c: ["Po (Módulos 1 a 5 + custos indiretos + lucro)", brlTxt(r.sub) + " + " + brlTxt(r.ci) + " + " + brlTxt(r.lucro), brlTxt(r.Po)] },
-           { c: ["Tributos sobre o preço", (r.simp || r.cbs ? "CBS, IBS e ISS do Simples" : "PIS + COFINS + ISS") + " = " + (r.To * 100).toLocaleString("pt-BR", { maximumFractionDigits: 4 }) + "%", ""] },
-           { c: ["P1 – preço com tributos", "Po ÷ (1 - tributos) = " + brlTxt(r.Po) + " ÷ " + (1 - r.To).toLocaleString("pt-BR", { maximumFractionDigits: 4 }), brlTxt(r.P1)] },
+           { c: ["Tributos sobre o preço", (r.simp || r.cbs ? "CBS, IBS e ISS do Simples" : "PIS + COFINS + ISS") + " = " + ((r.ToEx != null ? r.ToEx : r.To) * 100).toLocaleString("pt-BR", { maximumFractionDigits: 4 }) + "%", ""] },
+           { c: ["P1 – preço com tributos", "Po ÷ (1 - tributos) = " + brlTxt(r.Po) + " ÷ " + (1 - (r.ToEx != null ? r.ToEx : r.To)).toLocaleString("pt-BR", { maximumFractionDigits: 6 }), brlTxt(r.P1)] },
            { c: ["Tributos", "P1 - Po", brlTxt(r.trib)] }, { c: ["Preço por empregado", "Po + custos indiretos e lucro já incluídos + tributos", brlTxt(r.total)], total: true }];
       blocos.push(T("TRIBUTOS – MÓDULO 6", ["Item", "Cálculo", "Valor"], trib, { alin: "llr", larg: [34, 48, 16] }));
       n.push(r.porFora ? "Depois da reforma: ISS (enquanto existir) por dentro; CBS e IBS por fora, sobre o valor sem eles e sem o ISS (LC 214/2025, art. 12, § 2º)." : "Tributos por dentro: P1 = Po ÷ (1 - tributos), em que Po é o subtotal dos Módulos 1 a 5 com custos indiretos e lucro (IN 05/2017, Anexo VII-D)." + (r.tr && r.tr.teste ? " Em 2026, a CBS (0,9%) e o IBS (0,1%) destacados na nota são compensados com PIS/COFINS, sem custo adicional (LC 214/2025, arts. 343, 346 e 348)." : ""));
@@ -14472,7 +14498,7 @@ class Component extends DCLogic {
         L("B", "Ausências legais", { k: "aus", v: r.aus, ov: "aus" }),
         L("C", "Licença-paternidade", { k: "pat", v: r.pat, ov: "pat" }),
         L("D", "Ausência por acidente de trabalho", { k: "acid", v: r.acid, ov: "acid" }),
-        L("E", "Afastamento maternidade", { k: "mat", v: r.mat, ov: "mat", nota: "Base: 13º + férias e adicional + assistência médica + seguro de vida = " + brl(r.base_mat) }),
+        L("E", "Afastamento maternidade", { k: "mat", v: r.mat, ov: "mat", nota: "Base (cadernos técnicos da SEGES): 13º + adicional de férias (1/3) + assistência médica + seguro de vida = " + brl(r.base_mat) }),
         L("F", "Outros (especificar)", { k: "outros41", v: r.outros41, ov: "outros41" })], total: T("Total do Submódulo 4.1", r.M41p, r.M41) },
       { titulo: "Submódulo 4.2 – Intrajornada", linhas: [
         vg && vg.intraVal ? L("A", "Intervalo para repouso ou alimentação", { p: moNum(d.intra) / 100, v: r.intra, auto: true, ov: "intra", nota: vg.notas.intra }) : L("A", "Intervalo para repouso ou alimentação", { k: "intra", v: r.intra, ov: "intra" })], total: T("Total do Submódulo 4.2", moNum(d.intra) / 100, r.M42) },
@@ -14580,7 +14606,7 @@ class Component extends DCLogic {
         L("B", "Ausências legais", { k: "aus", v: r.aus, ov: "aus" }),
         L("C", "Licença-paternidade", { k: "pat", v: r.pat, ov: "pat" }),
         L("D", "Ausência por acidente de trabalho", { k: "acid", v: r.acid, ov: "acid" }),
-        L("E", "Afastamento maternidade", { k: "mat", v: r.mat, ov: "mat", nota: "Base: 13º + férias e adicional + assistência médica + seguro de vida = " + brl(r.base_mat) }),
+        L("E", "Afastamento maternidade", { k: "mat", v: r.mat, ov: "mat", nota: "Base (cadernos técnicos da SEGES): 13º + adicional de férias (1/3) + assistência médica + seguro de vida = " + brl(r.base_mat) }),
         L("F", "Outros (especificar)", { k: "outros41", v: r.outros41, ov: "outros41" })], total: T("Total do Submódulo 4.1", r.M41p, r.M41) },
       { titulo: "Submódulo 4.2 – Intrajornada", linhas: [
         vg && vg.intraVal ? L("A", "Intervalo para repouso ou alimentação", { p: moNum(d.intra) / 100, v: r.intra, auto: true, ov: "intra", nota: vg.notas.intra }) : L("A", "Intervalo para repouso ou alimentação", { k: "intra", v: r.intra, ov: "intra" })], total: T("Total do Submódulo 4.2", moNum(d.intra) / 100, r.M42) },
@@ -15360,7 +15386,7 @@ class Component extends DCLogic {
           ctPeriodos: [["mensal", "Valor mensal"], ["global", "Valor global"]].map(([id, nome]) => ({ id, nome, sel: f.periodicidade === id })),
           ctEvValores: !CT_SEMVAL[ev.tipo], ctEvMulta: ev.tipo === "multa", ctEvExec: !!CT_SEMVAL[ev.tipo], ctEvPrazo: !!CT_PEDIDO[ev.tipo] || ev.tipo === "notificacao",
           ctEvPrazoRot: ev.tipo === "notificacao" ? "Prazo para a defesa (deixe em branco: 15 dias úteis)" : "Prazo de resposta previsto no contrato (deixe em branco: 1 mês)",
-          ctEvExecTxt: CT_PEDIDO[ev.tipo] ? "Registre a data do protocolo. O órgão tem o prazo do contrato (art. 92, X e XI) ou, na falta dele, 1 mês após a instrução do pedido, prorrogável uma vez (art. 123, parágrafo único). O pedido deve ser feito antes da prorrogação e do fim do contrato (art. 131, parágrafo único)."
+          ctEvExecTxt: CT_PEDIDO[ev.tipo] ? "Registre a data do protocolo. O órgão tem o prazo do contrato (art. 92, X e XI) ou, na falta dele, 1 mês após a instrução do pedido, prorrogável uma vez (art. 123, parágrafo único). O pedido deve ser feito antes da prorrogação e do fim do contrato (" + (CT_PRECLUSAO[{ pedido_reajuste: "reajuste", pedido_repactuacao: "repactuacao" }[ev.tipo] || "reequilibrio"]) + ")."
             : ev.tipo === "decisao" ? "Decisão do órgão sobre o pedido mais antigo ainda em aberto deste contrato. Se indeferido, cabe pedido de reconsideração em 3 dias úteis da intimação (art. 165, II)."
             : ev.tipo === "notificacao" ? "Data em que a empresa foi intimada. A defesa prévia é de 15 dias úteis na multa e nos processos de impedimento ou inidoneidade (arts. 157 e 158); na Lei 13.303/2016, 10 dias úteis (art. 83, § 2º)."
             : ev.tipo === "defesa" ? "Defesa, recurso ou pedido de reconsideração protocolado: encerra o prazo em aberto mais antigo deste contrato."
@@ -15515,6 +15541,8 @@ class Component extends DCLogic {
       onMoRjIndice: SET("rj_indice"), moRjOrc: d.rj_orcamento || "", onMoRjOrc: SET("rj_orcamento"), moRjRef: d.rj_ref || "", onMoRjRef: SET("rj_ref"),
       moRjItens: MO_INSUMOS.map(([k, nome]) => ({ nome, sel: d["rj_" + k] === "sim", alternar: () => SET("rj_" + k)(d["rj_" + k] === "sim" ? "" : "sim") })),
       moRjMsg: rj.msg || "", moRjOk: !!rj.pronto, moRjCls: rj.pronto ? "lmo-ok" : "lmo-nota", moRjIndiceSel: d.rj_indice || "ipca",
+      moRjContagemSel: d.rj_contagem === "indice" ? "indice" : "base", onMoRjContagem: SET("rj_contagem"),
+      moRjContagens: [["base", "Inclui o mês do orçamento"], ["indice", "Número-índice (Decreto 1.054/1994)"]].map(([id, nome]) => ({ id, nome, sel: (d.rj_contagem === "indice" ? "indice" : "base") === id })),
       moBaixarExcel: () => this.moBaixar("xlsx"), moBaixarPdf: () => this.moBaixar("pdf"),
       moDocs: this.moDocsDisponiveis().map(([id, nome, desc]) => ({ nome, desc, xlsx: () => this.moBaixar("xlsx", id), pdf: () => this.moBaixar("pdf", id) })), moBaixando: !!mo.baixando,
       moAgenteTxt: prop ? "No plano Pro, envie a planilha de custos da proposta (PDF ou Excel) e a convenção coletiva: o agente reproduz a proposta, confere cada rubrica, aponta as falhas com o fundamento, conclui sobre a exequibilidade e monta a diligência. A decisão é do agente de contratação ou do pregoeiro."
@@ -15668,6 +15696,24 @@ class Component extends DCLogic {
       const buf = new Uint8Array(await f.arrayBuffer());
       let txt = "";
       for (let k = 0; k < buf.length; k += 65536) txt += String.fromCharCode.apply(null, buf.subarray(k, k + 65536));
+      // PDF com "object streams" (PDF 1.5+): os objetos das páginas ficam comprimidos; descomprime esses fluxos (FlateDecode) no navegador
+      if (!/\/Type\s*\/Page(?![a-zA-Z])/.test(txt) && /\/Type\s*\/ObjStm/.test(txt) && typeof DecompressionStream !== "undefined") {
+        const re = /\/Type\s*\/ObjStm[^]*?stream\r?\n/g;
+        let m, n = 0, extra = "";
+        while ((m = re.exec(txt)) && n++ < 300) {
+          const ini = m.index + m[0].length, fim = txt.indexOf("endstream", ini);
+          if (fim < 0) break;
+          let f2 = fim;
+          while (f2 > ini && (buf[f2 - 1] === 10 || buf[f2 - 1] === 13)) f2--;  // fim de linha antes de "endstream" não é dado comprimido
+          try {
+            const fluxo = new Blob([buf.subarray(ini, f2)]).stream().pipeThrough(new DecompressionStream("deflate"));
+            const dec = new Uint8Array(await new Response(fluxo).arrayBuffer());
+            for (let k = 0; k < dec.length; k += 65536) extra += String.fromCharCode.apply(null, dec.subarray(k, k + 65536));
+          } catch (e) { /* fluxo com outro filtro ou corrompido: segue */ }
+          re.lastIndex = fim;
+        }
+        txt += extra;
+      }
       let pg = (txt.match(/\/Type\s*\/Page(?![a-zA-Z])/g) || []).length;
       if (!pg) { const c = [...txt.matchAll(/\/Count\s+(\d+)/g)].map((m) => +m[1]); pg = c.length ? Math.max(...c) : 0; }
       const fontes = (txt.match(/\/Font\b/g) || []).length;
@@ -15760,6 +15806,12 @@ class Component extends DCLogic {
     if (docs.some((d) => !d.tipo || !d.arquivo)) { erro("Cada documento precisa do tipo e do arquivo."); return; }
     const tipos = docs.map((d) => d.tipo);
     if (an.regime !== "lei-13019" && tipos.some((t) => t === "plano_trabalho" || t === "planilha_parceria")) { erro("Plano de trabalho e planilha de custos da parceria são documentos da Lei 13.019/2014."); return; }
+    const semRoteiro = [...new Set(tipos.filter((t) => !anTipoNoRegime(an.regime, t)))];
+    if (semRoteiro.length) {
+      erro("Nesse regime não há roteiro de análise para: " + semRoteiro.map((t) => AN_TIPO[t].nome).join(", ") + "."
+        + (an.regime === "lei-13019" ? " Na Lei 13.019/2014, envie o edital de chamamento, a dispensa ou inexigibilidade, o plano de trabalho e a planilha de custos da parceria." : "")); return;
+    }
+    if (tipos.every((t) => t === "memoria_calculo")) { erro("A memória de cálculo é analisada junto com o documento a que se refere (ETP, termo de referência, edital ou planilha). Inclua também esse documento."); return; }
     const falta = this.tiposExigidos(an).find((t) => !tipos.includes(t));
     if (falta) { erro("Inclua entre os documentos: " + AN_TIPO[falta].nome + ". Sem esse arquivo não é possível avaliar a economicidade e o sobrepreço."); return; }
     if (an.mdo && !an.cct) { erro("Anexe a convenção ou acordo coletivo usado na composição do salário (PDF ou Word)."); return; }
@@ -15781,16 +15833,21 @@ class Component extends DCLogic {
     };
     const enviados = [];
     let cct = null;
+    // envio recusado ou interrompido: apaga do armazenamento o que já subiu (LGPD; a limpeza diária também remove órfãos após 30 dias)
+    const apagarEnviados = async () => {
+      const caminhos = enviados.map((x) => x.arquivo).concat(cct ? [cct.arquivo] : []);
+      if (caminhos.length) { try { await this.sb.storage.from("analises").remove(caminhos); } catch (e) {} }
+    };
     try {
       for (const d of docs) enviados.push({ tipo: d.tipo, arquivo: await subir(d.arquivo, d.tipo), nome_arquivo: d.arquivo.name, paginas: d.paginas });
       if (an.mdo && an.cct) cct = { arquivo: await subir(an.cct, "cct"), nome_arquivo: an.cct.name };
-    } catch (e) { erro("Não foi possível enviar o arquivo " + e.message + ". Tente de novo."); return; }
+    } catch (e) { await apagarEnviados(); erro("Não foi possível enviar o arquivo " + e.message + ". Tente de novo."); return; }
     const est = this.estimativaAnalise(an);
     const { error } = await this.sb.functions.invoke("mp-checkout", {
       body: { acao: "enviar_analise", id: cred.id, regime: an.regime, obras: !!an.obras, mao_de_obra: !!an.mdo, documentos: enviados, cct,
               normas: (an.normas || []).slice(0, AN_MAX_NORMAS), pncp_link: (an.pncp || "").trim() }
     });
-    if (error) { erro(await erroDaFuncao(error)); return; }
+    if (error) { const msg = await erroDaFuncao(error); await apagarEnviados(); erro(msg); return; }
     this.setState({ an: { ...this.state.an, enviando: false, etapa: "info", aceite: false, obras: null, mdo: null, cct: null, pncp: "", normas: [],
       docs: [{ tipo: "", arquivo: null, paginas: null, escaneado: false }],
       ok: "✓ Documentos recebidos. Estimativa: " + (est ? "entre " + est.min + " e " + est.max + " minutos" : "em instantes") + ". Você recebe um e-mail quando o parecer estiver pronto." } });
@@ -16646,7 +16703,7 @@ class Component extends DCLogic {
             if (et.id === "final") {
               const add = (k, rot) => { const v = String(R[k] || "").trim(); if (v) resumo.push({ rot, valor: (v + (R[k + "_outro"] ? " (" + R[k + "_outro"] + ")" : "")).slice(0, 160) + (v.length > 160 ? "…" : "") }); };
               add("orgao", "Órgão"); add("uf", "UF");
-              (ELAB_RAPIDO[el.doc] || []).filter((c) => elabVisivelRegime(c, R)).forEach((c) => add(c.k, ELAB_ROT[c.k] || c.rot));
+              (ELAB_RAPIDO[el.doc] || []).filter((c, i, l) => elabVisivelRegime(c, R) && l.findIndex((x) => x.k === c.k && elabVisivelRegime(x, R)) === i).forEach((c) => add(c.k, ELAB_ROT[c.k] || c.rot));
               add("elab_nome", "Elaboração"); add("resp_nome", "Responsável pelo setor");
               const pq = el.pesq;
               if (pq && pq.estado === "ok") resumo.push({ rot: "Pesquisa de mercado", valor: pq.refs.length + " contratações e " + (pq.precos || []).length + " grupos de preços praticados" });
@@ -17312,7 +17369,7 @@ class Component extends DCLogic {
       ],
       anPrecisa: AN_TIPOS.map(([, nome, formato, dica]) => ({ nome, formato: formato === "pdf" ? "PDF" : "Excel (recomendado) ou PDF", dica })),
       anRegras: [
-        "Quantos documentos quiser por análise, até 300 páginas somadas e 25 MB por arquivo. Pode repetir o tipo (por exemplo, duas planilhas).",
+        "Até 5 documentos por análise, com até 300 páginas somadas e 25 MB por arquivo. Pode repetir o tipo (por exemplo, duas planilhas). Para analisar mais documentos, faça outra análise.",
         "Obras e serviços de engenharia: a planilha orçamentária é obrigatória.",
         "Serviço com dedicação exclusiva de mão de obra: a planilha de custos de mão de obra (IN 05/2017) é obrigatória, e a convenção ou acordo coletivo vai como anexo extra (não conta no limite de 3).",
         "Parceria pela Lei 13.019/2014: a planilha de custos da parceria é obrigatória; o plano de trabalho substitui o termo de referência.",
@@ -17383,7 +17440,7 @@ class Component extends DCLogic {
       anPedeRilc: s.an.regime === "lei-13303" && !((s.an.normas || []).length),
       anRegimes: AN_REGIMES.map(([id, nome, sub]) => ({ nome, sub, ativo: s.an.regime === id, ...corBotao(s.an.regime === id),
         escolher: () => this.setState({ an: { ...this.state.an, regime: id, erro: "",
-          docs: this.state.an.docs.map((d) => (id !== "lei-13019" && (d.tipo === "plano_trabalho" || d.tipo === "planilha_parceria") ? { tipo: "", arquivo: null, paginas: null, escaneado: false } : d)) } }) })),
+          docs: this.state.an.docs.map((d) => (d.tipo && !anTipoNoRegime(id, d.tipo) ? { tipo: "", arquivo: null, paginas: null, escaneado: false } : d)) } }) })),
       anPerguntas: [
         ["mdo", "A contratação é de profissional para prestar serviço com dedicação exclusiva (mão de obra residente)?", "Se sim, inclua a planilha de custos de mão de obra (IN 05/2017) e anexe a convenção coletiva."],
         ["obras", "É obra ou serviço de engenharia?", "Se sim, inclua a planilha orçamentária (com e sem BDI, tabelas e datas-base)."]
@@ -17395,7 +17452,7 @@ class Component extends DCLogic {
         return t.length ? "Obrigatório nesta análise: " + t.join("; ") + (s.an.mdo ? "; e a convenção coletiva como anexo extra." : ".") : "";
       })(),
       anSlots: s.an.docs.map((d, i) => {
-        const opcoes = AN_TIPOS.filter(([id]) => (s.an.regime === "lei-13019" || (id !== "plano_trabalho" && id !== "planilha_parceria")))
+        const opcoes = AN_TIPOS.filter(([id]) => anTipoNoRegime(s.an.regime, id))
           .map(([id, nome]) => ({ id, nome, sel: d.tipo === id }));
         const t = AN_TIPO[d.tipo];
         return { n: i + 1, opcoes, temTipo: !!t, dica: t ? t.dica : "Escolha o tipo do documento.",

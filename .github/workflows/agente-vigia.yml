@@ -36,7 +36,7 @@ jobs:
             if python3 scripts/agente/fila.py --verificar 2>/dev/null | grep -q "tem=true"; then
               if [ "$prontas" = 0 ]; then
                 sudo apt-get update -qq >/dev/null
-                sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-por libreoffice-writer-nogui fonts-liberation unzip >/dev/null
+                sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-por libreoffice-writer-nogui libreoffice-calc-nogui fonts-liberation unzip >/dev/null
                 pip install -q python-docx matplotlib
                 prontas=1
               fi

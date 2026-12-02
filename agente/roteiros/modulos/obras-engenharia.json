@@ -2,7 +2,7 @@
  "_sobre": "Módulo de verificação para OBRAS E SERVIÇOS DE ENGENHARIA. Aplica-se em qualquer regime (Lei 14.133/2021, Lei 13.303/2016, Lei 13.019/2014), somado ao roteiro do regime. Itens doc 'orcamento' são verificados na planilha orçamentária (Excel) e, na falta dela, no orçamento anexo ao documento. 'fundamento' é indicado por regime; ausente o regime, usa-se o da Lei 14.133 como referência.",
  "modulo": "obras",
  "titulo": "Obras e serviços de engenharia",
- "versao": "2026-10-30",
+ "versao": "2026-12-01",
  "documentos": {
   "orcamento": "Planilha orçamentária, BDI e composições (obras e serviços de engenharia)"
  },
@@ -143,7 +143,7 @@
    "id": "obr-04",
    "doc": "orcamento",
    "titulo": "Composição analítica e percentual do BDI",
-   "verificar": "O BDI tem composição analítica demonstrada (administração central, seguro e garantia, risco, despesas financeiras, lucro e tributos — PIS, COFINS, ISS e, no regime desonerado, CPRB), com fórmula de cálculo, e o percentual final está dentro das faixas referenciais do TCU para o tipo de obra ou tem justificativa.",
+   "verificar": "O BDI tem composição analítica demonstrada (administração central, seguro e garantia, risco, despesas financeiras, lucro e tributos — PIS, COFINS, ISS e, no regime desonerado, CPRB), com fórmula de cálculo, e o percentual final está dentro das faixas referenciais do TCU para o tipo de obra ou tem justificativa. Tributos em transição: na desoneração, a CPRB do BDI segue a alíquota reduzida do ano (Lei 14.973/2024: 80% em 2025, 60% em 2026, 40% em 2027; extinta em 2028); na reforma do consumo (EC 132/2023; LC 214/2025), CBS 0,9% e IBS 0,1% de 2026 são compensáveis com PIS/COFINS e não se somam como custo; em 2027 PIS/COFINS dão lugar à CBS; de 2029 a 2032 o ISS dá lugar gradualmente ao IBS. Orçamento de obra que atravessa essas datas deve prever a revisão do BDI.",
    "fundamento": {
     "lei-14133": [
      {
@@ -169,14 +169,19 @@
     "benefícios e despesas indiretas",
     "Acórdão 2622/2013",
     "lucro",
-    "administração central"
+    "administração central",
+    "reforma tributária",
+    "CBS",
+    "IBS",
+    "CPRB",
+    "Lei 14.973/2024"
    ]
   },
   {
    "id": "obr-05",
    "doc": "orcamento",
    "titulo": "Coerência entre regime onerado/desonerado, encargos sociais e BDI",
-   "verificar": "O regime da tabela (onerado ou desonerado) é o mesmo nos custos e nos encargos sociais, e o BDI é coerente com ele: CPRB só no BDI desonerado; encargos sociais de mão de obra sem desoneração quando o BDI é onerado. Não há mistura de regimes nem cobrança dupla da contribuição previdenciária.",
+   "verificar": "O regime da tabela (onerado ou desonerado) é o mesmo nos custos e nos encargos sociais, e o BDI é coerente com ele. Até 2024: CPRB só no BDI desonerado e encargos sem a contribuição patronal de 20%; BDI onerado com encargos completos. De 2025 a 2027 (reoneração gradual, Lei 14.973/2024, que incluiu o art. 9º-A na Lei 12.546/2011), a empresa desonerada recolhe AO MESMO TEMPO a CPRB reduzida (80% da alíquota em 2025, 60% em 2026, 40% em 2027) e a contribuição patronal parcial sobre a folha (5% em 2025, 10% em 2026, 15% em 2027, sem incidência sobre o 13º): a presença das duas, nesses percentuais, NÃO é cobrança dupla — é a regra de transição, e a falta da contribuição parcial nos encargos é que subestima o custo. A partir de 2028, só a contribuição de 20% sobre a folha. Há cobrança dupla quando os percentuais superam os do ano (ex.: CPRB integral com contribuição patronal de 20%) ou quando se mistura tabela onerada com BDI desonerado.",
    "fundamento": {
     "lei-14133": [
      {
@@ -205,14 +210,16 @@
    },
    "obrigatorio": "sim",
    "gravidade": "alta",
-   "risco": "Misturar regimes cobra duas vezes a contribuição previdenciária (nos encargos e na CPRB) ou subestima o custo — sobrepreço ou proposta inexequível.",
-   "dica": "Declare o regime adotado no cabeçalho e demonstre que é o mais vantajoso para a Administração (comparação onerado × desonerado).",
+   "risco": "Misturar regimes ou somar percentuais acima dos do ano cobra duas vezes a contribuição previdenciária; ignorar a contribuição parcial de 2025–2027 subestima o custo — sobrepreço ou proposta inexequível.",
+   "dica": "Declare o regime adotado e o ano de referência no cabeçalho, demonstre que é o mais vantajoso (comparação onerado × desonerado) e, em 2025–2027, mostre a CPRB reduzida no BDI e a contribuição patronal parcial nos encargos, conforme o ano.",
    "temas": [
     "desoneração",
     "CPRB",
     "encargos sociais",
     "onerado",
-    "BDI"
+    "BDI",
+    "reoneração da folha",
+    "Lei 14.973/2024"
    ]
   },
   {

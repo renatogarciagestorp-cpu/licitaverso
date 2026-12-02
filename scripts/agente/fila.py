@@ -13,6 +13,9 @@ RAIZ = pathlib.Path(__file__).resolve().parents[2]
 REF = os.environ.get("PROJECT_REF", "umnhhztdqersjfrzqcea")
 SUPA = f"https://{REF}.supabase.co"
 MAX_PAGINAS = 300  # soma das páginas dos documentos de uma análise
+MAX_DOCUMENTOS = 5  # documentos por análise (o mesmo de MAX_DOCS_ANALISE em supabase/functions/_shared/precos.ts)
+MAX_ANEXOS = 5  # anexos extras (convenção coletiva)
+CARACTERES_POR_PAGINA = 3000  # planilha (Excel) entra no limite de páginas pela quantidade de texto, como no Elaborador
 MAX_POR_EXECUCAO = 3
 GRAV = {"alta", "media", "baixa"}
 
@@ -122,12 +125,15 @@ def resumo_de(analise):
     return {"situacao": sit, **cont, "objeto": p.get("objeto", "")[:400], "orgao": p.get("orgao", "")[:200], "numero": p.get("numero", "")[:200]}
 
 
-def a_lista(a, campo):
+def a_lista(a, campo, limite=None):
+    """Arquivos do pedido. Documentos: todos os enviados (até 5, o limite do site e do checkout); anexos extras
+    (convenção coletiva): até 5."""
     v = a.get(campo) or []
     if isinstance(v, str):
         try: v = json.loads(v)
         except Exception: v = []
-    return [n for n in v if isinstance(n, dict) and n.get("arquivo")][:5]
+    limite = limite or (MAX_ANEXOS if campo == "anexos" else MAX_DOCUMENTOS)
+    return [n for n in v if isinstance(n, dict) and n.get("arquivo")][:limite]
 
 
 def a_normas(a):
@@ -160,17 +166,57 @@ def baixar_normas(a, pasta, rotulo):
 
 
 DOC_ANALISAR = {"edital": "edital", "tr": "tr", "etp": "etp", "riscos": "riscos", "plano_trabalho": "plano_trabalho", "direta": "direta"}
-PRIORIDADE = ["direta", "edital", "tr", "plano_trabalho", "etp", "riscos", "memoria_calculo", "planilha_mo", "planilha_obras", "planilha_parceria"]
+PRIORIDADE = ["direta", "edital", "tr", "plano_trabalho", "etp", "riscos", "planilha_mo", "planilha_obras", "planilha_parceria", "memoria_calculo"]
 PLANILHA_ANEXO = {"planilha_mo": "planilha", "planilha_obras": "orcamento", "planilha_parceria": "plano-custos", "memoria_calculo": "outro"}
+# planilha enviada sem edital, TR etc.: o roteiro que a analisa (a memória de cálculo nunca é o documento principal)
+PLANILHA_PRINCIPAL = {"planilha_mo": "planilha", "planilha_obras": "orcamento", "planilha_parceria": "plano_trabalho"}
 NOME_DOC = {"direta": "Processo de contratação direta", "edital": "Edital", "tr": "Termo de Referência", "etp": "Estudo Técnico Preliminar", "riscos": "Matriz de Riscos",
             "plano_trabalho": "Plano de trabalho", "memoria_calculo": "Memória de cálculo", "planilha_mo": "Planilha de custos de mão de obra (IN 05/2017)",
             "planilha_obras": "Planilha orçamentária", "planilha_parceria": "Planilha de custos da parceria"}
+# tipos de documento com roteiro em cada regime (agente/roteiros/*.json e módulos). Na Lei 13.019 não há ETP, TR nem matriz de
+# riscos: o plano de trabalho e a planilha da parceria fazem esse papel; planilhas de mão de obra e de obras usam os módulos.
+# O mesmo vale no site (AN_TIPOS_REGIME) e no checkout (TIPOS_REGIME_ANALISE).
+TIPOS_REGIME = {"lei-14133": set(NOME_DOC) - {"plano_trabalho", "planilha_parceria"},
+                "lei-13303": set(NOME_DOC) - {"plano_trabalho", "planilha_parceria"},
+                "lei-13019": {"edital", "direta", "plano_trabalho", "planilha_parceria", "planilha_mo", "planilha_obras", "memoria_calculo"}}
+# planilha cujo roteiro está no módulo do objeto: enviá-la já indica o objeto
+OBJETO_DA_PLANILHA = {"planilha_mo": "mao-de-obra", "planilha_obras": "obras"}
+REGIME_NOME = {"lei-14133": "Lei 14.133/2021", "lei-13303": "Lei 13.303/2016", "lei-13019": "Lei 13.019/2014"}
+
+
+def conferir_tipos(a, docs):
+    """Recusa, antes de qualquer custo, combinação de documentos sem roteiro no regime escolhido."""
+    regime = a.get("regime") or "lei-14133"
+    tipos = [d.get("tipo") for d in docs]
+    if any(t not in NOME_DOC for t in tipos):
+        raise ErroCliente("Tipo de documento inválido.")
+    fora = sorted({t for t in tipos if t not in TIPOS_REGIME.get(regime, TIPOS_REGIME["lei-14133"])}, key=PRIORIDADE.index)
+    if fora:
+        raise ErroCliente(f"Na {REGIME_NOME.get(regime, regime)} não há roteiro de análise para: " + ", ".join(NOME_DOC[t] for t in fora) + ". "
+                          + ("Na Lei 13.019/2014, envie o edital de chamamento, a dispensa ou inexigibilidade de chamamento, o plano de trabalho e a "
+                             "planilha de custos da parceria." if regime == "lei-13019"
+                             else "Plano de trabalho e planilha de custos da parceria são documentos da Lei 13.019/2014."))
+    if tipos and all(t == "memoria_calculo" for t in tipos):
+        raise ErroCliente("A memória de cálculo é analisada junto com o documento a que se refere (ETP, termo de referência, edital ou planilha). "
+                          "Envie também esse documento.")
+
+
+def objetos_da_analise(a, tipos=()):
+    """Objeto especial marcado no site + o indicado pelas planilhas enviadas (planilha de obras → obras; de mão de obra → mão de obra)."""
+    objetos = [o for o in (a.get("objeto") or []) if o in ("obras", "mao-de-obra")]
+    for t in tipos:
+        o = OBJETO_DA_PLANILHA.get(t)
+        if o and o not in objetos:
+            objetos.append(o)
+    return objetos
 
 
 def preparar_documentos(a, pasta):
-    """Quantos documentos o assinante enviar, até 300 páginas somadas: baixa, extrai o texto (PDF com OCR; Excel célula a célula) e monta os argumentos do analisar.py.
-    Devolve (texto_principal, tipo_principal, paginas_total, args_extra, salarios_json|None)."""
+    """Todos os documentos enviados (até 5), até 300 páginas somadas (planilhas incluídas): baixa e extrai o texto (PDF com OCR;
+    Excel célula a célula) e monta os argumentos do analisar.py. Nada aqui tem custo de API.
+    Devolve (texto_principal, tipo_principal, paginas_total, args_extra, textos[(tipo, nome, caminho_txt)])."""
     docs = sorted(a_lista(a, "documentos"), key=lambda d: PRIORIDADE.index(d["tipo"]) if d["tipo"] in PRIORIDADE else 99)
+    conferir_tipos(a, docs)
     textos, total = [], 0
     for k, d in enumerate(docs, 1):
         orig = pasta / f"doc{k}{pathlib.Path(d['arquivo']).suffix.lower()}"
@@ -191,17 +237,21 @@ def preparar_documentos(a, pasta):
                 raise ErroCliente(f"Não foi possível ler o texto de \"{nome}\", nem por reconhecimento óptico (OCR). A análise não foi feita para não "
                                   "presumir conteúdo; envie uma versão legível ou em PDF pesquisável.")
         else:
-            r = subprocess.run([sys.executable, str(RAIZ / "scripts/agente/extrair-planilha.py"), str(orig), str(txt)], capture_output=True, text=True, timeout=600)
+            r = subprocess.run([sys.executable, str(RAIZ / "scripts/agente/extrair-planilha.py"), str(orig), str(txt), "--max", str(MAX_PAGINAS * CARACTERES_POR_PAGINA + 1)], capture_output=True, text=True, timeout=600)
             if r.returncode != 0 or not txt.exists():
                 raise ErroCliente(f"Não foi possível ler a planilha \"{nome}\". Envie o arquivo em Excel (.xlsx) sem senha, ou em PDF legível.")
+            # a planilha também entra no limite de páginas, pela quantidade de texto (3.000 caracteres por página)
+            pg = -(-len(txt.read_text(encoding="utf-8", errors="replace")) // CARACTERES_POR_PAGINA)
+            total += pg
+            if total > MAX_PAGINAS:
+                raise ErroCliente(f"Os documentos somam mais de {MAX_PAGINAS} páginas (a planilha \"{nome}\" equivale a cerca de {pg} páginas de texto). "
+                                  "Envie só as abas que interessam à análise ou divida o envio em duas análises.")
         textos.append((d["tipo"], nome, txt))
     if not textos:
         raise ErroCliente("Nenhum documento enviado.")
-    # documento principal: o primeiro que tem roteiro próprio; se só houver planilhas, a primeira planilha
-    principal = next((t for t in textos if t[0] in DOC_ANALISAR), textos[0])
-    tipo_p = DOC_ANALISAR.get(principal[0]) or {"planilha_mo": "planilha", "planilha_obras": "orcamento",
-                                                 "planilha_parceria": "plano_trabalho", "memoria_calculo": "edital"}[principal[0]]
-    extra, salarios = [], None
+    principal = next((t for t in textos if t[0] in DOC_ANALISAR), None) or next(t for t in textos if t[0] in PLANILHA_PRINCIPAL)
+    tipo_p = DOC_ANALISAR.get(principal[0]) or PLANILHA_PRINCIPAL[principal[0]]
+    extra = []
     for tipo, nome, txt in textos:
         if (tipo, nome, txt) == principal:
             continue
@@ -209,21 +259,44 @@ def preparar_documentos(a, pasta):
             extra += ["--doc-adicional", f"{tipo}::{NOME_DOC[tipo]} ({nome})::{txt}"]
         else:
             extra += ["--anexo", f"{PLANILHA_ANEXO[tipo]}::{NOME_DOC[tipo]} ({nome})::{txt}"]
-    mo = next((t for t in textos if t[0] == "planilha_mo"), None)
-    if mo:  # custo total do profissional × referência do estado (salario.com.br); leitura sem IA quando for o modelo IN 5/2017
-        postos, sal = pasta / "postos.json", pasta / "salarios.json"
+    return principal[2], tipo_p, total, extra, textos
+
+
+def referencia_salarial(aid, planilhas, pasta, uf):
+    """Postos da planilha de mão de obra × salário-base médio do estado (salario.com.br; só serve para salário acima do piso da CCT).
+    A extração por IA (planilha fora do modelo IN 5/2017) tem custo: só roda depois da conferência gratuita.
+    uf = UF do órgão (PNCP ou extração dos itens); a sigla que aparecer na planilha não é usada no lugar dela."""
+    for k, txt in enumerate(planilhas, 1):
+        postos, sal = pasta / f"postos{k}.json", pasta / f"salarios{k}.json"
+        opc = ["--uf", uf] if uf else []
         try:
-            conteudo = mo[2].read_text(encoding="utf-8", errors="replace")
-            uf = (re.search(r"\b(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO)\b", conteudo) or [None, ""])[1]
+            conteudo = txt.read_text(encoding="utf-8", errors="replace")
             if "QUADRO RESUMO" in conteudo.upper() and re.search(r"M[ÓO]DULO 1", conteudo, re.I):
-                rodar([sys.executable, str(RAIZ / "scripts/agente/postos-in05.py"), str(mo[2]), str(postos), "--uf", uf], timeout=300)
+                rodar([sys.executable, str(RAIZ / "scripts/agente/postos-in05.py"), str(txt), str(postos)] + opc, timeout=300)
             else:
-                rodar([sys.executable, str(RAIZ / "scripts/agente/extrair-postos.py"), str(mo[2]), str(postos)], timeout=900)
-            rodar([sys.executable, str(RAIZ / "scripts/agente/salarios.py"), str(postos), str(sal)], timeout=900)
-            salarios = sal if sal.exists() else None
+                rodar([sys.executable, str(RAIZ / "scripts/agente/extrair-postos.py"), str(txt), str(postos)] + opc, timeout=900)
+            rodar([sys.executable, str(RAIZ / "scripts/agente/salarios.py"), str(postos), str(sal)] + opc, timeout=900)
+            if sal.exists():
+                return sal
         except Exception as e:
-            print(f"análise {a['id']}: referência salarial não obtida ({type(e).__name__})")
-    return principal[2], tipo_p, total, extra, salarios
+            print(f"análise {aid}: referência salarial não obtida ({type(e).__name__})")
+    return None
+
+
+def marcar_etapa_paga(aid):
+    """Grava no banco que o pedido entrou na etapa com custo de API: se o job cair, a fila não o reprocessa (nem paga de novo)."""
+    try:
+        atualizar(aid, {"etapa_paga_em": datetime.datetime.now(datetime.timezone.utc).isoformat()})
+    except Exception as e:  # coluna ainda não criada (supabase/sql/zz-zj-etapa-paga.sql): segue sem a marca
+        print(f"{aid}: marca da etapa paga não gravada ({type(e).__name__})")
+
+
+def erro_tecnico(e):
+    """Detalhe técnico da falha para a administração, sem trechos de documento: o tipo do erro e só as linhas de erro/traceback
+    (a saída dos scripts pode trazer texto do documento ou da resposta do modelo, que não deve ficar guardado)."""
+    linhas = [l.strip()[:200] for l in str(e).splitlines()
+              if re.match(r"\s*(Traceback|File \"|[A-Za-z_.]*(Error|Exception|Timeout)\b|Erro da API \(\d+\)|Falha de conexão|A resposta do modelo foi cortada)", l)]
+    return (f"{type(e).__name__}: " + " | ".join(linhas))[:800]
 
 
 def processar(a):
@@ -232,9 +305,9 @@ def processar(a):
     with tempfile.TemporaryDirectory() as tmp:
         pasta = pathlib.Path(tmp)
         try:
-            extra, salarios, compra = [], None, None
-            if a_lista(a, "documentos"):  # fluxo atual: documentos enviados pelo assinante (até 300 páginas)
-                txt, doc_p, paginas, extra, salarios = preparar_documentos(a, pasta)
+            extra, compra, textos = [], None, []
+            if a_lista(a, "documentos"):  # fluxo atual: documentos enviados pelo assinante (até 5, 300 páginas somadas)
+                txt, doc_p, paginas, extra, textos = preparar_documentos(a, pasta)
                 m3 = re.search(r"(\d{14})/(\d{4})/(\d+)", a.get("pncp_link") or "")
                 if m3:  # link do PNCP opcional: só os dados da contratação (prazos e itens), sem baixar documento
                     try:
@@ -263,24 +336,23 @@ def processar(a):
             args = [sys.executable, str(RAIZ / "scripts/agente/analisar.py"), "--doc", doc_p, "--texto", str(txt),
                     "--paginas", str(paginas), "--saida", str(saida),
                     "--fonte", a.get("pncp_link") or a.get("nome_arquivo") or "documento enviado"] + extra
-            if salarios:
-                args += ["--salarios", str(salarios)]
             if compra:
                 args += ["--compra", str(compra)]
             # regulamentação específica enviada pelo assinante (decreto, RILC etc.)
             args += baixar_normas(a, pasta, f"análise {aid}")
-            # regime jurídico, objeto especial e planilhas em Excel
-            if a.get("regime") in ("lei-14133", "lei-13303", "lei-13019"):
-                args += ["--regime", a["regime"]]
-            for o in (a.get("objeto") or []):
-                if o in ("obras", "mao-de-obra"):
-                    args += ["--objeto", o]
+            # regime jurídico e objeto especial (a planilha de obras ou de mão de obra enviada já indica o objeto)
+            regime = a.get("regime") if a.get("regime") in ("lei-14133", "lei-13303", "lei-13019") else "lei-14133"
+            args += ["--regime", regime]
+            objetos = objetos_da_analise(a, [t[0] for t in textos])
+            for o in objetos:
+                args += ["--objeto", o]
+            planilhas_mo = [t[2] for t in textos if t[0] == "planilha_mo"]
             for k, x in enumerate(a_lista(a, "anexos"), 1):
                 orig = pasta / f"anexo{k}{pathlib.Path(x['arquivo']).suffix.lower() or '.xlsx'}"
                 try:
                     orig.write_bytes(http("GET", f"{SUPA}/storage/v1/object/analises/{x['arquivo']}", cab=cab(), binario=True, timeout=300))
                 except Exception as e:
-                    print(f"análise {aid}: planilha {k} não baixada ({type(e).__name__})"); continue
+                    print(f"análise {aid}: anexo {k} não baixado ({type(e).__name__})"); continue
                 txt_x = pasta / f"anexo{k}.txt"
                 if x.get("tipo") == "cct":  # convenção coletiva em PDF ou Word
                     if orig.suffix == ".docx":
@@ -291,40 +363,58 @@ def processar(a):
                     if not txt_x.exists() or len(txt_x.read_text(encoding="utf-8", errors="replace").strip()) < 200:
                         raise ErroCliente(f"Não foi possível ler a convenção coletiva \"{x.get('nome_arquivo') or k}\". Envie em PDF pesquisável ou Word (.docx).")
                 else:
-                    rx = subprocess.run([sys.executable, str(RAIZ / "scripts/agente/extrair-planilha.py"), str(orig), str(txt_x)], capture_output=True, text=True, timeout=600)
+                    rx = subprocess.run([sys.executable, str(RAIZ / "scripts/agente/extrair-planilha.py"), str(orig), str(txt_x), "--max", str(MAX_PAGINAS * CARACTERES_POR_PAGINA + 1)], capture_output=True, text=True, timeout=600)
                     if rx.returncode != 0 or not txt_x.exists():
                         raise ErroCliente(f"Não foi possível ler a planilha \"{x.get('nome_arquivo') or k}\". Envie o arquivo em Excel (.xlsx) sem senha.")
+                    if x.get("tipo") == "planilha" or (x.get("tipo") == "plano-custos" and "mao-de-obra" in objetos):
+                        planilhas_mo.append(txt_x)
                 args += ["--anexo", f"{x.get('tipo', 'outro')}::{x.get('nome_arquivo') or orig.name}::{txt_x}"]
-                # mão de obra: postos da planilha × média salarial do estado (salario.com.br)
-                if x.get("tipo") == "planilha" or (x.get("tipo") == "plano-custos" and "mao-de-obra" in (a.get("objeto") or [])):
-                    postos, sal = pasta / f"postos{k}.json", pasta / f"salarios{k}.json"
-                    try:
-                        if "QUADRO RESUMO" in txt_x.read_text(encoding="utf-8", errors="replace").upper():
-                            rodar([sys.executable, str(RAIZ / "scripts/agente/postos-in05.py"), str(txt_x), str(postos)], timeout=300)
-                        else:
-                            rodar([sys.executable, str(RAIZ / "scripts/agente/extrair-postos.py"), str(txt_x), str(postos)], timeout=900)
-                        rodar([sys.executable, str(RAIZ / "scripts/agente/salarios.py"), str(postos), str(sal)], timeout=900)
-                        if sal.exists() and "--salarios" not in args:
-                            args += ["--salarios", str(sal)]
-                    except Exception as e:
-                        print(f"análise {aid}: referência salarial não obtida ({type(e).__name__})")
-            # análise de preços (sobrepreço): itens do PNCP no edital; nos demais casos, extraídos do documento
-            precos = pasta / "precos.json"
-            cmd = [sys.executable, str(RAIZ / "scripts/agente/precos-do-processo.py"), "--texto", str(txt), "--saida", str(precos)]
-            if compra and doc_p == "edital":
-                cmd += ["--pasta-pncp", str(compra.parent)]
-            m2 = re.search(r"(\d{14})/(\d{4})/(\d+)", a.get("pncp_link") or "")
-            if m2:
-                cmd += ["--excluir", "-".join(m2.groups())]
-            subprocess.run(cmd, capture_output=True, text=True, timeout=2700)
-            if precos.exists():
-                args += ["--precos", str(precos)]
-            etapa_paga = True  # daqui em diante há custo de API: falha não volta para a fila automaticamente
+            # conferência gratuita, ANTES de qualquer chamada paga: há roteiro para a combinação enviada e o conjunto cabe no modelo
+            ver = subprocess.run(args + ["--so-verificar"], capture_output=True, text=True, timeout=600)
+            if ver.returncode == 4:
+                raise ErroCliente((ver.stdout.strip().splitlines() or ["A análise não pode ser feita com os documentos enviados."])[-1])
+            if ver.returncode != 0:
+                raise RuntimeError("conferência prévia falhou: " + (ver.stderr or ver.stdout)[-500:])
+            # daqui em diante há custo de API: falha não volta para a fila (nem aqui nem pelo reinício automático do banco)
+            marcar_etapa_paga(aid)
+            etapa_paga = True
+            # análise de preços (sobrepreço): itens do PNCP no edital; nos demais casos, extraídos do documento e das planilhas anexas
+            # (orçamento, memória de cálculo). Obras: a referência é o sistema de custos declarado (SINAPI, SICRO, EMOP etc.,
+            # art. 23, §§ 2º e 3º), e não o PNCP — a comparação com contratações do PNCP não é feita.
+            precos, uf_orgao = pasta / "precos.json", ""
+            if "obras" not in objetos:
+                texto_precos = pasta / "texto-precos.txt"
+                texto_precos.write_text("\n\f".join([txt.read_text(encoding="utf-8", errors="replace")]
+                                                    + [t[2].read_text(encoding="utf-8", errors="replace") for t in textos
+                                                       if t[2] != txt and t[0] in ("planilha_mo", "planilha_parceria", "memoria_calculo")]),
+                                        encoding="utf-8")
+                cmd = [sys.executable, str(RAIZ / "scripts/agente/precos-do-processo.py"), "--texto", str(texto_precos), "--saida", str(precos)]
+                if compra and doc_p == "edital":
+                    cmd += ["--pasta-pncp", str(compra.parent)]
+                m2 = re.search(r"(\d{14})/(\d{4})/(\d+)", a.get("pncp_link") or "")
+                if m2:
+                    cmd += ["--excluir", "-".join(m2.groups())]
+                subprocess.run(cmd, capture_output=True, text=True, timeout=2700)
+                if precos.exists():
+                    args += ["--precos", str(precos)]
+                if precos.with_suffix(".uf").exists():
+                    uf_orgao = precos.with_suffix(".uf").read_text(encoding="utf-8").strip().upper()[:2]
+            if compra and not uf_orgao:
+                try:
+                    uf_orgao = (json.loads(compra.read_text(encoding="utf-8")).get("unidadeOrgao") or {}).get("ufSigla") or ""
+                except Exception:
+                    uf_orgao = ""
+            # mão de obra: salário-base da planilha × média do estado (só pesa quando o salário adotado supera o piso da CCT)
+            if planilhas_mo:
+                sal = referencia_salarial(aid, planilhas_mo, pasta, uf_orgao)
+                if sal:
+                    args += ["--salarios", str(sal)]
             try:
                 rodar(args, timeout=2700)
             except RuntimeError as e:
-                if "grande demais" in str(e):
-                    raise ErroCliente("O documento é extenso demais para uma única análise. Envie só o documento a analisar.")
+                if "extensos demais" in str(e):
+                    raise ErroCliente("Os documentos são extensos demais para uma única análise. Retire anexos que não precisam de análise "
+                                      "ou divida o envio em duas análises.")
                 raise
             analise = json.loads(saida.read_text(encoding="utf-8"))
             # plano de equipe: o parecer sai com o cabeçalho (nome e logotipo) da organização de quem pediu a análise
@@ -354,7 +444,7 @@ def processar(a):
                 print(f"::notice title=Fila::análise {aid}: falhou, volta à fila ({type(e).__name__})")
                 return
             try:
-                atualizar(aid, {"status": "erro", "erro_msg": "Falha técnica no processamento automático.", "erro_tecnico": f"{type(e).__name__}: {e}"[-1500:]})
+                atualizar(aid, {"status": "erro", "erro_msg": "Falha técnica no processamento automático.", "erro_tecnico": erro_tecnico(e)})
             except Exception:
                 atualizar(aid, {"status": "erro", "erro_msg": "Falha técnica no processamento automático."})
             print(f"::notice title=Fila::análise {aid}: erro definitivo ({type(e).__name__})")
@@ -502,7 +592,7 @@ def processar_geracao(a):
                         guardou = False
                         print(f"elaboração {aid}: rascunho não guardado ({type(e).__name__}); entregando com as lacunas destacadas")
                         rodar([sys.executable, str(RAIZ / "scripts/agente/elaborar.py"), "--doc", a["documento"], "--respostas", str(pasta / "respostas.json"),
-                               "--pasta", str(pasta / "saida"), "--docj", str(saida / "documento.json")] + [x for x in extra if x != "--docj"], timeout=900)
+                               "--pasta", str(pasta / "saida"), "--docj", str(saida / "documento.json"), "--sem-perguntas"] + [x for x in extra if x != "--docj"], timeout=900)
                         exe = {**json.loads((saida / "execucao.json").read_text(encoding="utf-8")), "custo_usd": exe.get("custo_usd")}
             if exe.get("aguardando"):
                 perguntas = json.loads((saida / "perguntas.json").read_text(encoding="utf-8"))

@@ -12,7 +12,7 @@
 import {
   aplicarPagamento, clienteServico, conferirRenovacao, CORS, env, erro, mp, resposta, usuarioDaRequisicao, nivelDoToken } from "../_shared/comum.ts";
 import {
-  CONSULTORIA, type Ciclo, FRANQUIA_PRO_MES, FRANQUIA_PRO_SEMANA, inicioMesBR, MAX_DOCS_ANALISE, MAX_PAGINAS_ANALISE, MAX_PAGINAS_FRANQUIA, type Modalidade, type Plano, PLANOS,
+  CONSULTORIA, type Ciclo, FRANQUIA_PRO_MES, FRANQUIA_PRO_SEMANA, inicioMesBR, MAX_DOCS_ANALISE, MAX_PAGINAS_ANALISE, TIPOS_REGIME_ANALISE, type Modalidade, type Plano, PLANOS,
   precoAnalise, precoConsultoria, DOC_GERACAO, REGIMES_GERACAO, MAX_RESPOSTAS_GERACAO, precoPlano, TIPOS_DOC_ANALISE, FRANQUIA_EQUIPE_MES, MIN_ACESSOS_EQUIPE, MAX_ACESSOS_EQUIPE, precoEquipe,
 } from "../_shared/precos.ts";
 import { avisarEquipeNovaConsultoria } from "../_shared/consultoria.ts";
@@ -128,6 +128,15 @@ Deno.serve(async (req) => {
       if (regime !== "lei-13019" && (tipos.has("plano_trabalho") || tipos.has("planilha_parceria"))) {
         return erro("Plano de trabalho e planilha de custos da parceria são documentos da Lei 13.019/2014.");
       }
+      // só tipos com roteiro de análise no regime escolhido (na Lei 13.019 não há ETP, TR nem matriz de riscos)
+      const semRoteiro = [...tipos].filter((t) => !TIPOS_REGIME_ANALISE[regime].includes(t));
+      if (semRoteiro.length) {
+        return erro("Nesse regime não há roteiro de análise para: " + semRoteiro.map((t) => TIPOS_DOC_ANALISE[t].nome).join(", ") + "."
+          + (regime === "lei-13019" ? " Na Lei 13.019/2014, envie o edital de chamamento, a dispensa ou inexigibilidade, o plano de trabalho e a planilha de custos da parceria." : ""));
+      }
+      if ([...tipos].every((t) => t === "memoria_calculo")) {
+        return erro("A memória de cálculo é analisada junto com o documento a que se refere (ETP, termo de referência, edital ou planilha). Envie também esse documento.");
+      }
       if (corpo.obras && !tipos.has("planilha_obras")) return erro("Obras e serviços de engenharia: inclua a planilha orçamentária entre os documentos.");
       if (corpo.mao_de_obra && !tipos.has("planilha_mo")) return erro("Dedicação exclusiva de mão de obra: inclua a planilha de custos de mão de obra (IN 05/2017).");
       if (regime === "lei-13019" && !tipos.has("planilha_parceria")) return erro("Parceria (Lei 13.019): inclua a planilha de custos da parceria.");
@@ -238,6 +247,12 @@ Deno.serve(async (req) => {
 
     // ---------------------------------------------------------------- respostas às perguntas do agente durante a elaboração
     if (acao === "responder_geracao") {
+      const MAX_RESPOSTAS_ELAB = 200000;  // por campo (até 60 perguntas por rodada × 2.000 caracteres, em várias rodadas)
+      const chaveLacuna = (p: any): string => {
+        if (p.chave && /^P?#\d+$/.test(String(p.chave))) return String(p.chave);
+        const m = /^\[PREENCHER#(\d+)/.exec(String(p.lacuna));
+        return m ? "#" + m[1] : String(p.lacuna);
+      };
       const id = String(corpo.id ?? "");
       const { data: g } = await admin.from("analises").select("id, usuario_id, status, tipo, perguntas, respostas, fase").eq("id", id).maybeSingle();
       if (!g || g.usuario_id !== usuario.id || g.tipo !== "geracao") return erro("Elaboração não encontrada.", 404);
@@ -253,12 +268,17 @@ Deno.serve(async (req) => {
         const resp = String(e.resposta ?? "").trim().slice(0, 2000), semInfo = !!e.sem_info || !resp;
         if (!resp && !e.sem_info) return erro("Responda a todas as perguntas ou marque que não tem a informação.");
         if (semInfo) sem += (sem ? "\n" : "") + `[${String(p.tema || "").slice(0, 60)}] ${String(p.pergunta || "").slice(0, 300)}`;
-        if (p.lacuna) lac[String(p.lacuna)] = semInfo ? "" : resp;
+        // chave curta da lacuna (#n, ou P#n para pendência sem lacuna); registros antigos usavam o texto inteiro da lacuna
+        if (p.lacuna) lac[chaveLacuna(p)] = semInfo ? "" : resp;
         else escl.push({ tema: p.tema, pergunta: p.pergunta, resposta: semInfo ? "Não tenho essa informação (completar depois)." : resp });
       }
-      r.esclarecimentos = JSON.stringify(escl).slice(0, 7900);
-      r.lacunas = JSON.stringify(lac).slice(0, 7900);
-      r.sem_info = sem.slice(0, 7900);
+      // nada é cortado: um JSON cortado fica ilegível e todas as respostas se perdem; acima do limite, recusa com aviso
+      const esclJson = JSON.stringify(escl), lacJson = JSON.stringify(lac);
+      if (esclJson.length > MAX_RESPOSTAS_ELAB || lacJson.length > MAX_RESPOSTAS_ELAB || sem.length > MAX_RESPOSTAS_ELAB)
+        return erro("As respostas ficaram longas demais para guardar. Resuma as respostas mais longas e envie de novo; nada foi perdido do que já estava salvo.");
+      r.esclarecimentos = esclJson;
+      r.lacunas = lacJson;
+      r.sem_info = sem;
       if (g.fase !== "completar") r.pre_rodadas = String(Number(r.pre_rodadas || 0) + 1);
       const { error } = await admin.from("analises").update({ respostas: r, status: "na_fila", perguntas: null, progresso: null, avisado_status: null })
         .eq("id", id).eq("status", "aguardando_informacoes");

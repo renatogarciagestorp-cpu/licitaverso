@@ -2,7 +2,7 @@
  "_sobre": "Módulo de verificação para SERVIÇOS COM DEDICAÇÃO EXCLUSIVA DE MÃO DE OBRA (e equipes remuneradas em parcerias da Lei 13.019/2014). Soma-se aos itens 'planilha' do roteiro do regime. Verificado na planilha de custos e formação de preços (Excel), por posto/profissional, conforme o modelo do Anexo VII-D da IN SEGES/MP 5/2017 (vinculante para a União; parâmetro para os demais entes, salvo adoção).",
  "modulo": "mao-de-obra",
  "titulo": "Dedicação exclusiva de mão de obra",
- "versao": "2026-11-12",
+ "versao": "2026-12-01",
  "documentos": {
   "planilha": "Planilha de custos e formação de preços (dedicação exclusiva de mão de obra)"
  },
@@ -158,7 +158,7 @@
    "id": "mdo-04",
    "doc": "planilha",
    "titulo": "Encargos sociais e provisões trabalhistas",
-   "verificar": "Os percentuais de 13º salário, férias e adicional de férias, INSS, SAT/RAT ajustado pelo FAP, terceiros (salário-educação, SESC/SESI, SENAC/SENAI, SEBRAE, INCRA) e FGTS são os legais e coerentes com o regime tributário (empresa do Simples não recolhe terceiros nem o INSS patronal de 20%, salvo exceções); a incidência do Submódulo 2.2 sobre 13º e férias está correta; e a base de cálculo do Submódulo 2.2 é só o Módulo 1 + o Submódulo 2.1 — desde a IN 07/2018, os encargos não incidem sobre o Módulo 4 (reposição do profissional ausente), nem há linha de \"incidência do Submódulo 2.2\" dentro do Módulo 4.",
+   "verificar": "Os percentuais de 13º salário, férias e adicional de férias, INSS patronal, SAT/RAT ajustado pelo FAP, terceiros (salário-educação, SESC/SESI, SENAC/SENAI, SEBRAE, INCRA) e FGTS são os legais e coerentes com o regime tributário da empresa. Simples Nacional: a cessão ou locação de mão de obra é vedada ao Simples (LC 123/2006, art. 17, XII), salvo vigilância, limpeza e conservação (art. 18, § 5º-H), tributadas no Anexo IV — e o Anexo IV NÃO inclui a contribuição patronal previdenciária (CPP) no DAS: a empresa recolhe à parte o INSS patronal de 20% e o RAT (art. 18, § 5º-C, VI); só os terceiros (Sistema S, salário-educação, INCRA) ficam dispensados. Planilha de empresa do Simples nesses serviços sem o INSS patronal é não conformidade (custo subestimado: proposta inexequível ou desequilíbrio futuro); empresa do Simples em outro serviço de cessão de mão de obra não pode optar pelo regime. Empresa desonerada (CPRB): de 2025 a 2027 a contribuição sobre a folha é parcial (Lei 14.973/2024: 5% em 2025, 10% em 2026, 15% em 2027, sem incidência sobre o 13º) e volta a 20% em 2028. Confira ainda a incidência do Submódulo 2.2 sobre 13º e férias e a base de cálculo do Submódulo 2.2, que é só o Módulo 1 + o Submódulo 2.1 — desde a IN 07/2018, os encargos não incidem sobre o Módulo 4 (reposição do profissional ausente), nem há linha de \"incidência do Submódulo 2.2\" dentro do Módulo 4.",
    "fundamento": {
     "lei-14133": [
      {
@@ -170,6 +170,21 @@
       "norma": "lei-14133",
       "art": "6",
       "disp": "LVI"
+     },
+     {
+      "norma": "lc-123",
+      "art": "17",
+      "disp": "XII"
+     },
+     {
+      "norma": "lc-123",
+      "art": "18",
+      "disp": "p5-C.VI"
+     },
+     {
+      "norma": "lc-123",
+      "art": "18",
+      "disp": "p5-H"
      }
     ],
     "lei-13303": [
@@ -177,6 +192,21 @@
       "norma": "lei-13303",
       "art": "31",
       "disp": "p1.I"
+     },
+     {
+      "norma": "lc-123",
+      "art": "17",
+      "disp": "XII"
+     },
+     {
+      "norma": "lc-123",
+      "art": "18",
+      "disp": "p5-C.VI"
+     },
+     {
+      "norma": "lc-123",
+      "art": "18",
+      "disp": "p5-H"
      }
     ],
     "lei-13019": [
@@ -184,13 +214,28 @@
       "norma": "lei-13019",
       "art": "46",
       "disp": "I"
+     },
+     {
+      "norma": "lc-123",
+      "art": "17",
+      "disp": "XII"
+     },
+     {
+      "norma": "lc-123",
+      "art": "18",
+      "disp": "p5-C.VI"
+     },
+     {
+      "norma": "lc-123",
+      "art": "18",
+      "disp": "p5-H"
      }
     ]
    },
    "obrigatorio": "sim",
    "gravidade": "alta",
-   "risco": "Percentuais acima dos legais ou incidências em duplicidade (inclusive encargos do 2.2 sobre o Módulo 4, vedados desde a IN 07/2018) inflam o custo de todos os postos — sobrepreço recorrente por todo o contrato.",
-   "dica": "Use os percentuais do caderno técnico e do Anexo VII-D (13º 8,33%; férias + 1/3 12,10%; FGTS 8%; INSS 20%) e demonstre o RAT/FAP. Base do Submódulo 2.2: Módulo 1 + Submódulo 2.1 (IN 05/2017, Anexo VII-D, Submódulo 2.2, Nota 3, na redação da IN 07/2018, que também revogou a Nota 2 do Módulo 4); planilha que soma o Módulo 4 à base, ou inclui incidência do 2.2 no Módulo 4, infla o preço.",
+   "risco": "Percentuais acima dos legais ou incidências em duplicidade (inclusive encargos do 2.2 sobre o Módulo 4, vedados desde a IN 07/2018) inflam o custo de todos os postos — sobrepreço recorrente por todo o contrato; empresa do Simples em vigilância ou limpeza sem o INSS patronal de 20% subestima o custo e leva a proposta inexequível, pedido de reequilíbrio ou inadimplência previdenciária (com risco de responsabilização da administração).",
+   "dica": "Use os percentuais do caderno técnico e do Anexo VII-D (13º 8,33%; férias + 1/3 12,10%; FGTS 8%; INSS 20%) e demonstre o RAT/FAP. Simples Nacional em vigilância, limpeza e conservação: Anexo IV, com INSS patronal de 20% e RAT na planilha e sem terceiros (LC 123/2006, art. 18, §§ 5º-C, VI, e 5º-H); demais serviços de cessão de mão de obra: Simples vedado (art. 17, XII). Base do Submódulo 2.2: Módulo 1 + Submódulo 2.1 (IN 05/2017, Anexo VII-D, Submódulo 2.2, Nota 3, na redação da IN 07/2018, que também revogou a Nota 2 do Módulo 4).",
    "temas": [
     "encargos sociais",
     "provisões",
@@ -200,7 +245,12 @@
     "INSS",
     "RAT FAP",
     "IN 07/2018",
-    "base do Submódulo 2.2"
+    "base do Submódulo 2.2",
+    "Simples Nacional",
+    "cessão de mão de obra",
+    "Anexo IV",
+    "CPP",
+    "Lei 14.973/2024"
    ]
   },
   {
@@ -295,7 +345,7 @@
    "id": "mdo-07",
    "doc": "planilha",
    "titulo": "Custos indiretos, lucro e tributos",
-   "verificar": "Custos indiretos e lucro têm percentuais razoáveis; os tributos são os do faturamento (ISS do município da prestação, PIS e COFINS conforme o regime de apuração) e não incluem IRPJ nem CSLL.",
+   "verificar": "Custos indiretos e lucro têm percentuais razoáveis; os tributos são os do faturamento (ISS do município da prestação, PIS e COFINS conforme o regime de apuração, e — no que couber — CBS e IBS) e não incluem IRPJ nem CSLL. Reforma tributária (EC 132/2023; LC 214/2025): 2026 é ano de teste — CBS 0,9% e IBS 0,1% destacados na nota e compensáveis com PIS/COFINS, sem aumento de carga (não somar como custo adicional); em 2027 a CBS passa a ser integral e PIS/COFINS são extintos; de 2029 a 2032 o ISS é substituído gradualmente pelo IBS; em 2033 restam só CBS e IBS. Contrato que atravessa essas datas deve prever a revisão dos tributos na planilha (alteração legal). Empresa do Simples: tributos pelo DAS da faixa e anexo corretos (vigilância e limpeza no Anexo IV).",
    "fundamento": {
     "lei-14133": [
      {
@@ -307,6 +357,16 @@
       "norma": "lei-14133",
       "art": "6",
       "disp": "LVI"
+     },
+     {
+      "norma": "lc-214",
+      "art": "346",
+      "disp": "caput"
+     },
+     {
+      "norma": "lc-214",
+      "art": "343",
+      "disp": "caput"
      }
     ],
     "lei-13303": [
@@ -314,6 +374,16 @@
       "norma": "lei-13303",
       "art": "31",
       "disp": "p1.I"
+     },
+     {
+      "norma": "lc-214",
+      "art": "346",
+      "disp": "caput"
+     },
+     {
+      "norma": "lc-214",
+      "art": "343",
+      "disp": "caput"
      }
     ],
     "lei-13019": [
@@ -321,20 +391,34 @@
       "norma": "lei-13019",
       "art": "46",
       "disp": "III"
+     },
+     {
+      "norma": "lc-214",
+      "art": "346",
+      "disp": "caput"
+     },
+     {
+      "norma": "lc-214",
+      "art": "343",
+      "disp": "caput"
      }
     ]
    },
    "obrigatorio": "sim",
    "gravidade": "alta",
-   "risco": "IRPJ/CSLL na planilha ou alíquotas de ISS/PIS/COFINS acima das devidas configuram sobrepreço (Súmula TCU 254).",
-   "dica": "Indique alíquota de ISS do município e o regime de PIS/COFINS (cumulativo ou não cumulativo) e retire IRPJ/CSLL.",
+   "risco": "IRPJ/CSLL na planilha ou alíquotas de ISS/PIS/COFINS acima das devidas configuram sobrepreço (Súmula TCU 254); CBS/IBS de 2026 somados por cima de PIS/COFINS inflam o preço; planilha sem previsão da transição de 2027 e de 2029–2032 gera reequilíbrios sem critério.",
+   "dica": "Indique alíquota de ISS do município e o regime de PIS/COFINS (cumulativo ou não cumulativo), retire IRPJ/CSLL e preveja no contrato a revisão dos tributos na transição da reforma (art. 134 da Lei 14.133/2021; arts. 373 e seguintes da LC 214/2025).",
    "temas": [
     "custos indiretos",
     "lucro",
     "tributos",
     "ISS",
     "PIS COFINS",
-    "Súmula 254"
+    "Súmula 254",
+    "reforma tributária",
+    "CBS",
+    "IBS",
+    "LC 214/2025"
    ]
   },
   {
