@@ -53,6 +53,7 @@
 | Atualizar site (reconciliação) | trig_014M6zqCFtnWP2ggrL2DBEnL | dias úteis 9h03 |
 | Resumo semanal | trig_01DoLvqv74fESijknkGD5mY9 | semanal |
 | Conferir alíquotas CBS/IBS e (em janeiro) valores da Lei 14.133 e limite ME/EPP | trig_01Te2foaGTD3yzx98P9Ysrfp | dia 6 de cada mês, 10h23 (só relata) |
+| Lembrete: trocar a chave SUPABASE_ACCESS_TOKEN (vence 30/11/2027) | trig_01URV3wDTGKtDWxakHP9LKLe | 01/11/2027, 9h37 (uma vez) |
 
 - As coletas do RJ não têm conector de envio ao GitHub (só leem o repositório); as regionais têm o conector Claude Code Remote.
 - `create_trigger` não consegue definir conectores nesta organização; `update_trigger` preserva conectores, modelo e permissões.
@@ -105,7 +106,7 @@
   edital sem exigência de 3 documentos; Parecerista com 300 páginas somadas.
 
 ## 5. Pendências
-- **Chave `SUPABASE_ACCESS_TOKEN`** (GitHub → Supabase, projeto Sitelicitateca), criada em 02/12/2026, **vence em 30/11/2027** (se a tela não aceitou data personalizada, conferir em supabase.com/dashboard/account/tokens): trocar antes de vencer; lembrete agendado para 01/11/2027 (senão a publicação das funções de pagamento falha).
+- **Chave `SUPABASE_ACCESS_TOKEN`** (GitHub → Supabase, projeto Sitelicitateca), criada em 02/12/2026, **vence em 30/11/2027** (confirmado): trocar antes de vencer; lembrete agendado para 01/11/2027 (senão a publicação das funções de pagamento falha).
 - **Revisão de 01/12** (`reviews/revisao-2026-12-01.md`): achados ALTA e MÉDIA corrigidos no ramo de trabalho (decisões do especialista: salario.com.br só quando o salário adotado passa do piso da CCT; IN 05/2017 continua obrigatória na equipe da parceria). Publicado em 02/12 (site, funções e SQL).
 - Elaborador: atualizar `LIMITE_ART75_I` (modelo_etp.py) e `ELAB_LIMITE_ART75_I` (site) com o decreto de 2027 (art. 182).
 - Parecerista: acrescentar a `VALORES_14133` (scripts/agente/analisar.py) o decreto de cada novo ano (art. 182), todo janeiro.
