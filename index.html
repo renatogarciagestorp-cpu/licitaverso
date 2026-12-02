@@ -8906,8 +8906,6 @@ const PP_LIMITES = {
   2025: { decreto: "Decreto 12.343/2024", obras: 125451.15, outros: 62725.59, vulto: 250902323.87 },
   2026: { decreto: "Decreto 12.807/2025", obras: 130984.20, outros: 65492.11, vulto: 261968421.04 },
 };
-const PP_ME_EPP = 80000;        // LC 123/2006, art. 48, I e III
-const PP_EPP_RECEITA = 4800000; // receita bruta máxima da EPP (LC 123/2006, art. 3º, II) – Lei 14.133/2021, art. 4º, § 1º
 function ppLimites(hojeIso) { const ano = Number(String(hojeIso || "").slice(0, 4)) || new Date().getFullYear(); const anos = Object.keys(PP_LIMITES).map(Number).sort(); const a = anos.filter((x) => x <= ano).pop() || anos[0]; return { ano: a, ...PP_LIMITES[a] }; }
 function ppSigiloso(d) { return d.regime === "13019" ? false : (d.sigilo || (d.regime === "13303" ? "sigiloso" : "publico")) === "sigiloso"; }
 // código de verificação: resumo do conteúdo da pesquisa; qualquer alteração de dados, preços ou valores muda o código
@@ -8920,7 +8918,7 @@ function ppCodigo(d, res) {
   const x = ((h2 >>> 0).toString(36) + (h1 >>> 0).toString(36)).toUpperCase().padStart(12, "0").slice(-12);
   return x.slice(0, 4) + "-" + x.slice(4, 8) + "-" + x.slice(8, 12);
 }
-// enquadramentos que decorrem do valor estimado: dispensa por valor, grande vulto, ME/EPP (LC 123/2006)
+// enquadramentos que decorrem do valor estimado: dispensa por valor e grande vulto (regras de participação, como ME/EPP, ficam no edital)
 function ppEnquadramentos(d, res, hojeIso) {
   const L = ppLimites(hojeIso), out = [], obras = d.objeto === "obras", total = obras ? (res.obras ? res.obras.total : null) : res.total;
   if (!(total > 0)) return out;
@@ -8936,16 +8934,6 @@ function ppEnquadramentos(d, res, hojeIso) {
     out.push({ nivel: "info", t: total <= lim ? "Dispensa em razão do valor possível" : "Acima do limite de dispensa por valor", x: "Limite legal de " + ppBRL(lim) + " para " + (obras ? "obras e serviços de engenharia" : "outros serviços e compras") + ", que pode ter sido alterado pelo conselho de administração: confira o regulamento da estatal. Valor estimado: " + ppBRL(total) + (total <= lim ? ". Observe a vedação ao fracionamento (parcelas de uma mesma obra, serviço ou compra)." : "."), f: "Lei 13.303/2016, art. 29, I e II, e § 3º" + (d.norma ? "; " + d.norma : "") });
   }
   if (d.regime === "13019") return out;
-  // ME/EPP
-  const exc = [], cota = [], semBenef = [];
-  if (obras) { if (total <= PP_ME_EPP) exc.push("obra (" + ppBRL(total) + ")"); }
-  else (res.itens || []).forEach((x, k) => { const t = x.st && x.st.total; if (!(t > 0)) return; const nome = "item " + (k + 1) + " – " + String(x.item.desc || "").slice(0, 50) + " (" + ppBRL(t) + ")";
-    if (t <= PP_ME_EPP) exc.push(nome); else if (d.objeto === "bens" && x.item.tipo !== "servico" && !(d.regime === "14133" && t > PP_EPP_RECEITA)) cota.push(nome);
-    if (d.regime === "14133" && t > PP_EPP_RECEITA) semBenef.push(nome); });
-  if (exc.length) out.push({ nivel: "info", t: "Participação exclusiva de ME e EPP", x: "Até " + ppBRL(PP_ME_EPP) + " por item, a participação deve ser exclusiva de microempresas e empresas de pequeno porte: " + exc.join("; ") + ". " + ((d.lotes || []).length ? "Com lotes, confira o critério adotado pelo órgão (aferição por item ou pelo valor do lote). " : "") + "A exclusividade é afastada nas hipóteses do art. 49 da LC 123/2006 (menos de 3 fornecedores ME/EPP competitivos sediados local ou regionalmente, ou tratamento diferenciado não vantajoso), com justificativa.", f: "LC 123/2006, art. 48, I, e art. 49, II e III" });
-  if (cota.length) out.push({ nivel: "info", t: "Cota reservada para ME e EPP", x: "Itens de bens de natureza divisível acima de " + ppBRL(PP_ME_EPP) + ": deve ser estabelecida cota de até 25% do objeto para ME e EPP, se o bem for divisível: " + cota.join("; ") + ".", f: "LC 123/2006, art. 48, III" });
-  if (obras && total > PP_EPP_RECEITA && d.regime === "14133") semBenef.push("obra (" + ppBRL(total) + ")");
-  if (semBenef.length) out.push({ nivel: "alerta", t: "Sem os benefícios da LC 123/2006", x: "O valor estimado supera a receita bruta máxima de empresa de pequeno porte (" + ppBRL(PP_EPP_RECEITA) + "), e os benefícios da LC 123/2006 não se aplicam: " + semBenef.join("; ") + ".", f: "Lei 14.133/2021, art. 4º, § 1º, I e II" });
   return out;
 }
 // finalidade da pesquisa: estimativa (planejamento), contratação direta, adesão a ata ou prorrogação

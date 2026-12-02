@@ -59,6 +59,7 @@
 - Ambiente de nuvem `licitaverso`: rede limitada; tribunais não estão liberados (por isso o leitor do GitHub).
 
 ## 4. Últimas mudanças (mais recentes primeiro)
+- 02/12: Pesquisa de preços: retirados os avisos de ME/EPP (exclusividade até R$ 80 mil, cota de 25%, sem benefícios acima da receita de EPP), por serem regras de participação, que ficam no edital (decisão do especialista). Ficam só os enquadramentos de valor (dispensa e grande vulto).
 - 02/12: Biblioteca: a busca acha as formas relacionadas (edital/editais, licitação/licitações) a partir do início das palavras e marca em amarelo os termos encontrados no número, título, resumo, tema, leis, relator e palavras-chave (no ramo; falta publicar). A página do Acervo (artifact) ainda não tem o destaque.
 - 01/12: busca rápida publicada no site e na página do Acervo; revisão com agentes do Parecerista, Elaborador e Calculadora (`reviews/revisao-2026-12-01.md`).
 - 01/12: Calculadora/Gestão Contratual corrigida pela revisão de 01/12 (C1–C3 e baixas): tributos "por dentro" fecham exatamente no preço (Simples e Lucro Real); preclusão com fundamento por tipo (repactuação: IN 05/2017, art. 57, § 7º, e TCU 1.827/2008; reajuste: cláusula e mesmo acórdão; reequilíbrio: art. 131, p. ú.); contagem "inclui o mês"/"número-índice" no reajuste dos insumos da repactuação; reequilíbrio na 6ª faixa do Simples exige o ISS; nota da limitação dos créditos de PIS/COFINS no Lucro Real; base do afastamento-maternidade pelos cadernos da SEGES (13º + 1/3 de férias + benefícios); fontes das alíquotas CBS 11,3% (TCU) e IBS 18,7% (Resolução CGIBS 14/2026).
@@ -105,7 +106,6 @@
 ## 5. Pendências
 - **Revisão de 01/12** (`reviews/revisao-2026-12-01.md`): achados ALTA e MÉDIA corrigidos no ramo de trabalho (decisões do especialista: salario.com.br só quando o salário adotado passa do piso da CCT; IN 05/2017 continua obrigatória na equipe da parceria). Falta publicar; depois, rodar o workflow do Supabase para os SQL novos (zz-zj, zz-zk).
 - Elaborador: atualizar `LIMITE_ART75_I` (modelo_etp.py) e `ELAB_LIMITE_ART75_I` (site) com o decreto de 2027 (art. 182).
-  A Pesquisa de preços do site (`PP_ME_EPP = 80000`) ainda usa R$ 80 mil fixo (fora do Elaborador; ajustar em 2027).
 - Parecerista: acrescentar a `VALORES_14133` (scripts/agente/analisar.py) o decreto de cada novo ano (art. 182), todo janeiro.
 - Elaborador: a fila das elaborações ainda pode reprocessar (e pagar de novo) depois de queda do job; a marca `etapa_paga_em`
   foi aplicada só às análises (geracao_proxima não mudou).
