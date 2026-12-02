@@ -8918,7 +8918,7 @@ function ppCodigo(d, res) {
   const x = ((h2 >>> 0).toString(36) + (h1 >>> 0).toString(36)).toUpperCase().padStart(12, "0").slice(-12);
   return x.slice(0, 4) + "-" + x.slice(4, 8) + "-" + x.slice(8, 12);
 }
-// enquadramentos que decorrem do valor estimado: dispensa por valor e grande vulto (regras de participação, como ME/EPP, ficam no edital)
+// enquadramento que decorre do valor estimado: dispensa por valor (regras de participação e exigências do edital, como ME/EPP e grande vulto, ficam no edital)
 function ppEnquadramentos(d, res, hojeIso) {
   const L = ppLimites(hojeIso), out = [], obras = d.objeto === "obras", total = obras ? (res.obras ? res.obras.total : null) : res.total;
   if (!(total > 0)) return out;
@@ -8927,7 +8927,6 @@ function ppEnquadramentos(d, res, hojeIso) {
     out.push(total <= lim
       ? { nivel: "info", t: "Dispensa em razão do valor possível", x: "O valor estimado (" + ppBRL(total) + ") não ultrapassa o limite de " + ppBRL(lim) + " para " + (obras ? "obras, serviços de engenharia e manutenção de veículos" : "compras e outros serviços") + ". A dispensa por valor exige somar o que a unidade gestora despender no exercício com objetos de mesma natureza (ou no mesmo ramo de atividade), para evitar o fracionamento, e o aviso será divulgado preferencialmente em sítio eletrônico oficial por 3 dias úteis.", f: "Lei 14.133/2021, art. 75, " + inc + ", §§ 1º e 3º; " + L.decreto + " (valores de " + L.ano + ")" }
       : { nivel: "info", t: "Acima do limite de dispensa por valor", x: "O valor estimado (" + ppBRL(total) + ") supera o limite de " + ppBRL(lim) + ": a contratação exige licitação, salvo outra hipótese de contratação direta devidamente fundamentada.", f: "Lei 14.133/2021, art. 75, " + inc + "; " + L.decreto + " (valores de " + L.ano + ")" });
-    if (total > L.vulto) out.push({ nivel: "alerta", t: "Contratação de grande vulto", x: "O valor estimado supera " + ppBRL(L.vulto) + ". O edital deve conter matriz de alocação de riscos, e o contratado deve implantar programa de integridade em até 6 meses da assinatura.", f: "Lei 14.133/2021, art. 6º, XXII; art. 22, § 3º; art. 25, § 4º; " + L.decreto });
   }
   if (d.regime === "13303") {
     const lim = obras ? 100000 : 50000;
