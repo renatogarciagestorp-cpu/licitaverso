@@ -59,6 +59,7 @@
 - Ambiente de nuvem `licitaverso`: rede limitada; tribunais não estão liberados (por isso o leitor do GitHub).
 
 ## 4. Últimas mudanças (mais recentes primeiro)
+- 02/12: Biblioteca: a busca acha as formas relacionadas (edital/editais, licitação/licitações) a partir do início das palavras e marca em amarelo os termos encontrados no número, título, resumo, tema, leis, relator e palavras-chave (no ramo; falta publicar). A página do Acervo (artifact) ainda não tem o destaque.
 - 01/12: busca rápida publicada no site e na página do Acervo; revisão com agentes do Parecerista, Elaborador e Calculadora (`reviews/revisao-2026-12-01.md`).
 - 01/12: Calculadora/Gestão Contratual corrigida pela revisão de 01/12 (C1–C3 e baixas): tributos "por dentro" fecham exatamente no preço (Simples e Lucro Real); preclusão com fundamento por tipo (repactuação: IN 05/2017, art. 57, § 7º, e TCU 1.827/2008; reajuste: cláusula e mesmo acórdão; reequilíbrio: art. 131, p. ú.); contagem "inclui o mês"/"número-índice" no reajuste dos insumos da repactuação; reequilíbrio na 6ª faixa do Simples exige o ISS; nota da limitação dos créditos de PIS/COFINS no Lucro Real; base do afastamento-maternidade pelos cadernos da SEGES (13º + 1/3 de férias + benefícios); fontes das alíquotas CBS 11,3% (TCU) e IBS 18,7% (Resolução CGIBS 14/2026).
 - 01/12: correções do Elaborador (revisão de 01/12, E1–E10, E12 e baixas): divergência documento × questionário vira lacuna
