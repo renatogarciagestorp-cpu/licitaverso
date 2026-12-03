@@ -559,6 +559,7 @@ def processar_geracao(a):
             if a.get("documento") == "plano_trabalho" and not normas_args and a.get("fase") != "completar":
                 raise ErroCliente("Não foi possível ler o decreto que regulamenta a Lei 13.019/2014 no seu ente. Envie o decreto em PDF com texto (não digitalizado) ou em Word.")
             extra += normas_args
+            marcar_etapa_paga(aid)  # o reinício automático não devolve à fila (nem paga de novo) depois daqui
             etapa_paga = True  # a partir daqui há custo de API: falha não volta para a fila automaticamente
             proc = subprocess.Popen([sys.executable, str(RAIZ / "scripts/agente/elaborar.py"), "--doc", a["documento"], "--respostas",
                                      str(pasta / "respostas.json"), "--pasta", str(pasta / "saida")] + extra,
