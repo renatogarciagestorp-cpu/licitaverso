@@ -14,6 +14,19 @@ REF = os.environ.get("PROJECT_REF", "umnhhztdqersjfrzqcea")
 SUPA = f"https://{REF}.supabase.co"
 MAX_PAGINAS = 300  # soma das páginas dos documentos de uma análise
 MAX_DOCUMENTOS = 5  # documentos por análise (o mesmo de MAX_DOCS_ANALISE em supabase/functions/_shared/precos.ts)
+MAX_PAGINAS_ASSINANTE, MAX_DOCUMENTOS_ASSINANTE = MAX_PAGINAS, MAX_DOCUMENTOS
+MAX_PAGINAS_ADMIN, MAX_DOCUMENTOS_ADMIN = 600, 60  # só a conta do administrador (o dono), para testes (o mesmo de precos.ts)
+
+
+def aplicar_limites(a):
+    """Limites do pedido: os do assinante, ou os de teste quando o pedido é do administrador."""
+    global MAX_PAGINAS, MAX_DOCUMENTOS
+    adm = False
+    try:
+        adm = bool(rest("GET", f"perfis?id=eq.{a.get('usuario_id')}&select=admin&limit=1")[0].get("admin"))
+    except Exception:
+        adm = False
+    MAX_PAGINAS, MAX_DOCUMENTOS = (MAX_PAGINAS_ADMIN, MAX_DOCUMENTOS_ADMIN) if adm else (MAX_PAGINAS_ASSINANTE, MAX_DOCUMENTOS_ASSINANTE)
 MAX_ANEXOS = 5  # anexos extras (convenção coletiva)
 CARACTERES_POR_PAGINA = 3000  # planilha (Excel) entra no limite de páginas pela quantidade de texto, como no Elaborador
 MAX_POR_EXECUCAO = 3
@@ -300,6 +313,7 @@ def erro_tecnico(e):
 
 
 def processar(a):
+    aplicar_limites(a)
     aid = a["id"]
     print(f"análise {aid}: início (tentativa {a.get('tentativas')})")
     with tempfile.TemporaryDirectory() as tmp:
@@ -452,6 +466,7 @@ def processar(a):
 
 
 def processar_geracao(a):
+    aplicar_limites(a)
     """Elaboração de ETP, TR, Projeto Básico, Edital, Contratação direta ou Mapa de riscos a partir do questionário (scripts/agente/elaborar.py)."""
     aid = a["id"]
     print(f"elaboração {aid}: início (tentativa {a.get('tentativas')})")
@@ -559,6 +574,7 @@ def processar_geracao(a):
             if a.get("documento") == "plano_trabalho" and not normas_args and a.get("fase") != "completar":
                 raise ErroCliente("Não foi possível ler o decreto que regulamenta a Lei 13.019/2014 no seu ente. Envie o decreto em PDF com texto (não digitalizado) ou em Word.")
             extra += normas_args
+            marcar_etapa_paga(aid)  # o reinício automático não devolve à fila (nem paga de novo) depois daqui
             etapa_paga = True  # a partir daqui há custo de API: falha não volta para a fila automaticamente
             proc = subprocess.Popen([sys.executable, str(RAIZ / "scripts/agente/elaborar.py"), "--doc", a["documento"], "--respostas",
                                      str(pasta / "respostas.json"), "--pasta", str(pasta / "saida")] + extra,

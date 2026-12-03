@@ -12,7 +12,7 @@
 import {
   aplicarPagamento, clienteServico, conferirRenovacao, CORS, env, erro, mp, resposta, usuarioDaRequisicao, nivelDoToken } from "../_shared/comum.ts";
 import {
-  CONSULTORIA, type Ciclo, FRANQUIA_PRO_MES, FRANQUIA_PRO_SEMANA, inicioMesBR, MAX_DOCS_ANALISE, MAX_PAGINAS_ANALISE, TIPOS_REGIME_ANALISE, type Modalidade, type Plano, PLANOS,
+  CONSULTORIA, type Ciclo, FRANQUIA_PRO_MES, FRANQUIA_PRO_SEMANA, inicioMesBR, MAX_DOCS_ANALISE, MAX_DOCS_ANALISE_ADMIN, MAX_PAGINAS_ADMIN, MAX_PAGINAS_ANALISE, TIPOS_REGIME_ANALISE, type Modalidade, type Plano, PLANOS,
   precoAnalise, precoConsultoria, DOC_GERACAO, REGIMES_GERACAO, MAX_RESPOSTAS_GERACAO, precoPlano, TIPOS_DOC_ANALISE, FRANQUIA_EQUIPE_MES, MIN_ACESSOS_EQUIPE, MAX_ACESSOS_EQUIPE, precoEquipe,
 } from "../_shared/precos.ts";
 import { avisarEquipeNovaConsultoria } from "../_shared/consultoria.ts";
@@ -104,8 +104,11 @@ Deno.serve(async (req) => {
       if (typeof corpo.mao_de_obra !== "boolean" || typeof corpo.obras !== "boolean") {
         return erro("Informe se a contratação envolve dedicação exclusiva de mão de obra e se é obra ou serviço de engenharia.");
       }
+      const { data: pfA } = await admin.from("perfis").select("admin").eq("id", usuario.id).maybeSingle();
+      const admA = !!pfA?.admin && nivelDoToken(req) === "aal2"; // administrador: limites de teste
+      const LIM_DOCS = admA ? MAX_DOCS_ANALISE_ADMIN : MAX_DOCS_ANALISE, LIM_PAG = admA ? MAX_PAGINAS_ADMIN : MAX_PAGINAS_ANALISE;
       const lista = Array.isArray(corpo.documentos) ? corpo.documentos : [];
-      if (lista.length < 1 || lista.length > MAX_DOCS_ANALISE) return erro(`Envie de 1 a ${MAX_DOCS_ANALISE} documentos (até ${MAX_PAGINAS_ANALISE} páginas no total).`);
+      if (lista.length < 1 || lista.length > LIM_DOCS) return erro(`Envie de 1 a ${LIM_DOCS} documentos (até ${LIM_PAG} páginas no total).`);
       const prefixo = usuario.id + "/analises-docs/";
       const documentos: { tipo: string; arquivo: string; nome_arquivo: string; paginas: number | null }[] = [];
       for (const x of lista) {
@@ -115,13 +118,13 @@ Deno.serve(async (req) => {
         const extOk = def.formato === "pdf" ? /\.pdf$/i.test(arq) : /\.(pdf|xlsx|xlsm|xls|ods)$/i.test(arq);
         if (!arq.startsWith(prefixo) || arq.includes("..") || !extOk) return erro(`Arquivo inválido para ${def.nome}.`);
         const pag = Number(x?.paginas ?? 0) || null;
-        if (pag && pag > MAX_PAGINAS_ANALISE) return erro(`${def.nome}: o limite é de ${MAX_PAGINAS_ANALISE} páginas somando todos os documentos.`);
+        if (pag && pag > LIM_PAG) return erro(`${def.nome}: o limite é de ${LIM_PAG} páginas somando todos os documentos.`);
         documentos.push({ tipo, arquivo: arq, nome_arquivo: String(x?.nome_arquivo ?? "").slice(0, 160), paginas: pag });
       }
       // quantos documentos o assinante quiser, até 300 páginas somadas (a fila confere de novo pelo PDF)
       const totalPaginas = documentos.reduce((t, d) => t + (d.paginas ?? 0), 0);
-      if (totalPaginas > MAX_PAGINAS_ANALISE) {
-        return erro(`A análise aceita até ${MAX_PAGINAS_ANALISE} páginas somando os documentos (enviadas: ${totalPaginas}). `
+      if (totalPaginas > LIM_PAG) {
+        return erro(`A análise aceita até ${LIM_PAG} páginas somando os documentos (enviadas: ${totalPaginas}). `
           + "Retire anexos que não precisam de análise ou divida o envio em duas análises.");
       }
       const tipos = new Set(documentos.map((d) => d.tipo));

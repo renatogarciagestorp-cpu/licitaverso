@@ -60,6 +60,9 @@
 - Ambiente de nuvem `licitaverso`: rede limitada; tribunais não estão liberados (por isso o leitor do GitHub).
 
 ## 4. Últimas mudanças (mais recentes primeiro)
+- 03/12: administrador (só o dono; hoje 2 contas dele em `perfis.admin`) com limites de teste: 60 documentos e 600 páginas no Parecerista e 600 páginas de apoio no Elaborador (site, mp-checkout com verificação em duas etapas, fila). Assinantes continuam com 5 documentos e 300 páginas. No ramo; falta publicar.
+- 03/12: testes reais com a API depois das correções de 01/12 (ramo de trabalho). Elaborador: TR de limpeza com ETP divergente (`agente/testes/elaboracao/etp-limpeza-divergente.txt`) gerou 7 perguntas antes do download, entre elas as 4 divergências com as duas versões (área, vigência, horário, valor); pregão e IN 05 como referência técnica corretos; US$ 1,08. Parecerista: edital real do PNCP (Campo Maior/PI) com 28 itens, valores da Lei 14.133 de 2026 e 9 outros apontamentos; US$ 0,89, 5 min. Teste local (03/12): planilhas .xls e .ods lidas pelo LibreOffice Calc (com fórmula calculada); fila com 12 documentos lê 5 para assinante e 12 para administrador (300 × 600 páginas). Falta só o teste de ponta a ponta pelo site, com a conta do administrador, depois de publicar.
+- 03/12: Elaborador com a mesma proteção das análises contra refazer e pagar de novo depois de queda do job (fila grava `etapa_paga_em` antes de chamar o elaborar.py; `supabase/sql/zz-zl-geracao-etapa-paga.sql` redefine `geracao_proxima`). No ramo; falta publicar.
 - 02/12: publicado no site; funções do Supabase republicadas com a chave nova (a publicação estava falhando desde 16/11: erro interno em 16/11 e chave vencida em 02/12). SQL zz-zj (etapa paga) e zz-zk (apagar arquivos recusados) aplicados.
 - 02/12: Pesquisa de preços: retirados os avisos de ME/EPP (exclusividade até R$ 80 mil, cota de 25%, sem benefícios acima da receita de EPP), por serem regras de participação, que ficam no edital (decisão do especialista). Também saiu o aviso de grande vulto; fica só o enquadramento de dispensa por valor.
 - 02/12: Biblioteca: a busca acha as formas relacionadas (edital/editais, licitação/licitações) a partir do início das palavras e marca em amarelo os termos encontrados no número, título, resumo, tema, leis, relator e palavras-chave (no ramo; falta publicar). A página do Acervo (artifact) ainda não tem o destaque.
@@ -110,8 +113,6 @@
 - **Revisão de 01/12** (`reviews/revisao-2026-12-01.md`): achados ALTA e MÉDIA corrigidos no ramo de trabalho (decisões do especialista: salario.com.br só quando o salário adotado passa do piso da CCT; IN 05/2017 continua obrigatória na equipe da parceria). Publicado em 02/12 (site, funções e SQL).
 - Elaborador: atualizar `LIMITE_ART75_I` (modelo_etp.py) e `ELAB_LIMITE_ART75_I` (site) com o decreto de 2027 (art. 182).
 - Parecerista: acrescentar a `VALORES_14133` (scripts/agente/analisar.py) o decreto de cada novo ano (art. 182), todo janeiro.
-- Elaborador: a fila das elaborações ainda pode reprocessar (e pagar de novo) depois de queda do job; a marca `etapa_paga_em`
-  foi aplicada só às análises (geracao_proxima não mudou).
 - **14/12/2026 10h**: conferir se o TCE-RJ e o TJ-RJ voltaram a ser lidos pelo Firecrawl (lembrete agendado
   trig_01K2qKM6tZVmba9G16xcNR3y). Até 09/12 essas duas fontes falham com 402 (sem custo).
 - **30/11/2026**: primeira leitura antecipada de domingo (29/11) e coletas do RJ de segunda — conferir `lidas/rj-20261130` e
