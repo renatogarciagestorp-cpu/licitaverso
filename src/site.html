@@ -7681,8 +7681,8 @@ const AN_TIPOS_REGIME = {
   "lei-13019": ["edital", "direta", "plano_trabalho", "planilha_parceria", "memoria_calculo", "planilha_mo", "planilha_obras"]
 };
 const anTipoNoRegime = (regime, tipo) => (AN_TIPOS_REGIME[regime] || AN_TIPOS_REGIME["lei-14133"]).includes(tipo);
-const AN_MAX_DOCS = 5; // até 5 documentos e 300 páginas somadas por análise; mais que isso, nova análise
-const AN_MAX_PAGINAS = 300; // soma das páginas dos documentos da análise
+let AN_MAX_DOCS = 5; // até 5 documentos e 300 páginas somadas por análise; mais que isso, nova análise
+let AN_MAX_PAGINAS = 300; // soma das páginas dos documentos da análise
 const AN_ANEXO_MB = 25;
 const AN_PRECO = 290;
 const DESCONTO_FUNDADOR = 0.3; // o mesmo de supabase/functions/_shared/precos.ts
@@ -7796,7 +7796,7 @@ const ELAB_ROT = { normas: "Normas do órgão", normas_ref: "Regulamento do órg
   riscos_conhecidos: "Riscos já identificados", matriz: "Matriz de alocação de riscos", equipe: "Equipe de planejamento", garantia: "Garantia da contratação" };
 // dados do órgão e de quem assina: podem ir para qualquer documento (se o assinante marcar)
 // documentos de base do Elaborador: lidos inteiros pelo agente, até 300 páginas somadas (a fila confere de novo)
-const ELAB_MAX_PAG_BASES = 300;
+let ELAB_MAX_PAG_BASES = 300;
 const ELAB_BASES_PAG = ["plano", "base_tr", "base_etp", "base_riscos", "base_planilha", "base_planilha_mo", "base_orcamento", "base_outros"];
 const ELAB_GERAIS = ["orgao", "uf", "observacoes", "unidade", "gestor", "fiscais", "fonte", "dot_unidade", "dot_programa", "dot_elemento", "dot_fonte", "normas", "normas_ref", "cadastro", "municipio", "autoridade", "elab_nome", "elab_cargo", "elab_matricula", "resp_nome", "resp_cargo", "resp_matricula", "rodape_incluir", "rodape", "modelo_arquivo", "logo_arquivo"];
 const ELAB_PARES = { modelo_arquivo: "modelo_nome", logo_arquivo: "logo_nome", plano: "plano_nome", base_tr: "base_tr_nome", base_etp: "base_etp_nome", base_riscos: "base_riscos_nome", base_orcamento: "base_orcamento_nome", base_outros: "base_outros_nome", base_planilha_mo: "base_planilha_mo_nome" };
@@ -11818,6 +11818,8 @@ class Component extends DCLogic {
     ]);
     const p = perfil.data || {};
     const planoVig = plano.data || null;
+    // administrador (só a conta do dono): limites de teste; o servidor confere de novo (exige verificação em duas etapas)
+    if (p.admin) { AN_MAX_DOCS = 60; AN_MAX_PAGINAS = 600; ELAB_MAX_PAG_BASES = 600; } else { AN_MAX_DOCS = 5; AN_MAX_PAGINAS = 300; ELAB_MAX_PAG_BASES = 300; }
     if (perfil.data && !p.boas_vindas_em) sb.functions.invoke("boas-vindas", { body: {} }).catch(() => {});
     const visao = { basico: "basico", premium: "premium", pro: "pro" }[planoVig] || "sem";
     this.setStateSuave({

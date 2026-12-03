@@ -60,6 +60,7 @@
 - Ambiente de nuvem `licitaverso`: rede limitada; tribunais não estão liberados (por isso o leitor do GitHub).
 
 ## 4. Últimas mudanças (mais recentes primeiro)
+- 03/12: administrador (só o dono; hoje 2 contas dele em `perfis.admin`) com limites de teste: 60 documentos e 600 páginas no Parecerista e 600 páginas de apoio no Elaborador (site, mp-checkout com verificação em duas etapas, fila). Assinantes continuam com 5 documentos e 300 páginas. No ramo; falta publicar.
 - 03/12: testes reais com a API depois das correções de 01/12 (ramo de trabalho). Elaborador: TR de limpeza com ETP divergente (`agente/testes/elaboracao/etp-limpeza-divergente.txt`) gerou 7 perguntas antes do download, entre elas as 4 divergências com as duas versões (área, vigência, horário, valor); pregão e IN 05 como referência técnica corretos; US$ 1,08. Parecerista: edital real do PNCP (Campo Maior/PI) com 28 itens, valores da Lei 14.133 de 2026 e 9 outros apontamentos; US$ 0,89, 5 min. Falta testar pelo site o limite de 5 documentos e planilha .xls (só com conta e checkout).
 - 03/12: Elaborador com a mesma proteção das análises contra refazer e pagar de novo depois de queda do job (fila grava `etapa_paga_em` antes de chamar o elaborar.py; `supabase/sql/zz-zl-geracao-etapa-paga.sql` redefine `geracao_proxima`). No ramo; falta publicar.
 - 02/12: publicado no site; funções do Supabase republicadas com a chave nova (a publicação estava falhando desde 16/11: erro interno em 16/11 e chave vencida em 02/12). SQL zz-zj (etapa paga) e zz-zk (apagar arquivos recusados) aplicados.
