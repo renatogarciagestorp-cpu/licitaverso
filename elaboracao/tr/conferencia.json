@@ -1,7 +1,797 @@
 {
- "resultados": [],
- "_execucao": {
-  "custo_usd": 0,
-  "metodo": "regras"
- }
+  "regime": "lei-14133",
+  "regime_texto": "Lei 14.133/2021",
+  "objeto": [],
+  "roteiro_versao": "roteiro 2026-12-01",
+  "itens_roteiro": [
+    {
+      "id": "tr-01",
+      "doc": "tr",
+      "titulo": "Definição do objeto",
+      "verificar": "O TR define o objeto com natureza, quantitativos, prazo do contrato e, se for o caso, possibilidade de prorrogação.",
+      "fundamento": [
+        {
+          "norma": "lei-14133",
+          "art": "6",
+          "disp": "XXIII.a"
+        }
+      ],
+      "gravidade": "alta",
+      "risco": "Objeto impreciso impede a formulação de propostas comparáveis, gera impugnações e aditivos.",
+      "dica": "Descreva o objeto de forma precisa e suficiente, sem marcas (salvo exceção justificada), com quantidades e prazo.",
+      "temas": [
+        "definição do objeto",
+        "especificação"
+      ]
+    },
+    {
+      "id": "tr-02",
+      "doc": "tr",
+      "titulo": "Fundamentação com referência ao ETP",
+      "verificar": "O TR faz referência ao ETP correspondente (ou ao extrato das partes não sigilosas).",
+      "fundamento": [
+        {
+          "norma": "lei-14133",
+          "art": "6",
+          "disp": "XXIII.b"
+        }
+      ],
+      "gravidade": "media",
+      "risco": "TR desconectado do ETP sugere que o planejamento não foi considerado.",
+      "dica": "Cite o ETP (número/data no processo) e resuma a justificativa da contratação.",
+      "temas": [
+        "termo de referência",
+        "estudo técnico preliminar"
+      ]
+    },
+    {
+      "id": "tr-03",
+      "doc": "tr",
+      "titulo": "Descrição da solução considerando o ciclo de vida",
+      "verificar": "A solução é descrita como um todo, considerando todo o ciclo de vida do objeto.",
+      "fundamento": [
+        {
+          "norma": "lei-14133",
+          "art": "6",
+          "disp": "XXIII.c"
+        }
+      ],
+      "gravidade": "media",
+      "risco": "Custos de manutenção, operação e descarte ficam fora da decisão.",
+      "dica": "Considere custos indiretos e de ciclo de vida quando relevantes (art. 11, I).",
+      "temas": [
+        "ciclo de vida"
+      ]
+    },
+    {
+      "id": "tr-04",
+      "doc": "tr",
+      "titulo": "Requisitos da contratação",
+      "verificar": "Os requisitos estão definidos e são compatíveis com os do ETP.",
+      "fundamento": [
+        {
+          "norma": "lei-14133",
+          "art": "6",
+          "disp": "XXIII.d"
+        }
+      ],
+      "gravidade": "media",
+      "risco": "Requisitos divergentes entre ETP e TR geram insegurança e impugnações.",
+      "dica": "Replique e detalhe os requisitos do ETP, sem acrescentar exigências não justificadas.",
+      "temas": [
+        "requisitos da contratação"
+      ]
+    },
+    {
+      "id": "tr-05",
+      "doc": "tr",
+      "titulo": "Modelo de execução",
+      "verificar": "O TR define como o contrato produzirá os resultados do início ao encerramento (rotinas, prazos, locais, horários, materiais).",
+      "fundamento": [
+        {
+          "norma": "lei-14133",
+          "art": "6",
+          "disp": "XXIII.e"
+        }
+      ],
+      "gravidade": "alta",
+      "risco": "Sem modelo de execução, a fiscalização não tem parâmetro e o contratado não sabe exatamente o que entregar.",
+      "dica": "Detalhe etapas, prazos de entrega, locais, horários e condições de recebimento provisório e definitivo (art. 140).",
+      "temas": [
+        "modelo de execução",
+        "recebimento do objeto"
+      ]
+    },
+    {
+      "id": "tr-06",
+      "doc": "tr",
+      "titulo": "Modelo de gestão e fiscalização",
+      "verificar": "O TR descreve como a execução será acompanhada e fiscalizada (fiscais, comunicação, registros, ocorrências).",
+      "fundamento": [
+        {
+          "norma": "lei-14133",
+          "art": "6",
+          "disp": "XXIII.f"
+        },
+        {
+          "norma": "lei-14133",
+          "art": "117",
+          "disp": "caput"
+        }
+      ],
+      "gravidade": "alta",
+      "risco": "Fiscalização sem método aumenta o risco de pagamento por serviço não prestado e de responsabilização subsidiária trabalhista.",
+      "dica": "Defina papéis (gestor, fiscal técnico, administrativo), instrumentos de registro e rotina de verificação.",
+      "temas": [
+        "fiscalização de contratos",
+        "gestão contratual",
+        "fiscal do contrato"
+      ]
+    },
+    {
+      "id": "tr-07",
+      "doc": "tr",
+      "titulo": "Critérios de medição e pagamento",
+      "verificar": "Há critérios objetivos de medição e pagamento (preferencialmente vinculados a resultados/níveis de serviço) e prazo de pagamento.",
+      "fundamento": [
+        {
+          "norma": "lei-14133",
+          "art": "6",
+          "disp": "XXIII.g"
+        },
+        {
+          "norma": "lei-14133",
+          "art": "92",
+          "disp": "V"
+        }
+      ],
+      "gravidade": "alta",
+      "risco": "Pagamento sem critério de medição gera pagamentos indevidos ou glosas contestadas.",
+      "dica": "Use instrumento de medição de resultado (IMR/nível de serviço) com faixas de ajuste no pagamento.",
+      "temas": [
+        "medição",
+        "pagamento",
+        "instrumento de medição de resultado"
+      ]
+    },
+    {
+      "id": "tr-08",
+      "doc": "tr",
+      "titulo": "Forma e critérios de seleção do fornecedor",
+      "verificar": "O TR indica modalidade, critério de julgamento e exigências de habilitação, com justificativa das exigências técnicas e econômicas.",
+      "fundamento": [
+        {
+          "norma": "lei-14133",
+          "art": "6",
+          "disp": "XXIII.h"
+        },
+        {
+          "norma": "lei-14133",
+          "art": "18",
+          "disp": "IX"
+        }
+      ],
+      "gravidade": "alta",
+      "risco": "Exigências de habilitação sem motivação são a principal causa de restrição indevida à competitividade.",
+      "dica": "Para cada exigência de qualificação técnica, indique a parcela de maior relevância ou valor significativo que a justifica.",
+      "temas": [
+        "qualificação técnica",
+        "habilitação",
+        "restrição à competitividade"
+      ]
+    },
+    {
+      "id": "tr-09",
+      "doc": "tr",
+      "titulo": "Estimativa de valor com parâmetros",
+      "verificar": "O TR traz a estimativa do valor com preços unitários referenciais, memórias de cálculo e parâmetros utilizados (podendo constar de documento separado e classificado).",
+      "fundamento": [
+        {
+          "norma": "lei-14133",
+          "art": "6",
+          "disp": "XXIII.i"
+        },
+        {
+          "norma": "lei-14133",
+          "art": "23",
+          "disp": "p1"
+        }
+      ],
+      "gravidade": "alta",
+      "risco": "Sem parâmetros, não se demonstra a compatibilidade do preço com o mercado.",
+      "dica": "Mostre fontes, datas, metodologia estatística e tratamento de valores discrepantes.",
+      "temas": [
+        "pesquisa de preços",
+        "orçamento estimado"
+      ]
+    },
+    {
+      "id": "tr-10",
+      "doc": "tr",
+      "titulo": "Adequação orçamentária",
+      "verificar": "O TR indica a adequação orçamentária (dotação/programa de trabalho).",
+      "fundamento": [
+        {
+          "norma": "lei-14133",
+          "art": "6",
+          "disp": "XXIII.j"
+        },
+        {
+          "norma": "lei-14133",
+          "art": "150",
+          "disp": "caput"
+        }
+      ],
+      "gravidade": "alta",
+      "risco": "Contratação sem indicação de recursos orçamentários é nula e gera responsabilidade de quem lhe deu causa (art. 150).",
+      "dica": "Informe a dotação orçamentária e, para contratos plurianuais, a previsão nos exercícios seguintes (art. 105).",
+      "temas": [
+        "adequação orçamentária",
+        "dotação orçamentária"
+      ]
+    },
+    {
+      "id": "tr-11",
+      "doc": "tr",
+      "titulo": "Compras: especificação, entrega e garantia",
+      "verificar": "Em compras, o TR traz especificação do produto, locais e condições de entrega e garantia/assistência técnica exigidas.",
+      "fundamento": [
+        {
+          "norma": "lei-14133",
+          "art": "40",
+          "disp": "p1"
+        }
+      ],
+      "gravidade": "media",
+      "risco": "Especificação incompleta permite entrega de produto inadequado sem base para recusa.",
+      "dica": "Inclua especificação, prazo e local de entrega, garantia mínima e assistência técnica.",
+      "temas": [
+        "compras",
+        "especificação do produto"
+      ]
+    },
+    {
+      "id": "tr-12",
+      "doc": "tr",
+      "titulo": "Indicação de marca ou vedação de marca",
+      "verificar": "Se houver indicação de marca/modelo, há justificativa nas hipóteses legais; se houver vedação de marca, há processo administrativo que a fundamente.",
+      "fundamento": [
+        {
+          "norma": "lei-14133",
+          "art": "41",
+          "disp": "I"
+        },
+        {
+          "norma": "lei-14133",
+          "art": "41",
+          "disp": "III"
+        }
+      ],
+      "gravidade": "alta",
+      "risco": "Indicação de marca sem justificativa direciona a licitação e é causa frequente de anulação.",
+      "dica": "Use 'ou equivalente/similar' e justifique tecnicamente qualquer indicação de marca (padronização, compatibilidade).",
+      "temas": [
+        "indicação de marca",
+        "direcionamento"
+      ]
+    },
+    {
+      "id": "tr-13",
+      "doc": "tr",
+      "titulo": "Vistoria prévia substituível por declaração",
+      "verificar": "Se o TR exige vistoria prévia, permite que ela seja substituída por declaração formal de conhecimento das condições do local.",
+      "fundamento": [
+        {
+          "norma": "lei-14133",
+          "art": "63",
+          "disp": "p2"
+        },
+        {
+          "norma": "lei-14133",
+          "art": "63",
+          "disp": "p3"
+        }
+      ],
+      "gravidade": "media",
+      "risco": "Vistoria obrigatória sem alternativa restringe a participação e é vício reconhecido pelo controle.",
+      "dica": "Torne a vistoria facultativa ou admita a declaração do licitante, com agendamento em datas e horários diferentes.",
+      "temas": [
+        "vistoria técnica",
+        "visita técnica",
+        "restrição à competitividade"
+      ]
+    }
+  ],
+  "documentos_nomes": {
+    "etp": "Estudo Técnico Preliminar",
+    "tr": "Termo de Referência",
+    "riscos": "Mapa / Matriz de Riscos",
+    "planilha": "Planilha de custos e formação de preços (dedicação exclusiva de mão de obra)",
+    "edital": "Edital e minutas (ata e contrato)",
+    "direta": "Processo de contratação direta (dispensa ou inexigibilidade)",
+    "cruzado": "Coerência entre os documentos",
+    "orcamento": "Planilha orçamentária e BDI",
+    "plano_trabalho": "Plano de trabalho"
+  },
+  "data": "03/12/2026",
+  "processo": {
+    "orgao": "Secretaria Municipal de Administração – Município de Exemplo/RJ",
+    "numero": "Processo Administrativo nº 4521/2026",
+    "objeto": "Serviços contínuos de limpeza, asseio e conservação predial, com fornecimento de materiais e equipamentos e dedicação exclusiva de mão de obra, na sede administrativa (3 prédios)",
+    "modalidade": "Pregão eletrônico, menor preço, lote único, sem registro de preços (Lei 14.133/2021)"
+  },
+  "documentos": [
+    {
+      "tipo": "tr",
+      "arquivo": "minuta elaborada pelo agente",
+      "paginas": null,
+      "ocr": false
+    }
+  ],
+  "ementa": "TERMO DE REFERÊNCIA. LIMPEZA E CONSERVAÇÃO. DEDICAÇÃO EXCLUSIVA DE MÃO DE OBRA. PREGÃO ELETRÔNICO. CAMPOS [PREENCHER] PENDENTES. ESTIMATIVA DE VALOR. HABILITAÇÃO. REPACTUAÇÃO. CONVENÇÃO COLETIVA.",
+  "ementa_texto": "O Termo de Referência está bem estruturado (ETP referenciado, modelo de execução, gestão com IMR, medição, garantia, sanções, habilitação motivada), mas permanece com seis campos \"[PREENCHER]\" não resolvidos, que atingem quantitativo (área externa), vigência, horário de execução, uniforme, valor estimado e parâmetros de aceitabilidade de preços. Há ainda inconsistências pontuais (subcontratação, remissões internas, ausência de previsão para a reforma tributária) e a planilha de custos e a CCT não foram enviadas, o que impede aferir a economicidade.",
+  "resumo": "O Termo de Referência de contratação de limpeza, asseio e conservação com dedicação exclusiva de mão de obra (12 postos: 11 serventes e 1 encarregado), a ser licitada por pregão eletrônico de menor preço em lote único, apresenta os elementos do art. 6º, XXIII, da Lei 14.133/2021 em boa parte desenvolvidos: referência ao ETP nº 15/2026, descrição da solução com ciclo de vida, requisitos de sustentabilidade, pessoal, subcontratação, consórcio e garantia, modelo de execução, modelo de gestão com designação de fiscais, IMR, critérios de medição e pagamento, conta-depósito vinculada, repactuação, sanções, habilitação com motivação e adequação orçamentária. Contudo, o texto foi enviado em versão inacabada: seis campos \"[PREENCHER]\" indicam divergência entre o documento e o \"questionário\" (área externa 2.400 m² x 1.800 m²; vigência 30 x 12 meses; jornada segunda a sábado x segunda a sexta; peças do uniforme; valor anual R$ 1.310.400,00 x R$ 1.248.000,00; CCT e valores mínimos para aceitabilidade de preços). Esses pontos afetam diretamente a comparabilidade das propostas e a estimativa de valor. A planilha de custos, a memória de cálculo da estimativa e a CCT não foram enviadas, de modo que a economicidade, a base territorial da convenção e o salário-base não puderam ser verificados. As trilhas automáticas de consórcio e de autenticação foram descartadas.",
+  "conclusao": "Recomenda-se não publicar o edital antes de resolver os campos pendentes e as divergências indicadas (área externa, vigência, horário, uniforme, valor estimado, CCT de referência e valores mínimos), pois afetam a definição do objeto, o dimensionamento da equipe e a formulação das propostas. Devem ainda ser corrigidos a contradição sobre subcontratação, as remissões internas equivocadas, a previsão de prazo da garantia em seguro-garantia e a omissão de cláusula de revisão por reforma tributária, além de reforçar a motivação das exigências econômico-financeiras e da vedação a consórcio. Após esses ajustes, e com a juntada da planilha de custos, da memória de cálculo e da CCT (com registro, vigência e base territorial), o TR poderá ser considerado apto, sem prejuízo da decisão final do órgão, de natureza opinativa quanto a este parecer.",
+  "resultados": [
+    {
+      "item": "tr-01",
+      "resultado": "parcial",
+      "gravidade": "alta",
+      "local": "Itens 1.1 e 1.6 [página 1]",
+      "trecho": "(b) Área externa (pátios e calçadas): [PREENCHER: confirmar a área externa — documento diz 2.400 m² (inclui o estacionamento anexo, incorporado em 2026), questionário diz 1.800 m²]",
+      "constatacao": "O objeto é descrito com natureza, lote único, unidade de medição (serviço mensal), áreas internas (6.200 m²) e de esquadrias (950 m²) e equipe estimada (11 serventes e 1 encarregado). Porém, o quantitativo da área externa (2.400 m² ou 1.800 m², diferença de 600 m², 25% maior no primeiro valor) e o prazo de vigência (30 ou 12 meses) estão como campos [PREENCHER] não resolvidos. Além disso, a redação 'vigência de [..], prorrogável por até 10 (dez) anos' é ambígua: não deixa claro se os 10 anos são o limite total de vigência (art. 107) ou o prazo de prorrogação somado ao período inicial.",
+      "porque": "O art. 6º, XXIII, 'a', exige a definição do objeto com natureza, quantitativos, prazo do contrato e possibilidade de prorrogação. Sem a área definitiva e sem o prazo, os licitantes não conseguem formular propostas comparáveis e o dimensionamento da equipe e da planilha fica indefinido. A Súmula TCU 177 reforça que a definição precisa do objeto, inclusive quantidade, é regra indispensável da competição.",
+      "correcao": "Confirmar, com base em levantamento (planta ou medição) e no ETP, a área externa incluindo ou não o estacionamento anexo, e fixar o prazo de vigência inicial (arts. 106 e 107). Esclarecer que o contrato poderá ter duração total de até 10 anos, incluídas as prorrogações, se esse for o intento. Eliminar do texto qualquer campo [PREENCHER] antes da publicação.",
+      "redacao_sugerida": "O contrato terá vigência inicial de [__] meses, contada da assinatura, prorrogável por períodos sucessivos, observado o limite total de 10 (dez) anos, na forma dos arts. 106 e 107 da Lei nº 14.133/2021, mediante comprovação da vantajosidade e demais requisitos legais.",
+      "risco": "Propostas baseadas em áreas e prazos diferentes, pedidos de esclarecimento e impugnações, reequilíbrio por divergência de quantitativos e eventual necessidade de republicação do edital.",
+      "jurisprudencia_ids": [
+        "tcu-sumula-177"
+      ],
+      "referencias_ids": [
+        "cad-limpeza#24",
+        "tcu-licitacoes-contratos#740"
+      ]
+    },
+    {
+      "item": "tr-02",
+      "resultado": "conforme",
+      "local": "Item 2.1 [página 1]",
+      "trecho": "A fundamentação encontra-se no Estudo Técnico Preliminar nº 15/2026, da Secretaria Municipal de Administração (Processo nº 4521/2026, datado de 10 de novembro de 2026), apêndice deste Termo de Referência",
+      "constatacao": "O TR cita expressamente o ETP nº 15/2026, com data e processo, o anexa como apêndice e resume a necessidade e os resultados pretendidos (itens 2.2 a 2.4), com previsão no PCA 2026. O ETP não foi enviado, de modo que a correspondência de seu conteúdo com o TR (equipe, vigência plurianual, produtividade) não pôde ser conferida.",
+      "dica": "Confirmar que a equipe de 11 serventes e 1 encarregado e a vigência plurianual constantes do TR coincidem com o ETP, pois o próprio TR atribui a eles essa fonte.",
+      "jurisprudencia_ids": [
+        "tce-sp-tc-011788-989-26"
+      ]
+    },
+    {
+      "item": "tr-03",
+      "resultado": "parcial",
+      "gravidade": "media",
+      "local": "Item 3.2 e item 1.6 [página 1]",
+      "trecho": "A vigência plurianual considera o investimento inicial da contratada em equipamentos, conforme o ETP",
+      "constatacao": "A solução é descrita como um todo (mão de obra, materiais, equipamentos, uniformes, supervisão, conta vinculada, encerramento e destinação ambiental), com ciclo de vida de mobilização, operação e encerramento. Contudo, o TR justifica a vigência plurianual pelo investimento inicial da contratada e prevê prorrogação por até 10 anos, mas não prevê o tratamento, na prorrogação, dos custos não renováveis (mobilização, dois conjuntos iniciais de uniforme, equipamentos já amortizados) nem a sua exclusão da planilha.",
+      "porque": "O art. 107 condiciona a prorrogação de contratos contínuos à obtenção de condições e preços vantajosos para a Administração. Manter na prorrogação custos já pagos ou amortizados no primeiro período gera risco de pagamento em duplicidade. Como parâmetro técnico, a IN SEGES/MP 5/2017 (Anexo IX, item 9) orienta eliminar, na prorrogação, os custos não renováveis já pagos ou amortizados; a orientação federal não vincula o Município, mas serve de boa prática.",
+      "correcao": "Segregar na planilha os custos de implantação e investimentos amortizáveis e prever no TR que serão excluídos ou reduzidos nas prorrogações, mediante demonstração da vantajosidade.",
+      "redacao_sugerida": "Na prorrogação do contrato, serão excluídos da planilha de custos e formação de preços os custos não renováveis já pagos ou amortizados no período anterior (mobilização inicial, uniformes e equipamentos amortizados), devendo a Administração demonstrar a manutenção de condições e preços vantajosos (art. 107 da Lei nº 14.133/2021).",
+      "risco": "Pagamento em duplicidade de custos de implantação nas prorrogações e perda de vantajosidade em um contrato que pode durar até 10 anos.",
+      "jurisprudencia_ids": [
+        "tcu-js-192007"
+      ],
+      "referencias_ids": [
+        "cad-limpeza#24"
+      ]
+    },
+    {
+      "item": "tr-04",
+      "resultado": "parcial",
+      "gravidade": "baixa",
+      "local": "Itens 4.1 a 4.6 [página 1]",
+      "trecho": "observância da convenção coletiva da categoria (CCT 2026 do SIEMACO, usada no orçamento)",
+      "constatacao": "Os requisitos estão definidos de forma detalhada (sustentabilidade, pessoal, subcontratação, consórcio, garantia e vistoria) e com justificativa para vedação à subcontratação. Pendências: (i) a CCT é indicada só pela sigla do sindicato, sem número de registro, vigência e base territorial; (ii) as categorias não são enquadradas na CBO; (iii) a compatibilidade com o ETP não pôde ser verificada por ausência desse documento; (iv) há contradição interna no item 4.3 sobre subcontratação (ver outros apontamentos).",
+      "porque": "O art. 6º, XXIII, 'd', exige requisitos da contratação, que devem ser compatíveis com o ETP e identificar o que é exigido do contratado. Como orientação federal (IN SEGES/MP 5/2017, item 2.4, aplicável ao Município como parâmetro), recomenda-se enquadrar as categorias na CBO e transcrever os requisitos do ETP atualizados.",
+      "correcao": "Indicar a CCT por número de registro, vigência e base territorial; incluir a CBO de servente e encarregado; revisar o item 4.3.",
+      "risco": "Insegurança sobre a norma coletiva aplicável e divergências de custo entre propostas.",
+      "jurisprudencia_ids": [
+        "tcu-js-193051"
+      ],
+      "referencias_ids": [
+        "in-05-2017#52"
+      ]
+    },
+    {
+      "item": "tr-05",
+      "resultado": "parcial",
+      "gravidade": "media",
+      "local": "Item 5.4 [página 1]",
+      "trecho": "[PREENCHER: confirmar o horário e os dias de execução — documento diz jornada de 44 horas semanais, segunda a sábado, questionário diz segunda a sexta, das 7h às 16h]",
+      "constatacao": "O modelo de execução é bem desenvolvido (início em 10 dias, rotinas diárias e trimestrais, local, materiais, uniformes, riscos). Entretanto, o horário e os dias de execução estão pendentes: jornada de 44 horas semanais de segunda a sábado ou segunda a sexta das 7h às 16h. O item 5.7 tem também campo pendente (peças do uniforme). O item 5.8 remete ao 'item 6.4' para verbas rescisórias, mas o item 6.4 trata do preposto.",
+      "porque": "O art. 6º, XXIII, 'e', exige a definição de como o contrato produzirá resultados desde o início até o encerramento, incluindo rotina, horários e locais. A escala (segunda a sábado ou segunda a sexta) altera o número de postos, a jornada, o custo e o próprio dimensionamento da equipe.",
+      "correcao": "Definir o horário e os dias de execução, compatibilizando-os com a equipe de 12 postos e com a CCT; descrever as peças do uniforme; corrigir a remissão do item 5.8 (verbas rescisórias constam dos itens 6.7, 'd', e 6.9).",
+      "redacao_sugerida": "Os serviços serão executados de segunda a sexta-feira, das 7h às 16h, com intervalo para refeição na forma da legislação e da CCT, observada a jornada de [__] horas semanais.",
+      "risco": "Propostas com escalas distintas, divergência no custo dos postos e conflito na fiscalização do IMR.",
+      "referencias_ids": [
+        "cad-limpeza#24"
+      ],
+      "jurisprudencia_ids": []
+    },
+    {
+      "item": "tr-06",
+      "resultado": "conforme",
+      "local": "Itens 6.2 a 6.10 [página 1]",
+      "trecho": "Gestor do contrato: Marcos Lima, Coordenador de Serviços Gerais, matrícula 1203. Fiscal técnica: Paula Reis, matrícula 2210. Fiscal administrativo: João Alves, matrícula 2301; os substitutos serão designados em portaria, na forma do art. 117 da Lei nº 14.133/2021.",
+      "constatacao": "O modelo de gestão designa gestor e fiscais técnico e administrativo, prevê substitutos, comunicação escrita com rastreabilidade, reuniões iniciais e mensais, preposto, rotinas de fiscalização técnica (IMR) e administrativa, comprovações trabalhistas, tratamento do inadimplemento e atribuições do gestor.",
+      "dica": "Formalizar a designação por portaria e confirmar que os fiscais atendem aos requisitos do art. 7º (formação e qualificação compatíveis com o objeto), já que o TR não indica a qualificação de cada um.",
+      "referencias_ids": [
+        "tcu-licitacoes-contratos#791"
+      ],
+      "jurisprudencia_ids": []
+    },
+    {
+      "item": "tr-07",
+      "resultado": "parcial",
+      "gravidade": "baixa",
+      "local": "Itens 7.1, 7.5, 7.6 e 7.8 [página 1]",
+      "trecho": "Cada indicador será avaliado como: atendido integralmente (sem glosa); atendido parcialmente (glosa proporcional à área, ao posto ou ao dia não executado); não atendido (glosa integral da parcela correspondente)",
+      "constatacao": "O TR traz IMR com cinco indicadores, retenção e glosa, recebimento provisório e definitivo, liquidação em 10 dias úteis, pagamento em até 30 dias, atualização pelo IPCA em caso de atraso, conta-depósito vinculada e repactuação detalhada. Pontos a aprimorar: (i) o IMR não fixa faixas ou percentuais objetivos para 'atendido parcialmente'; (ii) a sequência dos prazos (recebimento provisório de 15 dias, definitivo de 15 dias, liquidação de 10 dias úteis, pagamento de 30 dias) pode estender o prazo total de pagamento por cerca de três meses da cobrança, e o item 7.4 faz a nota fiscal ser emitida só após o recebimento definitivo, enquanto o 7.3 fala em 'comunicação de cobrança' e o 7.5 em prazo 'da nota fiscal'; (iii) o interregno de repactuação dos custos de mercado conta-se 'da apresentação da proposta', ao passo que, pelos arts. 25, § 7º, e 92, § 3º, o marco inicial do reajuste é a data do orçamento estimado; (iv) a liquidação e o pagamento remetem a regulamento do órgão não enviado.",
+      "porque": "O art. 6º, XXIII, 'g', e o art. 92, V, exigem critérios objetivos de medição e pagamento, e a data-base e a periodicidade do reajuste. Glosa sem faixas objetivas gera contestação e a data-base distinta da do orçamento estimado contraria o marco legal do reajuste.",
+      "correcao": "Estabelecer faixas numéricas no IMR (por exemplo, percentual de glosa por faixa de cumprimento); harmonizar o fluxo recebimento – nota fiscal – liquidação – pagamento; vincular a data-base do reajuste dos custos de mercado à data do orçamento estimado; indicar o regulamento aplicável.",
+      "risco": "Glosas contestadas, atraso de pagamento e litígio sobre a data-base do reajuste.",
+      "jurisprudencia_ids": [
+        "tcmrj-enunciado-564"
+      ],
+      "referencias_ids": [
+        "cad-limpeza#24"
+      ]
+    },
+    {
+      "item": "tr-08",
+      "resultado": "parcial",
+      "gravidade": "media",
+      "local": "Itens 9.2, 9.5 e 4.4 [página 1]",
+      "trecho": "valores mínimos: [PREENCHER: valores mínimos de salário-base, adicionais, auxílio-alimentação e benefícios, por categoria]",
+      "constatacao": "Modalidade (pregão eletrônico), critério (menor preço), lote único justificado e habilitação com motivação por exigência estão definidos. Pontos de atenção: (i) o item 9.2 está incompleto, pois não indica o instrumento coletivo de referência nem os valores mínimos de salário-base, adicionais e benefícios, que constituem o parâmetro de aceitabilidade das propostas; (ii) a justificativa dos índices contábeis é genérica ('prática usual de mercado'), e há exigência de declaração de 1/12 dos contratos vigentes com DRE e justificativa de diferença superior a 10%, de origem na IN SEGES 5/2017, sem demonstração de necessidade no caso; (iii) a vedação a consórcio traz justificativa (serviço comum, sem complexidade, ampliação do controle trabalhista), considerada suficiente, mas sucinta, e pouco vinculada ao ETP; (iv) a aceitação apenas de proposta com valores iguais ou superiores aos orçados para benefícios pode excluir propostas legítimas se o orçamento superar o piso da CCT. Foram adequados: regularidade fiscal municipal do domicílio ou sede do licitante, atestados somáveis e concomitantes, experiência de 3 anos e até 50% dos postos, com justificativa da parcela de maior relevância.",
+      "porque": "O art. 6º, XXIII, 'h', e o art. 18, IX, exigem motivação circunstanciada das exigências de qualificação técnica e econômico-financeira. O art. 69 permite índices e patrimônio líquido de até 10% do valor estimado, mas exige que sejam justificados no processo; e o art. 15 admite a vedação a consórcio quando justificada. A omissão dos valores mínimos impede o julgamento objetivo das propostas.",
+      "correcao": "Preencher o item 9.2 com a CCT (registro, vigência, base territorial) e valores mínimos; motivar os índices com base em risco concreto do objeto (valor, número de postos, histórico de inadimplência) e reavaliar a necessidade da declaração de 1/12; incluir no ETP a justificativa da vedação a consórcio; limitar a regra de 'valores iguais ou superiores' aos pisos coletivos efetivamente obrigatórios.",
+      "redacao_sugerida": "A vedação à participação em consórcio justifica-se porque o objeto, de natureza comum e execução usual por empresas isoladas, tem 12 postos de trabalho em local único, com supervisão única, não demandando somatório de capacidades técnicas, e porque a responsabilidade solidária entre consorciadas dificultaria o controle da regularidade trabalhista e da conta vinculada (art. 15 da Lei nº 14.133/2021).",
+      "risco": "Restrição à competição por exigências pouco motivadas e impugnações; dificuldade de desclassificar propostas inexequíveis por falta de parâmetros mínimos.",
+      "jurisprudencia_ids": [
+        "tce-pi-acordao-313-2026-1c",
+        "tce-ce-acordao-8236-2026"
+      ],
+      "referencias_ids": [
+        "in-05-2017#52"
+      ]
+    },
+    {
+      "item": "tr-09",
+      "resultado": "parcial",
+      "gravidade": "alta",
+      "local": "Item 10.1 [página 1]",
+      "trecho": "[PREENCHER: confirmar o valor estimado anual — documento diz R$ 1.310.400,00, questionário diz R$ 1.248.000,00]",
+      "constatacao": "O TR indica que a estimativa decorre de planilha de custos a partir da CCT 2026 e de pesquisa de preços no PNCP, com memória de cálculo e documentos de suporte em documento separado do processo. Mas o valor estimado anual está pendente entre R$ 1.310.400,00 e R$ 1.248.000,00 (diferença de R$ 62.400,00 por ano, cerca de 5%), sem indicar qual valor decorre da área e jornada definitivas. A planilha, a memória de cálculo, a pesquisa de preços e a CCT não foram enviadas, de modo que o preço não pôde ser aferido; não se afirma sobrepreço.",
+      "porque": "O art. 6º, XXIII, 'i', e o art. 23, § 1º, exigem estimativa com preços unitários referenciais, memórias de cálculo e documentos de suporte com os parâmetros utilizados. Sem o valor fechado, o 'máximo aceitável' não pode ser usado para julgar propostas e a compatibilidade com o mercado não é demonstrável.",
+      "correcao": "Definir o valor anual a partir das áreas e jornada definitivas (itens 1.1 e 5.4), juntando ao processo a planilha de custos, a memória de cálculo (produtividade, número de postos, insumos), a pesquisa de preços com fontes e tratamento estatístico, e a CCT utilizada. Para insumos e materiais, documentar as fontes além do PNCP; para a mão de obra, demonstrar a formação do custo por planilha.",
+      "risco": "Orçamento sem lastro e eventual sobrepreço ou superdimensionamento (área, número de postos) não detectável, com risco de questionamento pelo controle.",
+      "referencias_ids": [
+        "tcu-licitacoes-contratos#872",
+        "cad-pesquisa-precos#21"
+      ],
+      "jurisprudencia_ids": []
+    },
+    {
+      "item": "tr-10",
+      "resultado": "conforme",
+      "local": "Item 11.1 [página 1]",
+      "trecho": "a) unidade orçamentária: 02.04 – Secretaria Municipal de Administração; b) fonte de recursos: 1.500.0000; c) programa de trabalho: 04.122.0001.2.004; d) elemento de despesa: 3.3.90.37 – Locação de mão de obra.",
+      "constatacao": "A adequação orçamentária traz unidade, fonte, programa de trabalho e elemento de despesa, e prevê a indicação da dotação dos exercícios seguintes (item 11.2).",
+      "dica": "Indicar o número da reserva de dotação, o valor reservado e o exercício em que a despesa se iniciará; a classificação deverá ser reconferida se o valor estimado (item 10.1) mudar.",
+      "jurisprudencia_ids": [
+        "tce-to-resolucao-97-2026"
+      ]
+    },
+    {
+      "item": "tr-11",
+      "resultado": "nao_aplicavel",
+      "constatacao": "A contratação é de serviço contínuo de limpeza com dedicação exclusiva de mão de obra, e não de aquisição de bens; os materiais e equipamentos são insumos do serviço, tratados no modelo de execução (item 5.5).",
+      "jurisprudencia_ids": []
+    },
+    {
+      "item": "tr-12",
+      "resultado": "nao_aplicavel",
+      "constatacao": "O TR não indica nem veda marcas ou modelos; a exigência de registro de produtos na ANVISA é requisito regulatório e não indicação de marca.",
+      "jurisprudencia_ids": []
+    },
+    {
+      "item": "tr-13",
+      "resultado": "conforme",
+      "local": "Item 4.6 [página 1]",
+      "trecho": "não há necessidade de avaliação prévia do local de execução. Faculta-se ao licitante declarar que conhece as condições locais, nos termos do item 9.7, podendo solicitar vistoria facultativa com data e horário diferenciados",
+      "constatacao": "A vistoria não é obrigatória: é facultativa, com declaração de conhecimento das condições locais e datas e horários diferenciados, em conformidade com o art. 63, §§ 2º a 4º. A remissão ao 'item 9.7' está incorreta (a declaração consta do item 9.6, 'a').",
+      "dica": "Corrigir a remissão (item 9.6, 'a') e ajustar a redação do item 9.6, 'a', que fala em declaração 'substituível' pela declaração do responsável técnico, quando a substituição prevista no art. 63, § 3º, refere-se à vistoria.",
+      "referencias_ids": [
+        "tcu-licitacoes-contratos#586"
+      ],
+      "jurisprudencia_ids": []
+    }
+  ],
+  "outros_apontamentos": [
+    {
+      "titulo": "Documento com campos pendentes e divergências em relação ao 'questionário'",
+      "constatacao": "O TR traz seis campos '[PREENCHER]' (área externa, vigência, horário e dias, peças do uniforme, instrumento coletivo e valores mínimos, valor estimado anual), todos com divergência declarada entre o texto e um 'questionário'. O documento está formalmente aprovado pelo Secretário (item 12.2), mas inacabado.",
+      "gravidade": "alta",
+      "local": "Itens 1.1, 1.6, 5.4, 5.7, 9.2 e 10.1 [página 1]",
+      "trecho": "[PREENCHER: peças do uniforme — o ETP não as especifica]",
+      "fundamento": [
+        {
+          "norma": "lei-14133",
+          "art": "6",
+          "disp": "XXIII"
+        },
+        {
+          "norma": "lei-14133",
+          "art": "18",
+          "disp": "caput"
+        }
+      ],
+      "porque": "O TR é o documento que delimita o objeto, os quantitativos, a execução e o valor; publicar edital com lacunas ou com valores conflitantes compromete a isonomia, a competitividade e o julgamento objetivo.",
+      "risco": "Impugnações, republicação, propostas não comparáveis e reequilíbrio posterior.",
+      "correcao": "Resolver cada campo com base em levantamento e no ETP, registrando no processo a fonte da decisão, e só então aprovar e publicar o TR."
+    },
+    {
+      "titulo": "Convenção coletiva: identificação incompleta e planilha não enviada",
+      "constatacao": "A CCT é citada apenas como 'CCT 2026 do SIEMACO', sem número de registro, vigência e base territorial, e a execução ocorrerá em município do RJ. A planilha de custos e a CCT não foram enviadas; a verificação do piso, da categoria e da base territorial não foi possível, e a análise do salário-base não pôde ser feita.",
+      "gravidade": "media",
+      "local": "Item 4.2 [página 1]",
+      "trecho": "observância da convenção coletiva da categoria (CCT 2026 do SIEMACO, usada no orçamento)",
+      "fundamento": [
+        {
+          "norma": "lei-14133",
+          "art": "6",
+          "disp": "XXIII"
+        },
+        {
+          "norma": "lei-14133",
+          "art": "23",
+          "disp": "caput"
+        }
+      ],
+      "porque": "A convenção deve ser a da categoria correta e da base territorial do serviço, pois define piso, benefícios, adicionais e encargos do posto; convenção de categoria ou base diversas altera o custo do orçamento. Trata-se de ponto a esclarecer, e não de irregularidade afirmada.",
+      "risco": "Orçamento e propostas com custo de mão de obra incompatível com a norma coletiva aplicável à localidade, com reflexo na economicidade e na exequibilidade.",
+      "correcao": "Juntar a CCT/ACT, com registro no sistema Mediador e vigência, confirmando que a base territorial alcança o município de execução e que os pisos coincidem com a planilha. Havendo salário-base acima do piso, motivar a diferença."
+    },
+    {
+      "titulo": "Contradição sobre subcontratação",
+      "constatacao": "O item 4.3 afirma que não é admitida a subcontratação, mas prevê o caso de ela ser 'admitida em aditivo', com responsabilidade solidária do contratado.",
+      "gravidade": "baixa",
+      "local": "Item 4.3 [página 1]",
+      "trecho": "Caso admitida em aditivo, o Contratado responderá solidariamente por atos e omissões do subcontratado quanto à legislação trabalhista.",
+      "fundamento": [
+        {
+          "norma": "lei-14133",
+          "art": "122",
+          "disp": "caput"
+        },
+        {
+          "norma": "lei-14133",
+          "art": "5",
+          "disp": "caput"
+        }
+      ],
+      "porque": "A vedação motivada foi adequadamente justificada, mas a previsão alternativa de admissão por aditivo é incompatível com ela e pode ser lida como abertura de subcontratação sem nova motivação.",
+      "risco": "Insegurança sobre o alcance da vedação e questionamento de eventual subcontratação futura.",
+      "correcao": "Excluir a frase ou condicioná-la a nova justificativa formal, autorização expressa da autoridade e alteração do TR e do contrato."
+    },
+    {
+      "titulo": "Remissões internas incorretas",
+      "constatacao": "O item 4.6 remete ao item 9.7 para a declaração de conhecimento das condições locais, mas ela consta do item 9.6, 'a'; o item 5.8 remete ao item 6.4 para as verbas rescisórias, mas esse item trata do preposto (as verbas constam dos itens 6.7, 'd', e 6.9).",
+      "gravidade": "baixa",
+      "local": "Itens 4.6 e 5.8 [página 1]",
+      "trecho": "a contratada comprovará o pagamento das verbas rescisórias, nos termos do item 6.4.",
+      "fundamento": [
+        {
+          "norma": "lei-14133",
+          "art": "6",
+          "disp": "XXIII"
+        }
+      ],
+      "porque": "Remissões equivocadas geram dúvidas na aplicação do TR e no edital.",
+      "risco": "Interpretação divergente e pedidos de esclarecimento.",
+      "correcao": "Corrigir as remissões e revisar a numeração em todo o documento."
+    },
+    {
+      "titulo": "Ausência de previsão de revisão por reforma tributária do consumo",
+      "constatacao": "O item 7.8 trata de reoneração da folha e de PIS/COFINS, mas não prevê a revisão dos preços pela substituição de PIS/COFINS por CBS e pela transição do ISS para o IBS. O contrato, com vigência inicial de 30 meses (ou 12) e prorrogação de até 10 anos, atravessa 2027 (CBS integral, extinção de PIS/COFINS) e 2029 a 2033 (transição do ISS).",
+      "gravidade": "media",
+      "local": "Item 7.8 [página 1]",
+      "trecho": "O Contratado comprovará as alíquotas efetivas de PIS e COFINS na prorrogação ou repactuação, se sujeito ao regime não cumulativo.",
+      "fundamento": [
+        {
+          "norma": "lei-14133",
+          "art": "134",
+          "disp": "caput"
+        },
+        {
+          "norma": "lei-14133",
+          "art": "124",
+          "disp": "II.d"
+        }
+      ],
+      "porque": "A alteração legislativa superveniente de tributos é hipótese de revisão para recomposição do equilíbrio econômico-financeiro (art. 134), com regras de transição da EC 132/2023 e da LC 214/2025. Cláusula expressa evita disputa sobre o direito e o método de revisão, para mais ou para menos.",
+      "risco": "Desequilíbrio do contrato em favor de uma das partes, pagamento de tributo extinto ou litígio.",
+      "correcao": "Prever revisão dos tributos na vigência das mudanças da reforma tributária, mediante planilha e comprovação, sem fixar alíquotas definitivas de CBS/IBS ainda não definidas.",
+      "redacao_sugerida": "Fica ressalvada a revisão de preços decorrente da alteração da tributação incidente sobre o objeto, inclusive pela substituição de PIS/COFINS por CBS e de ISS por IBS, nos termos da EC nº 132/2023, da LC nº 214/2025 e do art. 134 da Lei nº 14.133/2021, mediante demonstração analítica por planilha."
+    },
+    {
+      "titulo": "Prazo para apresentação do seguro-garantia",
+      "constatacao": "O item 4.5.2 exige a apresentação do seguro-garantia até a data de assinatura do contrato, sob pena de preclusão da escolha, sem fixar o prazo mínimo de 1 mês, contado da homologação e anterior à assinatura, que a lei prevê para quem optar por essa modalidade.",
+      "gravidade": "baixa",
+      "local": "Item 4.5.2 [página 1]",
+      "trecho": "Seguro-garantia: apresentação até a data de assinatura do contrato, sob pena de preclusão da escolha",
+      "fundamento": [
+        {
+          "norma": "lei-14133",
+          "art": "96",
+          "disp": "caput"
+        }
+      ],
+      "porque": "A Lei 14.133/2021 estabelece, para o seguro-garantia, prazo mínimo de 1 mês a partir da homologação para sua prestação; prazo menor pode restringir a escolha do licitante e deve ser conferido com o art. 96, § 3º.",
+      "risco": "Impugnação e alegação de cerceamento da opção pelo seguro-garantia.",
+      "correcao": "Prever prazo mínimo de 1 mês, contado da homologação e anterior à assinatura, para o seguro-garantia."
+    },
+    {
+      "titulo": "Serviço sem cobertura contratual desde março de 2026",
+      "constatacao": "O TR registra que a sede está sem contrato de limpeza desde março de 2026 e que não há contrato vigente nem transição. O documento não esclarece como os serviços vêm sendo prestados nesse período (execução emergencial, contratação direta ou ausência de serviço), nem se o ETP, datado de 10/11/2026, explicou a demora.",
+      "gravidade": "baixa",
+      "local": "Itens 2.2 e 5.8 [página 1]",
+      "trecho": "está sem contrato de limpeza desde março de 2026",
+      "fundamento": [
+        {
+          "norma": "lei-14133",
+          "art": "18",
+          "disp": "caput"
+        }
+      ],
+      "porque": "Trata-se de ponto a esclarecer: se houve prestação sem contrato, há risco de pagamento irregular e responsabilização por falha de planejamento; se o serviço está suspenso, o prazo de 10 dias para mobilização (item 5.1) pode ser inexequível.",
+      "risco": "Reconhecimento de dívida por serviços sem contrato e questionamento do planejamento.",
+      "correcao": "Esclarecer nos autos a situação do período e a compatibilidade entre o cronograma do pregão e o prazo de mobilização de 10 dias."
+    }
+  ],
+  "precos": null,
+  "salarios": null,
+  "normas_locais": [],
+  "referencias_tecnicas": [
+    {
+      "id": "tcu-licitacoes-contratos#872",
+      "fonte": "tcu-licitacoes-contratos",
+      "titulo_fonte": "Licitações & Contratos: orientações e jurisprudência do TCU (5ª edição)",
+      "alcance": "nacional",
+      "secao": "Art. 6º Para os fins desta Lei, consideram-se: [...]",
+      "pagina": 371,
+      "texto": "360\nPor oportuno, cabe citar o modelo adotado, no âmbito administrativo do TCU, para\nregistro da pesquisa de preços571:\nArt. 29. A pesquisa de preços deverá ser sintetizada em documento, preferencialmente\n padronizado, que conterá:\nI - descrição do objeto a ser contratado;\nII - identificação do(s) agente(s) responsável(is) pela pesquisa;\nIII - indicação das fontes consultadas;\nIV - série de preços coletados;\nV - método estatístico aplicado para a definição do valor estimado;\nVI - justificativa para a metodologia utilizada, na hipótese prevista no § 4º do art. 26 desta\n Portaria;\nVII - memória de cálculo do valor estimado e indicação da localização, no processo de\n licitação, dos documentos que lhe dão suporte; e\nVIII - justificativa da escolha dos fornecedores, no caso da pesquisa direta realizada por\n ofício ou e-mail.\n Quadro 161 - Referências normativas para a estimativa do valor da contratação\nNormativos Dispositivos\nArt. 6º Para os fins desta Lei, consideram-se: [...]\nXXIII - termo de referência: documento necessário para a contratação de bens e serviços,\n que deve conter os seguintes parâmetros e elementos descritivos: [...]\n b) estimativas do valor da contratação, acompanhadas dos preços unitários referenciais,\n das memórias de cálculo e dos documentos que lhe dão suporte, com os parâmetros\n utilizados para a obtenção dos preços e para os respectivos cálculos, que devem constar\n de documento separado e classificado; [...]",
+      "item": "tr-09",
+      "abnt": "BRASIL. Tribunal de Contas da União. Licitações & contratos: orientações e jurisprudência do TCU. 5. ed. Brasília, DF: TCU, 2024. Acesso em: {acesso}.",
+      "url": ""
+    },
+    {
+      "id": "cad-pesquisa-precos#21",
+      "fonte": "cad-pesquisa-precos",
+      "titulo_fonte": "Caderno de Logística – Pesquisa de preços (2023)",
+      "alcance": "federal-parametro",
+      "secao": "Art. 18. (...)",
+      "pagina": 12,
+      "texto": "Caderno de Logística – Pesquisa de Preços\nestimativa do valor da contratação, para fins de ETP, siga os procedimentos da IN nº 65,\nde 2021. Não obstante, o órgão ou entidade pode optar por sua utilização no referido\nmomento, se for o caso.\nDestaca-se que a própria Lei nº 14.133, de 2021, diferenciou a redação do art. 6º, XXIII, que\ntrata do valor estimado no termo de referência, e do art. 18, § 1º, que trata do valor\nestimado no ETP, de modo que, apenas no primeiro, foi referenciada a necessidade de se\napresentar os parâmetros utilizados para a obtenção dos preços e para os respectivos\ncálculos.\n❑ Confira a seguir os principais dispositivos que tratam do assunto:\n Lei nº 14.133, de 2021\nArt. 6º (...)\nXXIII - termo de referência: documento necessário para a contratação de bens e serviços,\n que deve conter os seguintes parâmetros e elementos descritivos:\n(...)\ni) estimativas do valor da contratação, acompanhadas dos preços unitários referenciais, das\n memórias de cálculo e dos documentos que lhe dão suporte, com os parâmetros utilizados\n para a obtenção dos preços e para os respectivos cálculos, que devem constar de\n documento separado e classificado;\n(...)\nArt. 18. (...)\n§ 1º O estudo técnico preliminar a que se refere o inciso I do caput deste artigo deverá\n evidenciar o problema a ser resolvido e a sua melhor solução, de modo a permitir a\n avaliação da viabilidade técnica e econômica da contratação, e conterá os seguintes\n elementos:\n(...)",
+      "item": "tr-09",
+      "abnt": "BRASIL. Secretaria de Gestão. Caderno de Logística: pesquisa de preços. Brasília, DF, 2023. Disponível em: {url}. Acesso em: {acesso}.",
+      "url": "https://www.gov.br/compras/pt-br/agente-publico/cadernos-de-logistica/midia/temporario-caderno-de-pesquisa-de-precos-2023_final-1.pdf"
+    },
+    {
+      "id": "tcu-licitacoes-contratos#791",
+      "fonte": "tcu-licitacoes-contratos",
+      "titulo_fonte": "Licitações & Contratos: orientações e jurisprudência do TCU (5ª edição)",
+      "alcance": "nacional",
+      "secao": "Art. 140. [...] I - em se tratando de obras e serviços:",
+      "pagina": 338,
+      "texto": "327\nO modelo de gestão do contrato, definido a partir do modelo de execução do objeto,\ndescreve como a execução do objeto será acompanhada e fiscalizada pela organização\ncontratante522. Contempla os seguintes elementos:\n[...] O protocolo de comunicação descreve, por exemplo, a periodicidade das reuniões entre\n as partes (e.g. mensal), os modelos da pauta da reunião entre o órgão e o contratado no\n início da execução contratual (reunião de alinhamento de entendimentos e expectativas\n entre as partes), dos relatórios mensais sobre a execução do serviço pelo contratado, da\n pauta das reuniões mensais entre contratante e contratada para discutir esses relatórios, dos\n ofícios de comunicação de problemas, da pauta da reunião de encerramento do contrato\n etc.\n Toda a interação com o contratado deve ser sempre documentada nos autos do processo de\n fiscalização, de modo que haja rastreabilidade dos fatos ocorridos ao longo da vigência do\n contrato, tanto por parte do órgão como por parte das instâncias de controle.\n Tratativas verbais não têm valor se houver problemas a ponto de ser necessário aplicar\n sanções à empresa. Portanto, é importante ter o registro dos eventos que caracterizem\n comportamentos irregulares ao longo do tempo e que motivem aplicação de sanções, em\n especial as mais severas.\nArt. 140. [...] I - em se tratando de obras e serviços:",
+      "item": "tr-06",
+      "abnt": "BRASIL. Tribunal de Contas da União. Licitações & contratos: orientações e jurisprudência do TCU. 5. ed. Brasília, DF: TCU, 2024. Acesso em: {acesso}.",
+      "url": ""
+    },
+    {
+      "id": "tcu-licitacoes-contratos#740",
+      "fonte": "tcu-licitacoes-contratos",
+      "titulo_fonte": "Licitações & Contratos: orientações e jurisprudência do TCU (5ª edição)",
+      "alcance": "nacional",
+      "secao": "Art. 30. O Termo de referência ou Projeto básico deve conter, no mínimo, o seguinte\n conteúdo:",
+      "pagina": 318,
+      "texto": "Art. 13. A definição do objeto da contratação deverá ser precisa, suficiente e clara,\n vedadas especificações que, por excessivas, irrelevantes ou desnecessárias, limitem ou\n IN - SGD/ME frustrem a competição ou a realização do fornecimento da solução, e deverá conter a\n 94/2022 indicação do prazo de duração do contrato e, se for o caso, a possibilidade de sua\n prorrogação. [...]\n § 1º O prazo de duração dos contratos deverá observar os limites estabelecidos nos arts.\n 105 a 114 da Lei nº 14.133, de 2021.\n § 2º O contrato que previr a operação continuada de sistemas estruturantes de tecnologia\n da informação, nos termos do inciso XXXI do art. 2º desta Instrução Normativa, poderá\n ter vigência máxima de 15 (quinze) anos.\nIN - Seges/ME Art. 9º Deverão ser registrados no Sistema TR Digital os seguintes parâmetros e\n 81/2022 elementos descritivos:\nI - definição do objeto, incluídos:\n a) sua natureza, os quantitativos, o prazo do contrato e, se for o caso, a possibilidade de\n sua prorrogação;\n b) a especificação do bem ou do serviço, preferencialmente conforme catálogo eletrônico\n de padronização de que trata a Portaria nº 938, de 2 de fevereiro de 2022, observados os\n requisitos de qualidade, rendimento, compatibilidade, durabilidade e segurança;\n c) a indicação dos locais de entrega dos produtos e das regras para recebimentos\n provisório e definitivo, quando for o caso;\n d) a especificação da garantia exigida e das condições de manutenção e assistência\n técnica, quando for o cas",
+      "item": "tr-01",
+      "abnt": "BRASIL. Tribunal de Contas da União. Licitações & contratos: orientações e jurisprudência do TCU. 5. ed. Brasília, DF: TCU, 2024. Acesso em: {acesso}.",
+      "url": ""
+    },
+    {
+      "id": "tcu-licitacoes-contratos#586",
+      "fonte": "tcu-licitacoes-contratos",
+      "titulo_fonte": "Licitações & Contratos: orientações e jurisprudência do TCU (5ª edição)",
+      "alcance": "nacional",
+      "secao": "Art. 2º Para fins desta Instrução Normativa, considera-se: [...]",
+      "pagina": 257,
+      "texto": "246\n§ 2º Na licitação de serviços de manutenção e assistência técnica, o edital deverá definir\n o local de realização dos serviços, admitida a exigência de deslocamento de técnico ao\n local da repartição ou a exigência de que o contratado tenha unidade de prestação de\n serviços em distância compatível com as necessidades da Administração. [...]\nArt. 63. Na fase de habilitação das licitações serão observadas as seguintes disposições:\n [...]\n § 2º Quando a avaliação prévia do local de execução for imprescindível para o\n conhecimento pleno das condições e peculiaridades do objeto a ser contratado, o edital\n de licitação poderá prever, sob pena de inabilitação, a necessidade de o licitante atestar\n que conhece o local e as condições de realização da obra ou serviço, assegurado a ele o\n direito de realização de vistoria prévia.\n § 3º Para os fins previstos no § 2º deste artigo, o edital de licitação sempre deverá prever\n a possibilidade de substituição da vistoria por declaração formal assinada pelo\n responsável técnico do licitante acerca do conhecimento pleno das condições e\n peculiaridades da contratação.\n § 4º Para os fins previstos no § 2º deste artigo, se os licitantes optarem por realizar\n vistoria prévia, a Administração deverá disponibilizar data e horário diferentes para os\n eventuais interessados. [...]\nArt. 122. Na execução do contrato e sem prejuízo das responsabilidades contratuais e\n legais, o contratado poderá subcontratar partes da obra, do serviço ou do fornecime",
+      "item": "tr-13",
+      "abnt": "BRASIL. Tribunal de Contas da União. Licitações & contratos: orientações e jurisprudência do TCU. 5. ed. Brasília, DF: TCU, 2024. Acesso em: {acesso}.",
+      "url": ""
+    },
+    {
+      "id": "cad-limpeza#24",
+      "fonte": "cad-limpeza",
+      "titulo_fonte": "Caderno de Logística – Prestação de serviços de limpeza, asseio e conservação",
+      "alcance": "federal-parametro",
+      "secao": "2.3 DESCRIÇÃO DOS PROFISSIONAIS",
+      "pagina": 13,
+      "texto": "CAPÍTULO II – ESPECIFICAÇÕES TÉCNICAS\nCAPÍTULO II – ESPECIFICAÇÕES TÉCNICAS1\n2.1 DEFINIÇÃO DO OBJETO\nConsidera-se Prestação de Serviços de limpeza, asseio e conservação predial, as ativi-\ndades que visam a obter as condições adequadas de salubridade e higiene, com o forne-\ncimento de mão de obra, materiais e equipamentos em conformidade com os requisitos e\ncondições previamente estabelecidos no termo de referência e/ou projeto básico.\n2.2 DESCRIÇÃO DOS SERVIÇOS\nOs serviços serão contratados com base na Área Física a ser limpa, estabelecendo-se\numa estimativa do custo por metro quadrado, observadas a peculiaridade, a produtivida-\nde, a periodicidade e a frequência de cada tipo de serviço e das condições do local, objeto\nda contratação.\n Os serviços serão prestados nas dependências das instalações da Administração, con-\nforme tabelas de locais constantes em anexos próprios.\n A metodologia de referência para a contratação de serviços de limpeza e conserva-\nção, compatíveis com a produtividade de referência estabelecida na Instrução Normativa\nnº 2/2008, pode ser adaptada às especificidades da demanda de cada órgão ou entidade\ncontratante.\n2.3 DESCRIÇÃO DOS PROFISSIONAIS\nPara a execução dos serviços de limpeza são necessários alguns profissionais com ha-\nbilidades e requisitos específicos, tais como, faxineiros ou serventes, limpadores de vidros,\netc.\n1 A descrição das áreas, caracterização de áreas, pisos, produtividade que tiverem como referência os estudos técnicos, real-\n izad",
+      "item": "tr-04",
+      "abnt": "BRASIL. Secretaria de Gestão. Caderno de Logística: prestação de serviços de limpeza, asseio e conservação. Brasília, DF. Disponível em: {url}. Acesso em: {acesso}.",
+      "url": "https://www.gov.br/compras/pt-br/agente-publico/cadernos-de-logistica/midia/temporario-servicos_limpeza-1.pdf"
+    },
+    {
+      "id": "in-05-2017#52",
+      "fonte": "in-05-2017",
+      "titulo_fonte": "Instrução Normativa SEGES/MP nº 5, de 26 de maio de 2017 (atualizada)",
+      "alcance": "federal-parametro",
+      "secao": "2. São diretrizes específicas a cada elemento do Termo de Referência ou Projeto Básico:",
+      "pagina": null,
+      "texto": "2.4. Requisitos da contratação:\na) Transcrever o item \"Requisitos da contratação\" dos Estudos Preliminares, com eventuais atualizações, pois após aprovação desses Estudos Preliminares, a equipe de Planejamento da Contratação pode ter amadurecido com relação aos requisitos que a solução deverá atender;\nb) Enquadrar as categorias profissionais que serão empregadas no serviço dentro da Classificação Brasileira de Ocupações (CBO) ou outro que vier substituí-lo;\nc) Estabelecer a exigência da declaração do licitante de que tem pleno conhecimento das condições necessárias para a prestação dos serviços. Caso seja imprescindível o comparecimento do licitante, desde que devidamente justificado, o órgão deve disponibilizar os locais de execução dos serviços a serem vistoriados previamente, devendo tal exigência, sempre que possível, ser substituída pela divulgação de fotografias, plantas, desenhos técnicos e congêneres;\nd) Estabelecer a quantidade estimada de deslocamentos e a necessidade de hospedagem dos empregados, com as respectivas estimativas de despesa, nos casos em que a execução de serviços eventualmente venha a ocorrer em localidades distintas da sede habitual da prestação do serviço;\ne) Estabelecer obrigações da contratante e da contratada, incluindo deveres específicos e compatíveis com o objeto.",
+      "item": "tr-04",
+      "abnt": "BRASIL. Ministério do Planejamento, Desenvolvimento e Gestão. Secretaria de Gestão. Instrução Normativa nº 5, de 26 de maio de 2017. Dispõe sobre as regras e diretrizes do procedimento de contratação de serviços sob o regime de execução indireta. Brasília, DF: MP, 2017. Disponível em: {url}. Acesso em: {acesso}.",
+      "url": "https://www.gov.br/compras/pt-br/acesso-a-informacao/legislacao/instrucoes-normativas/instrucao-normativa-no-5-de-26-de-maio-de-2017-atualizada"
+    }
+  ],
+  "jurisprudencia_externa": [],
+  "_execucao": {
+    "modelo": "claude-sonnet-5-5",
+    "segundos": 187,
+    "uso": {
+      "input_tokens": 4,
+      "cache_creation_input_tokens": 50430,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 50430,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 27568,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 14779
+      }
+    },
+    "custo_usd": 0.4018,
+    "parada": "tool_use",
+    "avisos": [],
+    "fatos": [
+      "VALORES DA LEI 14.133/2021 ATUALIZADOS POR DECRETO (art. 182; atualização anual pelo IPCA-E, a cada 1º de janeiro). O texto legal fornecido traz os valores ORIGINAIS da lei (ex.: R$ 100.000,00 e R$ 50.000,00 no art. 75, I e II); eles não valem mais. Para enquadramento de dispensa, contrato verbal, grande vulto, técnica e preço etc., use o valor do ANO DO PROCESSO (data da divulgação do edital ou do aviso de contratação direta; sem essa data, o ano da análise). Não aponte dispensa irregular por valor que esteja dentro do limite atualizado do ano:\n  2024 (Decreto nº 11.871/2023, vigente de 1º/1 a 31/12/2024): art. 6º, XXII (grande vulto) = R$ 239.624.058,14; art. 37, § 2º (serviços técnicos especializados: julgamento por técnica e preço acima desse valor) = R$ 359.436,08; art. 70, III (dispensa parcial de documentos de habilitação: produto para pesquisa e desenvolvimento) = R$ 359.436,08; art. 75, I (dispensa: obras, serviços de engenharia e manutenção de veículos) = R$ 119.812,02; art. 75, II (dispensa: outros serviços e compras) = R$ 59.906,02; art. 75, IV, c (pesquisa e desenvolvimento, obras e serviços de engenharia) = R$ 359.436,08; art. 75, § 7º (manutenção de veículos com peças: fora da soma do § 1º até esse valor) = R$ 9.584,97; art. 95, § 2º (contrato verbal: pequenas compras ou serviços de pronto pagamento) = R$ 11.981,20\n  2025 (Decreto nº 12.343/2024, vigente de 1º/1 a 31/12/2025): art. 6º, XXII (grande vulto) = R$ 250.902.323,87; art. 37, § 2º (serviços técnicos especializados: julgamento por técnica e preço acima desse valor) = R$ 376.353,48; art. 70, III (dispensa parcial de documentos de habilitação: produto para pesquisa e desenvolvimento) = R$ 376.353,48; art. 75, I (dispensa: obras, serviços de engenharia e manutenção de veículos) = R$ 125.451,15; art. 75, II (dispensa: outros serviços e compras) = R$ 62.725,59; art. 75, IV, c (pesquisa e desenvolvimento, obras e serviços de engenharia) = R$ 376.353,48; art. 75, § 7º (manutenção de veículos com peças: fora da soma do § 1º até esse valor) = R$ 10.036,10; art. 95, § 2º (contrato verbal: pequenas compras ou serviços de pronto pagamento) = R$ 12.545,11; art. 184-A (regime simplificado de convênios da União) = R$ 1.576.882,20\n  2026 (Decreto nº 12.807/2025, vigente de 1º/1 a 31/12/2026): art. 6º, XXII (grande vulto) = R$ 261.968.421,04; art. 37, § 2º (serviços técnicos especializados: julgamento por técnica e preço acima desse valor) = R$ 392.952,63; art. 70, III (dispensa parcial de documentos de habilitação: produto para pesquisa e desenvolvimento) = R$ 392.952,63; art. 75, I (dispensa: obras, serviços de engenharia e manutenção de veículos) = R$ 130.984,20; art. 75, II (dispensa: outros serviços e compras) = R$ 65.492,11; art. 75, IV, c (pesquisa e desenvolvimento, obras e serviços de engenharia) = R$ 392.952,63; art. 75, § 7º (manutenção de veículos com peças: fora da soma do § 1º até esse valor) = R$ 10.478,74; art. 95, § 2º (contrato verbal: pequenas compras ou serviços de pronto pagamento) = R$ 13.098,41; art. 184-A (regime simplificado de convênios da União) = R$ 1.646.430,90\n  Processo de ano posterior a 2026: vale o decreto daquele ano (não incluído aqui; se o valor for decisivo, registre a ressalva). Processo de 2023 ou anterior: Decreto nº 11.317/2022 (2023) ou valores originais (2021–2022)."
+    ],
+    "trilhas": [
+      {
+        "id": "t-consorcio",
+        "ocorrencias": 1
+      },
+      {
+        "id": "t-autenticacao",
+        "ocorrencias": 1
+      }
+    ],
+    "trilhas_avaliadas": [
+      {
+        "id": "t-consorcio",
+        "confirmado": false,
+        "motivo": "O TR veda o consórcio com justificativa expressa (serviço comum, sem complexidade e maior controle das obrigações trabalhistas), em conformidade com o art. 15 da Lei 14.133/2021. A justificativa é sucinta e pouco vinculada ao ETP; esse ponto de baixa vulnerabilidade foi registrado no item tr-08."
+      },
+      {
+        "id": "t-autenticacao",
+        "confirmado": false,
+        "motivo": "Falso positivo: o trecho proíbe a prática ('Não serão exigidas autenticação de cópias nem reconhecimento de firma') e é compatível com o art. 12 da Lei 14.133/2021."
+      }
+    ]
+  }
 }
