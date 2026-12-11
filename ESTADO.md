@@ -60,6 +60,7 @@
 - Ambiente de nuvem `licitaverso`: rede limitada; tribunais não estão liberados (por isso o leitor do GitHub).
 
 ## 4. Últimas mudanças (mais recentes primeiro)
+- 11/12: Resolução do Senado Federal nº 61/2026 (DOU 11/12): CBS de referência 10,5% em 2027 e redutor das compras governamentais de 39,7% **só sobre a CBS** (adm. direta, autarquias e fundações; exceções do art. 472, parágrafo único). Calculadora: padrão CBS 10,5% e redutor 39,7% já preenchido; redutor deixou de incidir sobre o IBS (ainda não fixado); textos e regra do Parecerista atualizados. Conta: 10,4% × (1 − 39,7%) = 6,2712% de CBS nas compras de órgãos em 2027. No ramo; falta publicar.
 - 03/12: administrador (só o dono; hoje 2 contas dele em `perfis.admin`) com limites de teste: 60 documentos e 600 páginas no Parecerista e 600 páginas de apoio no Elaborador (site, mp-checkout com verificação em duas etapas, fila). Assinantes continuam com 5 documentos e 300 páginas. Publicado em 03/12.
 - 03/12: testes reais com a API depois das correções de 01/12 (ramo de trabalho). Elaborador: TR de limpeza com ETP divergente (`agente/testes/elaboracao/etp-limpeza-divergente.txt`) gerou 7 perguntas antes do download, entre elas as 4 divergências com as duas versões (área, vigência, horário, valor); pregão e IN 05 como referência técnica corretos; US$ 1,08. Parecerista: edital real do PNCP (Campo Maior/PI) com 28 itens, valores da Lei 14.133 de 2026 e 9 outros apontamentos; US$ 0,89, 5 min. Teste local (03/12): planilhas .xls e .ods lidas pelo LibreOffice Calc (com fórmula calculada); fila com 12 documentos lê 5 para assinante e 12 para administrador (300 × 600 páginas). Publicado em 03/12; falta só o teste de ponta a ponta pelo site, com a conta do administrador.
 - 03/12: Elaborador com a mesma proteção das análises contra refazer e pagar de novo depois de queda do job (fila grava `etapa_paga_em` antes de chamar o elaborar.py; `supabase/sql/zz-zl-geracao-etapa-paga.sql` redefine `geracao_proxima`). Publicado e aplicado em 03/12.
@@ -109,6 +110,7 @@
   edital sem exigência de 3 documentos; Parecerista com 300 páginas somadas.
 
 ## 5. Pendências
+- Reforma tributária: a Resolução SF 61/2026 vale só para 2027. Atualizar CBS e redutor de 2028 em diante quando o Senado fixar; IBS (referência e redutor) ainda sem valor oficial (padrão 18,7%, estimativa). A conferência mensal (dia 6) avisa.
 - **Chave `SUPABASE_ACCESS_TOKEN`** (GitHub → Supabase, projeto Sitelicitateca), criada em 02/12/2026, **vence em 30/11/2027** (confirmado): trocar antes de vencer; lembrete agendado para 01/11/2027 (senão a publicação das funções de pagamento falha).
 - **Revisão de 01/12** (`reviews/revisao-2026-12-01.md`): achados ALTA e MÉDIA corrigidos no ramo de trabalho (decisões do especialista: salario.com.br só quando o salário adotado passa do piso da CCT; IN 05/2017 continua obrigatória na equipe da parceria). Publicado em 02/12 (site, funções e SQL).
 - Elaborador: atualizar `LIMITE_ART75_I` (modelo_etp.py) e `ELAB_LIMITE_ART75_I` (site) com o decreto de 2027 (art. 182).

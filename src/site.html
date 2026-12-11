@@ -4362,11 +4362,11 @@
                   <label class="lmo-campo"><span>Ano de execução calculado na planilha</span><select sc-camel-on-change="{{ onMoRfAno }}"><sc-for list="{{ moRfAnos }}" as="o" hint-placeholder-count="8"><option value="{{ o.id }}" selected="{{ o.sel }}">{{ o.nome }}</option></sc-for></select></label>
                   <label class="lmo-campo"><span>Alíquota de referência da CBS (%)</span><input type="text" inputmode="decimal" value="{{ moRfCbs }}" sc-camel-on-input="{{ onMoRfCbs }}"></label>
                   <label class="lmo-campo"><span>Alíquota de referência do IBS (%, estimativa)</span><input type="text" inputmode="decimal" value="{{ moRfIbs }}" sc-camel-on-input="{{ onMoRfIbs }}"></label>
-                  <label class="lmo-campo"><span>Redutor das compras governamentais (%)</span><input type="text" inputmode="decimal" value="{{ moRfRedutor }}" sc-camel-on-input="{{ onMoRfRedutor }}" placeholder="Ainda não fixado" title="Redutor das compras governamentais (LC 214/2025, art. 472): reduz por igual a CBS e o IBS nas compras de órgãos e entidades de direito público, de 2027 em diante. Ainda não foi fixado; deixe em branco até a publicação. Não vale para empresas estatais, compras presenciais com dispensa de licitação, itens com alíquota nacional uniforme e fornecedores do Simples Nacional ou MEI (art. 472, parágrafo único)."></label>
+                  <label class="lmo-campo"><span>Redutor das compras governamentais (%)</span><input type="text" inputmode="decimal" value="{{ moRfRedutor }}" sc-camel-on-input="{{ onMoRfRedutor }}" placeholder="39,7 (2027)" title="Redutor das compras governamentais (LC 214/2025, art. 472): reduz a CBS nas compras da administração direta, das autarquias e das fundações públicas, de 2027 em diante. Para 2027 é de 39,7% (Resolução do Senado Federal nº 61/2026) e incide só sobre a CBS; o redutor do IBS ainda não foi fixado. Não vale para empresas estatais, compras presenciais com dispensa de licitação, itens com alíquota nacional uniforme e fornecedores do Simples Nacional ou MEI (art. 472, parágrafo único)."></label>
                 </div>
                 <sc-if value="{{ moRtEscolhe }}" hint-placeholder-val="{{ true }}"><div class="rt-vinc"><span>{{ moRtTxt }}</span><button type="button" class="lve-voltar" sc-camel-on-click="{{ moRtEscolher }}">Escolher na base oficial</button><sc-if value="{{ moRtTem }}" hint-placeholder-val="{{ false }}"><button type="button" class="lve-voltar" sc-camel-on-click="{{ moRtTirar }}">Tirar a redução</button></sc-if></div></sc-if>
-                <p class="lmo-nota">Redutor das compras governamentais (LC 214/2025, art. 472): reduz por igual a CBS e o IBS nas compras de órgãos e entidades de direito público, de 2027 em diante. Ainda não foi fixado; deixe em branco até a publicação. Não vale para empresas estatais, compras presenciais com dispensa de licitação, itens com alíquota nacional uniforme e fornecedores do Simples Nacional ou MEI (art. 472, parágrafo único).</p>
-                <p class="lmo-nota">CBS: 11,3% é a referência calculada pelo TCU para 2027 (cálculo aprovado em 28/10/2026; o Senado deve fixá-la até 15/12/2026). IBS: a referência ainda não foi fixada; 18,7% é a estimativa da Secretaria Extraordinária da Reforma Tributária (Ministério da Fazenda) adotada pelo Comitê Gestor do IBS (Resolução CGIBS nº 14/2026, que usa CBS de 9,21% e IBS de 18,7%). Atualize os dois campos quando as alíquotas forem publicadas.</p>
+                <p class="lmo-nota">Redutor das compras governamentais (LC 214/2025, art. 472): reduz a CBS nas compras da administração direta, das autarquias e das fundações públicas, de 2027 em diante. Para 2027 é de 39,7% (Resolução do Senado Federal nº 61/2026) e incide só sobre a CBS; o redutor do IBS ainda não foi fixado. Não vale para empresas estatais, compras presenciais com dispensa de licitação, itens com alíquota nacional uniforme e fornecedores do Simples Nacional ou MEI (art. 472, parágrafo único).</p>
+                <p class="lmo-nota">CBS: 10,5% é a alíquota de referência de 2027 fixada pelo Senado (Resolução nº 61/2026; em 2027 a CBS cobrada é a referência menos 0,1 ponto, 10,4%). IBS: a referência ainda não foi fixada; 18,7% é a estimativa da Secretaria Extraordinária da Reforma Tributária (Ministério da Fazenda) adotada pelo Comitê Gestor do IBS (Resolução CGIBS nº 14/2026, que usa CBS de 9,21% e IBS de 18,7%). Atualize o IBS quando a referência for publicada.</p>
                 <div class="lmo-tabela" style="margin-top: 10px" role="table" aria-label="Período de transição">
                   <div class="lmo-lin lmo-trans lmo-cab" role="row"><span>Ano</span><span>PIS e COFINS</span><span>CBS</span><span>IBS</span><span>ISS</span><span>Tributos no preço</span><span>Preço por empregado</span><span>Valor mensal</span></div>
                   <sc-for list="{{ moTransicao }}" as="t" hint-placeholder-count="8">
@@ -4796,9 +4796,9 @@
                           <label class="lmo-campo"><span>Ano de execução calculado na planilha</span><select sc-camel-on-change="{{ c.P.onMoRfAno }}"><sc-for list="{{ c.P.moRfAnos }}" as="o" hint-placeholder-count="8"><option value="{{ o.id }}" selected="{{ o.sel }}">{{ o.nome }}</option></sc-for></select></label>
                           <label class="lmo-campo"><span>Alíquota de referência da CBS (%)</span><input type="text" inputmode="decimal" value="{{ c.P.moRfCbs }}" sc-camel-on-input="{{ c.P.onMoRfCbs }}"></label>
                           <label class="lmo-campo"><span>Alíquota de referência do IBS (%, estimativa)</span><input type="text" inputmode="decimal" value="{{ c.P.moRfIbs }}" sc-camel-on-input="{{ c.P.onMoRfIbs }}"></label>
-                          <label class="lmo-campo"><span>Redutor das compras governamentais (%)</span><input type="text" inputmode="decimal" value="{{ c.P.moRfRedutor }}" sc-camel-on-input="{{ c.P.onMoRfRedutor }}" placeholder="Ainda não fixado" title="Redutor das compras governamentais (LC 214/2025, art. 472): reduz por igual a CBS e o IBS nas compras de órgãos e entidades de direito público, de 2027 em diante. Ainda não foi fixado; deixe em branco até a publicação. Não vale para empresas estatais, compras presenciais com dispensa de licitação, itens com alíquota nacional uniforme e fornecedores do Simples Nacional ou MEI (art. 472, parágrafo único)."></label>
+                          <label class="lmo-campo"><span>Redutor das compras governamentais (%)</span><input type="text" inputmode="decimal" value="{{ c.P.moRfRedutor }}" sc-camel-on-input="{{ c.P.onMoRfRedutor }}" placeholder="39,7 (2027)" title="Redutor das compras governamentais (LC 214/2025, art. 472): reduz a CBS nas compras da administração direta, das autarquias e das fundações públicas, de 2027 em diante. Para 2027 é de 39,7% (Resolução do Senado Federal nº 61/2026) e incide só sobre a CBS; o redutor do IBS ainda não foi fixado. Não vale para empresas estatais, compras presenciais com dispensa de licitação, itens com alíquota nacional uniforme e fornecedores do Simples Nacional ou MEI (art. 472, parágrafo único)."></label>
                         </div>
-                        <p class="lmo-nota">CBS: 11,3% é a referência calculada pelo TCU para 2027 (cálculo aprovado em 28/10/2026; o Senado deve fixá-la até 15/12/2026). IBS: a referência ainda não foi fixada; 18,7% é a estimativa da Secretaria Extraordinária da Reforma Tributária (Ministério da Fazenda) adotada pelo Comitê Gestor do IBS (Resolução CGIBS nº 14/2026, que usa CBS de 9,21% e IBS de 18,7%). Atualize os dois campos quando as alíquotas forem publicadas.</p>
+                        <p class="lmo-nota">CBS: 10,5% é a alíquota de referência de 2027 fixada pelo Senado (Resolução nº 61/2026; em 2027 a CBS cobrada é a referência menos 0,1 ponto, 10,4%). IBS: a referência ainda não foi fixada; 18,7% é a estimativa da Secretaria Extraordinária da Reforma Tributária (Ministério da Fazenda) adotada pelo Comitê Gestor do IBS (Resolução CGIBS nº 14/2026, que usa CBS de 9,21% e IBS de 18,7%). Atualize o IBS quando a referência for publicada.</p>
                         <div class="lmo-tabela" style="margin-top: 10px" role="table" aria-label="Período de transição">
                           <div class="lmo-lin lmo-trans lmo-cab" role="row"><span>Ano</span><span>PIS e COFINS</span><span>CBS</span><span>IBS</span><span>ISS</span><span>Tributos no preço</span><span>Preço por empregado</span><span>Valor mensal</span></div>
                           <sc-for list="{{ c.P.moTransicao }}" as="t" hint-placeholder-count="8">
@@ -4954,12 +4954,12 @@
                 <label class="lmo-campo"><span>Ano analisado</span><select sc-camel-on-change="{{ onRqAno }}"><sc-for list="{{ rqAnos }}" as="o" hint-placeholder-count="8"><option value="{{ o.id }}" selected="{{ o.sel }}">{{ o.nome }}</option></sc-for></select></label>
                 <label class="lmo-campo"><span>Alíquota de referência da CBS (%)</span><input type="text" inputmode="decimal" value="{{ rqRfCbs }}" sc-camel-on-input="{{ onRqRfCbs }}"></label>
                 <label class="lmo-campo"><span>Alíquota de referência do IBS (%, estimativa)</span><input type="text" inputmode="decimal" value="{{ rqRfIbs }}" sc-camel-on-input="{{ onRqRfIbs }}"></label>
-                <label class="lmo-campo"><span>Redutor das compras governamentais (%)</span><input type="text" inputmode="decimal" value="{{ rqRfRedutor }}" sc-camel-on-input="{{ onRqRfRedutor }}" placeholder="Ainda não fixado"></label>
+                <label class="lmo-campo"><span>Redutor das compras governamentais (%)</span><input type="text" inputmode="decimal" value="{{ rqRfRedutor }}" sc-camel-on-input="{{ onRqRfRedutor }}" placeholder="39,7 (2027)"></label>
               </div>
               <div class="rt-vinc"><span>{{ rqRtTxt }}</span><button type="button" class="lve-voltar" sc-camel-on-click="{{ rqRtEscolher }}">Escolher na base oficial</button><sc-if value="{{ rqRtTem }}" hint-placeholder-val="{{ false }}"><button type="button" class="lve-voltar" sc-camel-on-click="{{ rqRtTirar }}">Tirar a redução</button></sc-if></div>
-              <p class="lmo-nota">Redutor das compras governamentais (LC 214/2025, art. 472): reduz por igual a CBS e o IBS nas compras de órgãos e entidades de direito público, de 2027 em diante. Ainda não foi fixado; deixe em branco até a publicação. Não vale para empresas estatais, compras presenciais com dispensa de licitação, itens com alíquota nacional uniforme e fornecedores do Simples Nacional ou MEI (art. 472, parágrafo único).</p>
+              <p class="lmo-nota">Redutor das compras governamentais (LC 214/2025, art. 472): reduz a CBS nas compras da administração direta, das autarquias e das fundações públicas, de 2027 em diante. Para 2027 é de 39,7% (Resolução do Senado Federal nº 61/2026) e incide só sobre a CBS; o redutor do IBS ainda não foi fixado. Não vale para empresas estatais, compras presenciais com dispensa de licitação, itens com alíquota nacional uniforme e fornecedores do Simples Nacional ou MEI (art. 472, parágrafo único).</p>
               <sc-if value="{{ rqLeiAviso }}" hint-placeholder-val="{{ false }}"><p class="lve-aviso" role="note" style="margin-top: 8px">{{ rqLeiAviso }}</p></sc-if>
-              <p class="lmo-nota">CBS: 11,3% é a referência calculada pelo TCU para 2027 (aprovada em 28/10/2026; o Senado deve fixá-la até 15/12/2026). IBS: a referência ainda não foi fixada; 18,7% é a estimativa da Secretaria Extraordinária da Reforma Tributária (Ministério da Fazenda) adotada pelo Comitê Gestor do IBS (Resolução CGIBS nº 14/2026, que usa CBS de 9,21% e IBS de 18,7%). Atualize os dois campos quando as alíquotas forem publicadas.</p>
+              <p class="lmo-nota">CBS: 10,5% é a alíquota de referência de 2027 fixada pelo Senado (Resolução nº 61/2026; em 2027 a CBS cobrada é a referência menos 0,1 ponto, 10,4%). IBS: a referência ainda não foi fixada; 18,7% é a estimativa da Secretaria Extraordinária da Reforma Tributária (Ministério da Fazenda) adotada pelo Comitê Gestor do IBS (Resolução CGIBS nº 14/2026, que usa CBS de 9,21% e IBS de 18,7%). Atualize o IBS quando a referência for publicada.</p>
               <sc-if value="{{ rqAnoEdit }}" hint-placeholder-val="{{ false }}">
                 <div class="lmo-campos" style="margin-top: 8px">
                   <label class="lmo-campo"><span>CBS no ano analisado (%)</span><input type="text" inputmode="decimal" value="{{ rqAnoCbs }}" sc-camel-on-input="{{ onRqAnoCbs }}" placeholder="{{ rqAnoPh.cbs }}"></label>
@@ -5045,9 +5045,9 @@
                 <label class="lmo-campo"><span>Valor da contratação (R$)</span><input type="text" inputmode="decimal" value="{{ rtValor }}" sc-camel-on-input="{{ onRtValor }}" placeholder="0,00"></label>
                 <label class="lmo-campo"><span>Alíquota de referência da CBS (%)</span><input type="text" inputmode="decimal" value="{{ rtCbs }}" sc-camel-on-input="{{ onRtCbs }}"></label>
                 <label class="lmo-campo"><span>Alíquota de referência do IBS (%, estimativa)</span><input type="text" inputmode="decimal" value="{{ rtIbs }}" sc-camel-on-input="{{ onRtIbs }}"></label>
-                <label class="lmo-campo"><span>Redutor das compras governamentais (%)</span><input type="text" inputmode="decimal" value="{{ rtRedutorCampo }}" sc-camel-on-input="{{ onRtRedutor }}" placeholder="Ainda não fixado"></label>
+                <label class="lmo-campo"><span>Redutor das compras governamentais (%)</span><input type="text" inputmode="decimal" value="{{ rtRedutorCampo }}" sc-camel-on-input="{{ onRtRedutor }}" placeholder="39,7 (2027)"></label>
               </div>
-              <p class="lmo-nota">A base oficial só traz as alíquotas de 2026 (ano de teste: CBS 0,9% e IBS 0,1%). Para 2027 em diante, use 11,3% de CBS (referência calculada pelo TCU em 28/10/2026) e 18,7% de IBS (estimativa da Secretaria Extraordinária da Reforma Tributária adotada na Resolução CGIBS nº 14/2026) até a publicação oficial. A transição segue a LC 214/2025: em 2027 e 2028, IBS de 0,1%; de 2029 a 2032, IBS crescendo 10% ao ano enquanto o ICMS e o ISS diminuem.</p>
+              <p class="lmo-nota">A base oficial só traz as alíquotas de 2026 (ano de teste: CBS 0,9% e IBS 0,1%). Para 2027 em diante, use 10,5% de CBS (referência de 2027 fixada pela Resolução do Senado Federal nº 61/2026) e 18,7% de IBS (estimativa da Secretaria Extraordinária da Reforma Tributária adotada na Resolução CGIBS nº 14/2026) até a publicação oficial do IBS. A transição segue a LC 214/2025: em 2027 e 2028, IBS de 0,1%; de 2029 a 2032, IBS crescendo 10% ao ano enquanto o ICMS e o ISS diminuem.</p>
               <sc-if value="{{ rtPresencial }}" hint-placeholder-val="{{ false }}"><p class="lve-aviso" role="note">Compra presencial com dispensa de licitação: não se aplica a destinação ao ente comprador (LC 214/2025, art. 473, § 2º) nem o redutor das compras governamentais (art. 472, parágrafo único, I). A CBS fica com a União e o IBS com o estado e o município, pelas regras gerais.</p></sc-if>
               <sc-if value="{{ rtTemLinhas }}" hint-placeholder-val="{{ false }}">
                 <div class="rt-tab-wrap" role="table" aria-label="Destino da CBS e do IBS por ano">
@@ -8237,7 +8237,7 @@ const MO_PADRAO = {
   m3_fgts_api: "", m3_multa_api: "", m3_inc_apt: "", m3_multa_apt: "",
   inf_api: "", inf_fgts_api: "", inf_multa_api: "", inf_apt: "", inf_inc_apt: "", inf_multa_apt: "",
   gt_tipo: "", gt_multa: "4", rp_db_ant: "", rp_pedido: "", rp_prorrog: "", rp_fim: "", rp_inicio: "", rp_contrato: "", rp_orgao: "", rp_empresa: "",
-  regime: "", rbt12: "", reforma: "", rf_ano: "", rf_cbs: "11,3", rf_ibs: "18,7",
+  regime: "", rbt12: "", reforma: "", rf_ano: "", rf_cbs: "10,5", rf_ibs: "18,7", rf_redutor: "39,7",
   rj_ativo: "", rj_indice: "ipca", rj_orcamento: "", rj_ref: "", rj_contagem: "base", rj_unif: "sim", rj_materiais: "sim", rj_equip: "sim", rj_outros5: "sim"
 };
 // Dimensionamento da equipe pelos cadernos técnicos (IN SEGES/MP nº 5/2017)
@@ -8594,19 +8594,19 @@ function moSimples(rbt12) {
 const MO_ISS_TRANSICAO = { 2029: 0.9, 2030: 0.8, 2031: 0.7, 2032: 0.6 };
 // Redução oficial da classificação tributária (cClassTrib) escolhida na aba "Reforma tributária" da Calculadora:
 // d.rf_cclass, d.rf_red_cbs e d.rf_red_ibs (em %). Vale de 2027 em diante (2026 é teste, compensável), sobre a CBS e o IBS do ano.
-// Também o redutor das compras governamentais (LC 214/2025, art. 472; d.rf_redutor, em %), que reduz de modo uniforme a CBS e o IBS
+// Também o redutor das compras governamentais (LC 214/2025, art. 472; d.rf_redutor, em %): 39,7% sobre a CBS em 2027 (Resolução SF 61/2026)
 // nas aquisições por pessoa jurídica de direito público interno de 2027 em diante; não vale para estatais (Lei 13.303/2016).
 function moReducao(tr, d) {
   const lim = (k) => Math.min(100, Math.max(0, moNum(d && d[k]) || 0)) / 100, cl = !!(d && d.rf_cclass);
   const rc = cl ? lim("rf_red_cbs") : 0, ri = cl ? lim("rf_red_ibs") : 0, rd = d && d.lei === "13303" ? 0 : lim("rf_redutor");
   if (!tr || tr.antigos || !(rc || ri || rd)) return tr;
-  return { ...tr, cbs: tr.cbs * (1 - rc) * (1 - rd), ibs: tr.ibs * (1 - ri) * (1 - rd), redCbs: rc, redIbs: ri, redutor: rd };
+  return { ...tr, cbs: tr.cbs * (1 - rc) * (1 - rd), ibs: tr.ibs * (1 - ri), redCbs: rc, redIbs: ri, redutor: rd };  // redutor do art. 472: só sobre a CBS (Resolução SF 61/2026; o do IBS ainda não foi fixado)
 }
 function rtRedPct(v) { return (Number(v) || 0).toLocaleString("pt-BR", { maximumFractionDigits: 2 }) + "%"; }
 // frase para a memória de cálculo e as notas técnicas (vazia sem classificação escolhida)
 function rtRedTexto(d) {
   const rd = d && d.lei !== "13303" ? moNum(d.rf_redutor) || 0 : 0;
-  const red = rd > 0 ? " Redutor das compras governamentais de " + rtRedPct(rd) + " sobre a CBS e o IBS, de 2027 em diante (LC 214/2025, art. 472)." : "";
+  const red = rd > 0 ? " Redutor das compras governamentais de " + rtRedPct(rd) + " sobre a CBS, de 2027 em diante (LC 214/2025, art. 472; Resolução do Senado Federal nº 61/2026, para 2027)." : "";
   if (!d || !d.rf_cclass) return red;
   return red + " Classificação tributária (cClassTrib) " + d.rf_cclass + (d.rf_cclass_d ? " – " + d.rf_cclass_d : "") + ": redução de " + rtRedPct(moNum(d.rf_red_cbs)) + " da CBS e de "
     + rtRedPct(moNum(d.rf_red_ibs)) + " do IBS" + (d.rf_cclass_fund ? " (" + d.rf_cclass_fund + ")" : "") + ", conforme a base oficial da calculadora de tributos da Receita Federal" + (d.rf_cclass_ver ? ", versão " + d.rf_cclass_ver : "") + ".";
@@ -9875,7 +9875,7 @@ function ctSituacao(c, evs) {
 }
 const rqR2 = (x) => Math.round((x + (x >= 0 ? 1e-9 : -1e-9)) * 100) / 100; // arredondamento comercial, também para valores negativos
 const RQ_PADRAO = { lei: "14133", contrato: "", contratada: "", objeto: "", valor: "", proposta: "", meses: "", regime: "", rbt12: "", pis: "", cofins: "", iss: "",
-  rf_cbs: "11,3", rf_ibs: "18,7", ins: "", ins_red: "", ano: "2027", origem: "",
+  rf_cbs: "10,5", rf_ibs: "18,7", rf_redutor: "39,7", ins: "", ins_red: "", ano: "2027", origem: "",
   tipo: "trib", fs_fato: "", fs_data: "", fs_reaj: "", fs_bdi: "", fs_itens: [],
   fs_posterior: "", fs_imprev: "", fs_matriz: "", fs_nexo: "", fs_culpa: "", fs_relevante: "" };
 // Reequilíbrio por fato superveniente (Lei 14.133/2021, art. 124, II, d): requisitos e impacto item a item, descontado o reajuste
@@ -10432,7 +10432,7 @@ function rtDestinos(base, V, cbsRef, ibsRef, redC, redI, ente, redutor) {
     let cbs = t.cbs, ibs = t.ibs;
     if (ano === 2026) { cbs = ref26.cbs / 100; ibs = (ref26.ibsuf + ref26.ibsmun) / 100; }
     const fr = ano >= 2027 ? 1 - (redutor || 0) / 100 : 1;   // redutor das compras governamentais (art. 472), de 2027 em diante
-    cbs *= fr; ibs *= fr;
+    cbs *= fr;   // só a CBS: o redutor do IBS ainda não foi fixado (Resolução SF 61/2026 trata da CBS)
     const vC = V * cbs * (1 - redC / 100), vI = V * ibs * (1 - redI / 100);
     const tb = ((base.compraGov || {}).transferenciaCbs || {})[String(ano)], p = (tb != null && isFinite(Number(tb)) ? Number(tb) : (RT_TRANSF_CBS[ano] || 0)) / 100;
     let uniao = vC, estado = vI, mun = 0;
@@ -10511,7 +10511,7 @@ class Component extends DCLogic {
     cmp: { cols: [], info: {}, ok: "", erro: "" },
     pca: { lista: [], carregado: false, ano: new Date().getFullYear(), form: null, colar: null, setor: "", msg: "", erro: "", excluir: "", todos: false },
     ct: { lista: [], eventos: {}, carregado: false, carregando: false, atual: "", form: null, ev: null, erro: "", ok: "", excluir: "" },
-    rt: { redutor: "", presencial: false, destino: "", volta: "", tipo: "servico", q: "", sel: null, cl: "", ente: "municipio", valor: "10.000,00", cbs: "11,3", ibs: "18,7", base: null, ncmOk: false, carregando: false, erro: "" },
+    rt: { redutor: "39,7", presencial: false, destino: "", volta: "", tipo: "servico", q: "", sel: null, cl: "", ente: "municipio", valor: "10.000,00", cbs: "10,5", ibs: "18,7", base: null, ncmOk: false, carregando: false, erro: "" },
     rq: { d: (() => { try { return { ...RQ_PADRAO, ...(JSON.parse(localStorage.getItem("lv-rq") || "{}") || {}) }; } catch (e) { return { ...RQ_PADRAO }; } })(), erro: "", baixando: false },
     mo: { modo: "planejamento", d: (() => { try { return { ...MO_PADRAO, ...(JSON.parse(localStorage.getItem("lv-mo-planejamento") || "{}") || {}) }; } catch (e) { return { ...MO_PADRAO }; } })(), enviando: false, agente: false, erro: "", ok: "", obs: [] },
     indices: null, indicesErro: false, mpAberto: "", mpAno: 0, mpMes: 0, mpVista: "dias",
@@ -12923,7 +12923,7 @@ class Component extends DCLogic {
     const pct = (x) => (Math.round(x * 10000) / 100).toLocaleString("pt-BR", { maximumFractionDigits: 2 });
     const antes = !r.tr || r.tr.antigos;
     const d = { ...this.state.rq.d, valor: (r.mensal > 0 ? r.mensal : r.total).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
-      regime: md.regime || this.state.rq.d.regime, rbt12: md.rbt12 || "", rf_cbs: md.rf_cbs || "11,3", rf_ibs: md.rf_ibs || "18,7",
+      regime: md.regime || this.state.rq.d.regime, rbt12: md.rbt12 || "", rf_cbs: md.rf_cbs || "10,5", rf_ibs: md.rf_ibs || "18,7",
       objeto: md.categoria ? "Serviços com dedicação exclusiva de mão de obra · " + md.categoria : this.state.rq.d.objeto,
       origem: "Planilha " + (this.state.mo.modo === "repactuacao" ? "2 (repactuação)" : this.state.mo.modo === "proposta" ? "3 (proposta)" : "1 (planejamento)") + " da Calculadora" };
     if (antes) Object.assign(d, { pis: pct(r.aPis), cofins: pct(r.aCof), iss: pct(r.aIss) });
@@ -13580,7 +13580,7 @@ class Component extends DCLogic {
       rtLinhas: linhas.map((l) => ({ ano: String(l.ano) + (l.ano === 2026 ? "*" : ""), cbs: pc2(l.cbs), ibs: pc2(l.ibs), total: brlSimples(l.total),
         uniao: brlSimples(l.uniao), estado: brlSimples(l.estado), mun: brlSimples(l.mun),
         dU: l.ano >= 2027 && rt.ente === "uniao", dE: l.ano >= 2027 && rt.ente === "estado", dM: l.ano >= 2027 && rt.ente === "municipio" })),
-      rtRedutor: b && b.compraGov.redutor ? "Redutor das compras governamentais na base oficial: " + pct(b.compraGov.redutor) + "." : "O redutor das compras governamentais (LC 214/2025, art. 472, calculado pelo art. 370) ainda não foi fixado: está em 0% na base oficial. Quando for publicado, digite-o no campo acima. Ele não vale para compras presenciais com dispensa de licitação, itens com alíquota nacional uniforme e fornecedores do Simples Nacional ou MEI (art. 472, parágrafo único).",
+      rtRedutor: b && b.compraGov.redutor ? "Redutor das compras governamentais na base oficial: " + pct(b.compraGov.redutor) + "." : "O redutor das compras governamentais (LC 214/2025, art. 472) de 2027 é de 39,7% sobre a CBS (Resolução do Senado Federal nº 61/2026); a base oficial ainda traz 0%, por isso o campo acima já vem com 39,7%. O redutor do IBS ainda não foi fixado. Ele não vale para compras presenciais com dispensa de licitação, itens com alíquota nacional uniforme e fornecedores do Simples Nacional ou MEI (art. 472, parágrafo único).",
       rtVersao: b ? "Fonte: " + b.fonte + ", versão " + b.versao + " de " + dataBR(b.versaoData) + ", registros vigentes em " + dataBR(b.vigenteEm) + "." : ""
     };
   }
