@@ -38,10 +38,15 @@ TCERJ_PAGINA = "https://www.tcerj.tc.br/cadastro-publicacoes/public/jurisprudenc
 TJRJ_LISTA = "https://www.tjrj.jus.br/documents/d/portal-conhecimento/inconstitucionalidades-2026"
 
 
-def firecrawl(url, paginas=None):
-    """Lê uma página pelo Firecrawl (acesso do Brasil). Devolve (markdown, erro)."""
+def firecrawl(url, paginas=None, espera=0, acoes=None):
+    """Lê uma página pelo Firecrawl (acesso do Brasil). Devolve (markdown, erro). espera: ms para a página carregar os dados;
+    acoes: ações do navegador antes da leitura (ex.: escolher 50 itens por página)."""
     corpo = {"url": url, "formats": ["markdown"], "onlyMainContent": True, "maxAge": 0,
              "location": {"country": "BR", "languages": ["pt-BR"]}, "timeout": 120000}
+    if espera:
+        corpo["waitFor"] = espera
+    if acoes:
+        corpo["actions"] = acoes
     if url.lower().endswith(".pdf") or "/documents/" in url:
         corpo["parsers"] = [{"type": "pdf", **({"maxPages": paginas} if paginas else {})}]
     req = urllib.request.Request("https://api.firecrawl.dev/v2/scrape", data=json.dumps(corpo).encode(),
@@ -122,8 +127,19 @@ def main():
         f"{tcmjuris}/informativos/lista",
         f"{tcmjuris}/sumulas/lista",
     ], lidas)
-    if fc:  # Jurisprudência Selecionada do TCE-RJ: os 10 registros mais recentes, com data, tipo e assunto
-        anexar(dest, TCERJ_PAGINA, *firecrawl(TCERJ_PAGINA))
+    if fc:  # Jurisprudência Selecionada do TCE-RJ: os 50 registros mais recentes (ou 10, se a troca falhar), com data, tipo e assunto
+        # a tabela do TCE-RJ é montada depois do carregamento: espera os dados e tenta de novo se vier vazia
+        # 50 registros por página (o padrão é 10): escolhe 50 no seletor "Itens por página" e espera recarregar
+        cinquenta = [{"type": "wait", "milliseconds": 8000},
+                     {"type": "executeJavascript", "script": "var s=document.querySelector('app-jurisprudencia-selecionada select')"
+                      "||document.querySelector('select');if(s){s.value='50';s.dispatchEvent(new Event('change',{bubbles:true}));}"},
+                     {"type": "wait", "milliseconds": 8000}]
+        md, erro = firecrawl(TCERJ_PAGINA, acoes=cinquenta)
+        if erro or "Nenhum registro" in md or not re.search(r"\d{2}/\d{2}/20\d{2}", md):
+            md, erro = firecrawl(TCERJ_PAGINA, espera=8000)
+        if not erro and ("Nenhum registro" in md or not re.search(r"\d{2}/\d{2}/20\d{2}", md)):
+            md, erro = firecrawl(TCERJ_PAGINA, espera=20000)
+        anexar(dest, TCERJ_PAGINA, md, erro)
     ids = sorted({int(x) for x in re.findall(r"radio-(\d+)", texto(dest, achar(ind, "EnunciadosPorClassificacao")))})
     novos = [i for i in ids if i > ult_enunciado][:40]
     if novos:
