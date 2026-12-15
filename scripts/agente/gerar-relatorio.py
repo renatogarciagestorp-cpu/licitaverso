@@ -479,7 +479,39 @@ def caixa(doc, rotulo_txt, texto, borda, fundo):
     paragrafo(doc, "", recuo1=0, entre=1.0, depois=4)
 
 
+_NOMES_TRILHAS = None
+
+def nomes_legiveis(analise):
+    """Troca, nos textos do parecer, os códigos internos das trilhas automáticas ("t-autenticacao", "t-sede") pelo nome do indício.
+    Campos de controle (ids, item, execução) ficam como estão."""
+    global _NOMES_TRILHAS
+    if _NOMES_TRILHAS is None:
+        p = RAIZ / "agente" / "tipologias" / "lei-14133.json"
+        _NOMES_TRILHAS = {t["id"]: t["nome"] for t in json.loads(p.read_text(encoding="utf-8"))["trilhas"]} if p.exists() else {}
+    if not _NOMES_TRILHAS:
+        return analise
+    padrao = re.compile(r"(?<![\w-])(?:(?:o|a|do|da|no|na) (?:indício|trilha|tipologia) )?\[?(" + "|".join(map(re.escape, sorted(_NOMES_TRILHAS, key=len, reverse=True)))
+                        + r")\]?(?![\w-])", re.I)
+    def troca(m):
+        artigo = m.group(0)[:m.start(1) - m.start(0)].strip(" [")
+        nome = "“" + _NOMES_TRILHAS[m.group(1).lower()] + "”"
+        return (artigo + " " + nome) if artigo else nome
+    def limpa(v, chave=None):
+        if chave in ("id", "item", "_execucao", "trilhas_avaliadas", "fundamento", "jurisprudencia_ids", "referencias_ids"):
+            return v
+        if isinstance(v, str):
+            return padrao.sub(troca, v)
+        if isinstance(v, list):
+            return [limpa(x) for x in v]
+        if isinstance(v, dict):
+            return {k: limpa(x, k) for k, x in v.items()}
+        return v
+    return limpa(analise)
+
+
 def gerar(analise, saida, paginas=None):
+    bruto = json.dumps(analise, ensure_ascii=False, sort_keys=True).encode()  # código verificador: sobre a análise como gravada
+    analise = nomes_legiveis(analise)
     if analise.get("itens_roteiro"):  # itens efetivamente usados na análise (roteiro do regime + módulos), com o fundamento do regime
         roteiro = {"versao": analise.get("roteiro_versao", ""), "itens": analise["itens_roteiro"], "documentos": analise.get("documentos_nomes", {})}
     else:
@@ -501,7 +533,8 @@ def gerar(analise, saida, paginas=None):
         iid = f"outro-{k}"
         itens[iid] = {"id": iid, "doc": doc_padrao, "titulo": o["titulo"], "verificar": o.get("porque", ""), "fundamento": o.get("fundamento") or [],
                       "gravidade": o.get("gravidade", "baixa"), "risco": o.get("risco", ""), "dica": o.get("correcao", ""), "temas": []}
-        resultados.append({"item": iid, "resultado": "apontamento", "local": o.get("local"), "trecho": o.get("trecho"),
+        resultados.append({"item": iid, "resultado": "nao_verificavel" if o.get("nao_verificavel") else "apontamento",
+                           "local": o.get("local"), "trecho": o.get("trecho"),
                            "constatacao": o["constatacao"], "porque": o.get("porque"), "risco": o.get("risco"), "correcao": o.get("correcao"),
                            "jurisprudencia_ids": []})
     data = ler_data(analise.get("data", ""))
@@ -517,7 +550,6 @@ def gerar(analise, saida, paginas=None):
         situacao, cor_sit = "Há ajustes recomendados, sem falha grave identificada.", (C["media"], C["media_f"])
     else:
         situacao, cor_sit = "Nenhuma não conformidade identificada nos itens verificados.", (C["ok"], C["ok_f"])
-    bruto = json.dumps(analise, ensure_ascii=False, sort_keys=True).encode()
     verificador = hashlib.sha256(bruto).hexdigest()[:10].upper()
     numero = analise.get("numero_parecer") or f"{verificador[:4]}/{data.year}"
 
@@ -902,8 +934,15 @@ def secao_precos(doc, pr, num=4):
         resumo += (f"Nos {tt['itens']} itens com preço de mercado válido, o valor orçado ou contratado soma {_brl(tt['valor_orcado'])}, contra "
                    f"{_brl(tt['valor_mercado'])} pelos preços de mercado — diferença de {_brl_s(tt['diferenca'])}"
                    + (f" ({_pct(tt['desvio'])})" if tt.get("desvio") is not None else "") + ". ")
-    resumo += (f"Há indício de sobrepreço em {len(ind)} item(ns), com excesso de {_brl(pr.get('excesso_total', 0))} em relação ao preço de mercado."
-               if ind else "Não foi identificado indício de sobrepreço nos itens com amostra suficiente.")
+    suficientes = [r for r in itens if r.get("situacao") not in ("amostra_insuficiente", "amostra_heterogenea")
+                   and r.get("referencia", r.get("mediana")) is not None]
+    if ind:
+        resumo += f"Há indício de sobrepreço em {len(ind)} item(ns), com excesso de {_brl(pr.get('excesso_total', 0))} em relação ao preço de mercado."
+    elif suficientes:
+        resumo += f"Não foi identificado indício de sobrepreço nos {len(suficientes)} item(ns) com amostra suficiente."
+    else:
+        resumo += ("Nenhum item teve amostra suficiente e homogênea de preços comparáveis; por isso, não é possível concluir sobre a "
+                   "existência ou não de sobrepreço a partir dos preços de mercado.")
     paragrafo(doc, resumo, depois=6)
 
     # Tabela 1 — diferença entre o valor orçado/contratado e o de mercado
