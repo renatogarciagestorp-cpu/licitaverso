@@ -45,6 +45,20 @@ confere("abreviação 'art.' não encerra o período", t and t.endswith("na data
 # gravidade coerente com a regra 14
 confere("fora do rol na habilitação → alta", an.gravidade_coerente({"constatacao": "Exige certidão de IPTU, fora do rol do art. 68.", "gravidade": "baixa"}, "media") == "alta")
 confere("sem restrição mantém a gravidade", an.gravidade_coerente({"constatacao": "Não há restrição à competição; ajuste redacional.", "gravidade": "baixa"}, "media") == "baixa")
+# exigência baseada em regulamento local citado no documento: mantém a gravidade e acrescenta a ressalva
+loc = {"titulo": "Vedação por vínculo funcional anterior", "constatacao": "O item 8.10 veda a participação de ex-servidores, restringindo a competição.",
+       "trecho": "8.10. É vedada a participação de ex-servidores, conforme o art. 2º do Decreto Municipal nº 921/2022.", "porque": "Não há base na lei geral.", "gravidade": "media"}
+confere("regulamento local identificado", an.regulamento_local(loc) is not None)
+confere("regulamento local: gravidade mantida", an.gravidade_coerente(loc, "media") == "media")
+DOC_LOC = DOC + " 8.10. É vedada a participação de ex-servidores, conforme o art. 2º do Decreto Municipal nº 921/2022."
+saida, avisos = an.validar_outros([dict(loc)], DOC_LOC)
+confere("regulamento local: nota acrescentada e aviso", saida[0]["gravidade"] == "media" and "regulamento local" in saida[0]["porque"]
+        and any("regulamento local" in a for a in avisos), (saida, avisos))
+sem_loc = {k: v for k, v in loc.items() if k != "trecho"}
+confere("sem regulamento local: elevada para alta", an.gravidade_coerente(sem_loc, "media") == "alta")
+confere("decreto federal não conta como local", an.regulamento_local({"constatacao": "conforme o Decreto Federal nº 10.024/2019"}) is None)
+r, av = an.validar({"resultados": [dict(loc, item="ed-19", resultado="parcial")]}, [{"id": "ed-19", "gravidade": "alta", "temas": []}], DOC_LOC)
+confere("validar: item com regulamento local mantém gravidade", r[0]["gravidade"] == "media" and any("mantida" in a for a in av), (r, av))
 # documento ausente (regra 24)
 confere("documento não enviado → não verificável", an.documento_ausente({"titulo": "Pesquisa de preços", "constatacao": "A pesquisa não foi enviada para análise."}))
 confere("anexo não divulgado continua apontamento", not an.documento_ausente({"titulo": "Anexo não divulgado", "constatacao": "O edital não divulga a planilha."}))
@@ -56,6 +70,7 @@ roteiro = an.carregar_roteiro("lei-14133")
 base = [i["id"] for i in an.montar_itens(roteiro, "edital", "lei-14133", [])[0]]
 confere("edital sem texto: sem tr-*", not any(x.startswith("tr-") for x in base))
 confere("novo item de habilitação ed-19 no edital", "ed-19" in base)
+confere("itens ed-20 e ed-21 no edital", "ed-20" in base and "ed-21" in base)
 arq = sys.argv[1] if len(sys.argv) > 1 else None
 if arq:
     txt = pathlib.Path(arq).read_text(encoding="utf-8", errors="replace")
@@ -64,6 +79,9 @@ if arq:
     confere("TR anexado → itens tr-*", sum(x.startswith("tr-") for x in ids) >= 10)
     confere("TR anexado → itens cx-01 a cx-04", all(f"cx-0{k}" in ids for k in range(1, 5)))
     confere("sem duplicidade", len(ids) == len(set(ids)))
+    confere("itens novos (tr-14, tr-15, ed-20, ed-21, cx-07)", all(x in ids for x in ("tr-14", "tr-15", "ed-20", "ed-21", "cx-07")))
+    achadas = {t["id"] for t in an.rodar_trilhas(txt)}
+    print(f"     trilhas: {sorted(achadas)}")
 mencao = "EDITAL\nO objeto está descrito no Termo de Referência.\ntermo de referência.\n"
 confere("simples menção ao TR não conta", an.anexos_embutidos(mencao) == {})
 print("falhas:", falhas)

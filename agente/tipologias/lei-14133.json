@@ -1,6 +1,6 @@
 {
  "_sobre": "Trilhas automáticas (inspiradas nas tipologias do ALICE/CGU-TCU): padrões de texto que indicam possível irregularidade. O sistema procura no documento (sem acentos, minúsculo) e entrega os trechos ao modelo, que CONFIRMA ou DESCARTA cada indício no contexto. 'limite' compara o número capturado no grupo 'n'.",
- "versao": "2026-10-29",
+ "versao": "2026-12-15",
  "trilhas": [
   {"id": "t-protesto", "nome": "Certidão negativa de protesto na habilitação", "gravidade": "alta", "item": "ed-07",
    "padroes": ["certidao (negativa )?de protesto"], "fundamento": [{"art": "69", "disp": "caput"}],
@@ -52,6 +52,10 @@
    "fundamento": [{"art": "12", "disp": "IV"}, {"art": "12", "disp": "V"}], "nota": "Formalismo desnecessário; em processo eletrônico, gera barreira e risco de inabilitação indevida."},
   {"id": "t-prazo-amostra", "nome": "Amostra ou prova de conceito exigida de todos os licitantes", "gravidade": "media", "item": null,
    "padroes": ["(todos os|todas as) (licitantes|proponentes)[^.;]{0,60}?amostra"],
-   "fundamento": [{"art": "41", "disp": "II"}], "nota": "A amostra deve ser exigida apenas do provisoriamente vencedor."}
+   "fundamento": [{"art": "41", "disp": "II"}], "nota": "A amostra deve ser exigida apenas do provisoriamente vencedor."},
+  {"id": "t-data-sessao", "nome": "Documentos de habilitação com data até a sessão", "gravidade": "media", "item": "ed-19", "padroes": ["(data|emissao|emitid[oa]s?|datad[oa]s?)[^.;]{0,60}?(anterior ou (igual|equivalente)|(igual|equivalente) ou anterior|ate a data)[^.;]{0,40}?(sessao|certame|abertura|licitacao)"], "fundamento": [{"art": "64", "disp": "I"}], "nota": "Exigir data até a sessão impede a diligência para comprovar condição preexistente (art. 64, I; TCU, Acórdão 1211/2021-Plenário)."},
+  {"id": "t-sancao-antiga", "nome": "Sanções com redação da lei anterior", "gravidade": "baixa", "item": "ed-13", "padroes": ["suspens[ao]s? (temporari[ao] )?(d[oe] )?(direito de licitar|participa\\w* em licitac)", "inidone\\w* pela administracao (publica )?direta ou indireta"], "fundamento": [{"art": "156", "disp": "p4"}, {"art": "156", "disp": "p5"}], "nota": "A Lei 14.133 não tem a suspensão do direito de licitar: impedimento no âmbito do ente (art. 156, § 4º) e inidoneidade em todos os entes (§ 5º)."},
+  {"id": "t-publicacao-contratado", "nome": "Publicação do contrato às custas do contratado", "gravidade": "baixa", "item": "ed-21", "padroes": ["(publicacao|extrato|divulgacao)[^;]{0,300}?(as expensas|as custas|a cargo|por conta|onus)[^.;]{0,15}?(da |do )?(contratad|fornecedor|licitante|beneficiari)"], "fundamento": [{"art": "94", "disp": "caput"}], "nota": "A divulgação no PNCP é dever da Administração (art. 94); o custo da publicação não é do contratado."},
+  {"id": "t-empenho-contrato", "nome": "Nota de empenho no lugar do contrato", "gravidade": "baixa", "item": "ed-20", "padroes": ["formalizad[oa][^.;]{0,120}?(nota de empenho|autorizacao de compra|outro instrumento habil)"], "fundamento": [{"art": "95", "disp": "II"}], "nota": "A substituição do contrato só cabe na dispensa por valor ou na compra com entrega imediata e integral, sem obrigações futuras (art. 95, I e II)."}
  ]
 }

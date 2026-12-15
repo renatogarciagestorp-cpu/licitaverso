@@ -541,7 +541,9 @@ Regras obrigatórias:
     limites; prazo de divulgação abaixo do mínimo legal; orçamento sem pesquisa de preços que permita aferir sua compatibilidade com o mercado. Use "media" para falhas formais ou de instrução com risco moderado e "baixa" para
     imprecisões e boas práticas. Ajuste a gravidade padrão do roteiro sempre que o caso concreto se enquadrar nesta política.
     A gravidade deve ser coerente com a própria constatação: se o texto disser que a exigência está fora do rol legal (habilitação além dos
-    arts. 62 a 70), restringe a competição ou direciona, a gravidade é "alta" (o sistema corrige a contradição). "Orçamento sem pesquisa de
+    arts. 62 a 70), restringe a competição ou direciona, a gravidade é "alta" (o sistema corrige a contradição). Exceção: se a exigência
+    decorrer de decreto ou regulamento LOCAL citado no próprio documento, não a eleve só por isso; mantenha a gravidade que o caso indicar e
+    diga, em "porque", que ela decorre do regulamento local (a tese contra o regulamento é avaliada pelo especialista). "Orçamento sem pesquisa de
     preços" só vale quando a própria pesquisa ou o mapa de preços foram enviados e são insuficientes; se não foram enviados, é a regra 24.
 15. INDÍCIOS DAS TRILHAS AUTOMÁTICAS: o sistema procurou no documento padrões de texto associados a irregularidades (como fazem as trilhas
     do ALICE, da CGU/TCU). Avalie CADA indício no contexto: confirme quando a irregularidade de fato existe (registre-a no item do roteiro
@@ -846,12 +848,43 @@ _HABILITACAO = re.compile(r"habilita|certid|declarac|atestado|document")
 _NEG = r"(?<!nao )(?<!sem )(?<!nao ha )(?<!nenhuma )(?<!inexiste )"
 _RESTRICAO = re.compile(_NEG + r"restring\w* (?:a |o )?(?:competi|carater competitivo)|" + _NEG + r"restricao (?:indevida )?(?:a|da) competi")
 
+# exigência com base em decreto/regulamento LOCAL citado no próprio documento: não eleva sozinho (tese discutível; o especialista decide)
+_REG_LOCAL = re.compile(r"(?:decreto|lei|resolucao|portaria|instrucao normativa)s? (?:complementar )?(?:municipa|estadua|distrita)\w*|"
+                        r"lei organica|regulament\w* (?:local|municipal|estadual|interno)|norma(?:s|tivo)? loca(?:l|is)|\brilc\b")
+
+def regulamento_local(x):
+    """Trecho do regulamento local (decreto municipal/estadual, RILC) em que a exigência apontada se apoia, ou None."""
+    if any(str(f.get("norma", "")).startswith("local-") for f in x.get("fundamento") or [] if isinstance(f, dict)):
+        return "regulamentação local enviada"
+    texto = _mapa_normalizado(" ".join(str(x.get(k) or "") for k in ("titulo", "constatacao", "porque", "trecho")))[0]
+    m = _REG_LOCAL.search(texto)
+    return m.group(0) if m else None
+
+NOTA_REG_LOCAL = (" A exigência decorre de regulamento local citado no próprio documento; a gravidade indicada foi mantida "
+                  "e a tese de ilegalidade deve ser confirmada pelo especialista à luz desse regulamento.")
+
 def gravidade_coerente(x, padrao):
+    """Gravidade coerente com a regra 14. Quando a exigência se apoia em regulamento local citado no documento, não eleva
+    automaticamente para alta: mantém a gravidade dada (ver nota_gravidade_local)."""
     texto = _mapa_normalizado(" ".join(str(x.get(k) or "") for k in ("titulo", "constatacao", "porque")))[0]
     atual = x.get("gravidade") or padrao
     if atual != "alta" and ((_FORA_DO_ROL.search(texto) and _HABILITACAO.search(texto)) or _RESTRICAO.search(texto)):
-        return "alta"
+        return atual if regulamento_local(x) else "alta"
     return atual
+
+
+def nota_gravidade_local(x, padrao):
+    """Se a regra 14 elevaria a gravidade mas a exigência decorre de regulamento local, acrescenta a ressalva em 'porque'
+    (uma vez só) e devolve True."""
+    texto = _mapa_normalizado(" ".join(str(x.get(k) or "") for k in ("titulo", "constatacao", "porque")))[0]
+    atual = x.get("gravidade") or padrao
+    if atual == "alta" or not regulamento_local(x):
+        return False
+    if not ((_FORA_DO_ROL.search(texto) and _HABILITACAO.search(texto)) or _RESTRICAO.search(texto)):
+        return False
+    if NOTA_REG_LOCAL.strip() not in (x.get("porque") or ""):
+        x["porque"] = ((x.get("porque") or "").rstrip() + NOTA_REG_LOCAL).strip()
+    return True
 
 
 # apontamento que é só falta de documento entre os enviados (regra 24) → não verificável, não apontamento
@@ -891,6 +924,8 @@ def validar(dados, itens, texto):
             r["resultado"] = "nao_verificavel"
         if r.get("gravidade") not in (None, "alta", "media", "baixa"): r.pop("gravidade")
         if r["resultado"] in ("parcial", "nao_conforme"):
+            if nota_gravidade_local(r, permitidos[iid]["gravidade"]):
+                avisos.append(f"{iid}: gravidade mantida (exigência baseada em regulamento local; decisão do especialista)")
             g = gravidade_coerente(r, permitidos[iid]["gravidade"])
             if g != (r.get("gravidade") or permitidos[iid]["gravidade"]):
                 avisos.append(f"{iid}: gravidade elevada para alta (constatação de exigência fora do rol, restrição ou sobrepreço — regra 14)")
@@ -943,6 +978,8 @@ def validar_outros(lista, texto):
         if o.get("gravidade") not in ("alta", "media", "baixa"): o["gravidade"] = "baixa"
         if o.get("nao_verificavel"):
             o["gravidade"] = "baixa"
+        elif nota_gravidade_local(o, o["gravidade"]):
+            avisos.append(f"outro apontamento '{o.get('titulo', '')[:40]}': gravidade mantida (regulamento local; decisão do especialista)")
         elif gravidade_coerente(o, o["gravidade"]) != o["gravidade"]:
             avisos.append(f"outro apontamento '{o.get('titulo', '')[:40]}': gravidade elevada para alta (regra 14)")
             o["gravidade"] = "alta"
