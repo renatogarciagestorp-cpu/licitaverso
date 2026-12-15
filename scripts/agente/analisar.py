@@ -554,7 +554,11 @@ Regras obrigatórias:
        de 2029 a 2032, transição gradual do ISS (e do ICMS) para o IBS, com redução progressiva das alíquotas antigas; em 2033, só CBS e
        IBS. Planilha que, em 2026, soma CBS/IBS por cima de PIS/COFINS como custo adicional ao preço merece ajuste; planilha de contrato que
        atravessa 2027 ou 2029 deve prever a revisão dos tributos (reequilíbrio pela alteração legal — art. 134 da Lei 14.133/2021; arts.
-       373 e seguintes da LC 214/2025). Não cobre do documento alíquota "definitiva" de CBS/IBS ainda não fixada.
+       373 e seguintes da LC 214/2025). Para 2027, a Resolução do Senado Federal nº 61/2026 fixou a alíquota de
+       referência da CBS em 10,5% (cobrada a 10,4% em 2027, referência menos 0,1 ponto) e o redutor das compras governamentais
+       (art. 472) em 39,7% sobre a CBS, nas compras da administração direta, autarquias e fundações (não vale para estatais, compra
+       presencial com dispensa, itens com alíquota uniforme nem fornecedor do Simples/MEI). A referência do IBS e o redutor do IBS
+       ainda não foram fixados: não cobre do documento esses valores "definitivos".
     b) Reoneração gradual da folha (Lei 14.973/2024): para as empresas e atividades da desoneração (CPRB, arts. 7º e 8º da Lei
        12.546/2011 — p. ex. construção civil e algumas atividades de serviços), de 2025 a 2027 convivem a CPRB reduzida e a contribuição
        patronal (CPP) sobre a folha: 2025 — CPRB a 80% da alíquota e CPP a 25% dos 20% (5%); 2026 — CPRB a 60% e CPP a 10%; 2027 —
