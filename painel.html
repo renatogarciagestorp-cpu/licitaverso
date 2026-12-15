@@ -135,7 +135,7 @@ async function iniciar() {
 
 const ABAS = [
   ["resumo", "Visão geral"], ["assinantes", "Assinantes"], ["organizacoes", "Equipes"], ["consultorias", "Consultorias"], ["analises", "Análises IA"], ["forum", "Fórum"],
-  ["cursos", "Cursos"], ["mensagens", "Mensagens"], ["assistente", "Assistente"], ["lgpd", "Pedidos LGPD"], ["espera", "Lista de espera"], ["registro", "Registro"]
+  ["mensagens", "Mensagens"], ["assistente", "Assistente"], ["lgpd", "Pedidos LGPD"], ["espera", "Lista de espera"], ["registro", "Registro"]
 ];
 let contagens = {};
 
@@ -415,54 +415,6 @@ const TELAS = {
       const { error } = await sb.from("forum_topicos").insert({ nome, descricao: document.getElementById("tDesc").value.trim(), ordem: topicos.length + 1 });
       if (error) return toast(error.message, true); await registrar("criar_topico", { nome }); toast("Tópico criado."); recarregar();
     };
-  },
-
-  async cursos(el) {
-    const [cursos, acessos, cupons] = await Promise.all([q(sb.from("cursos").select("*").order("ordem")), q(sb.from("curso_acessos").select("curso_id")), q(sb.from("cupons_cursos").select("*"))]);
-    const cupom = (pl) => (cupons.find((x) => x.plano === pl) || {}).codigo || "";
-    const cliques = {}; acessos.forEach((a) => cliques[a.curso_id] = (cliques[a.curso_id] || 0) + 1);
-    const campos = (c) => '<div class="form">' +
-      '<label class="larga">Título<input type="text" name="titulo" value="' + esc(c.titulo) + '"></label>' +
-      '<label class="larga">Ementa<textarea rows="2" name="ementa">' + esc(c.ementa) + "</textarea></label>" +
-      '<label>Instrutor<input type="text" name="instrutor" value="' + esc(c.instrutor || "Renato Garcia") + '"></label>' +
-      '<label>Carga horária<input type="text" name="carga" value="' + esc(c.carga) + '" placeholder="12 h"></label>' +
-      '<label>Nível<select name="nivel">' + ["Iniciante", "Intermediário", "Avançado"].map((n) => "<option" + (n === c.nivel ? " selected" : "") + ">" + n + "</option>").join("") + "</select></label>" +
-      '<label>Preço cheio (R$)<input type="number" step="0.01" min="0" name="valor" value="' + esc(c.valor || 0) + '"></label>' +
-      '<label class="larga">Link de inscrição / acesso<input type="url" name="link" value="' + esc(c.link) + '" placeholder="https://… (vazio = “Em breve”)"></label>' +
-      '<label>Ordem<input type="number" name="ordem" value="' + esc(c.ordem || 0) + '"></label>' +
-      '<label>Visível no site<select name="ativo"><option value="true"' + (c.ativo !== false ? " selected" : "") + '>Sim</option><option value="false"' + (c.ativo === false ? " selected" : "") + ">Não</option></select></label></div>";
-    el.innerHTML = '<h1>Cursos</h1><p class="sub">A vitrine da página Cursos. Sem link, o botão aparece como “Em breve”.</p>' +
-      '<form class="caixa" id="formCupons"><h2>Cupons de assinante (Hotmart)</h2>' +
-      '<p class="fraco">Crie no Hotmart, em cada curso (Cupons → Adicionar), um cupom com o <strong>mesmo código</strong> e o desconto do plano: Básico 10%, Premium 15%, Pro 50%. O site mostra a cada assinante só o código do plano dele e já aplica o cupom ao clicar em “Matricule-se”. Para trocar um código, crie o novo no Hotmart, atualize aqui e depois encerre o antigo.</p>' +
-      '<div class="form"><label>Básico (10%)<input type="text" name="basico" maxlength="40" value="' + esc(cupom("basico")) + '" placeholder="ex.: BASICO10"></label>' +
-      '<label>Premium (15%)<input type="text" name="premium" maxlength="40" value="' + esc(cupom("premium")) + '" placeholder="ex.: PREMIUM15"></label>' +
-      '<label>Pro (50%)<input type="text" name="pro" maxlength="40" value="' + esc(cupom("pro")) + '" placeholder="ex.: PRO50"></label></div>' +
-      '<div class="barra" style="margin-top:12px"><button class="btn verde" type="submit">Salvar cupons</button></div></form>' +
-      cursos.map((c) => '<form class="caixa" data-id="' + c.id + '"><h2>' + esc(c.titulo) + ' <span class="fraco">· ' + (cliques[c.id] || 0) + " acesso(s)</span></h2>" + campos(c) +
-        '<div class="barra" style="margin-top:12px"><button class="btn verde" type="submit">Salvar curso</button><button class="btn perigo" type="button" data-excluir="' + c.id + '">Excluir</button></div></form>').join("") +
-      '<form class="caixa" data-id="novo"><h2>Novo curso</h2>' + campos({ ativo: true, ordem: cursos.length + 1 }) + '<div class="barra" style="margin-top:12px"><button class="btn" type="submit">Adicionar curso</button></div></form>';
-    el.querySelector("#formCupons").onsubmit = async (e) => {
-      e.preventDefault(); e.stopPropagation();
-      const d = Object.fromEntries(new FormData(e.target).entries());
-      const linhas = ["basico", "premium", "pro"].map((pl) => ({ plano: pl, codigo: String(d[pl] || "").trim().toUpperCase().replace(/\s+/g, ""), atualizado_em: new Date().toISOString() }));
-      const { error } = await sb.from("cupons_cursos").upsert(linhas);
-      if (error) return toast(error.message, true);
-      await registrar("editar_cupons_cursos", {}); toast("Cupons salvos."); TELAS.cursos(el);
-    };
-    el.querySelectorAll("form[data-id]").forEach((f) => f.onsubmit = async (e) => {
-      e.preventDefault();
-      const d = Object.fromEntries(new FormData(f).entries());
-      d.valor = Number(d.valor || 0); d.ordem = Number(d.ordem || 0); d.ativo = d.ativo === "true";
-      if (!d.titulo || d.titulo.trim().length < 4) return toast("Informe o título.", true);
-      const r = f.dataset.id === "novo" ? await sb.from("cursos").insert(d) : await sb.from("cursos").update(d).eq("id", Number(f.dataset.id));
-      if (r.error) return toast(r.error.message, true);
-      await registrar(f.dataset.id === "novo" ? "criar_curso" : "editar_curso", { titulo: d.titulo }); toast("Curso salvo."); TELAS.cursos(el);
-    });
-    el.querySelectorAll("[data-excluir]").forEach((b) => b.onclick = async () => {
-      if (!confirm("Excluir este curso da vitrine? Para só esconder, use “Visível no site: Não”.")) return;
-      const { error } = await sb.from("cursos").delete().eq("id", Number(b.dataset.excluir)); if (error) return toast(error.message, true);
-      await registrar("excluir_curso", { id: b.dataset.excluir }); toast("Curso excluído."); TELAS.cursos(el);
-    });
   },
 
   async mensagens(el) {

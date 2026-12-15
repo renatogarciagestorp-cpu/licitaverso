@@ -57,7 +57,7 @@
   }
 
   // ------------------------------------------------------------ busca na base
-  // Cada palavra vale mais quanto mais rara ela é na base (palavras genéricas como "curso" pesam pouco).
+  // Cada palavra vale mais quanto mais rara ela é na base (palavras genéricas como "contrato" pesam pouco).
   var IDF = {};
   function prepararBusca() {
     var df = {}, n = BASE.itens.length;
@@ -123,11 +123,6 @@
   function dinamico(tipo) {
     return sessao().then(function (s) {
       if (!s) return "Entre na sua conta para eu mostrar os dados do seu plano.";
-      if (tipo === "cupom") {
-        return sb.rpc("meu_cupom_curso").then(function (r) {
-          return r && r.data ? "Seu cupom de assinante nos cursos é **" + r.data + "**." : "No momento sua conta não tem cupom de assinante ativo (é preciso um plano Básico, Premium ou Pro em vigor).";
-        });
-      }
       return Promise.all([sb.rpc("meu_plano"), sb.from("assinaturas").select("plano, fim").eq("status", "ativa").gt("fim", new Date().toISOString()).order("fim", { ascending: false }).limit(5)]).then(function (r) {
         var plano = r[0] && r[0].data, lista = (r[1] && r[1].data) || [];
         if (!plano) return "Sua conta está **sem plano ativo** no momento. A Biblioteca Jurídica continua liberada.";
@@ -595,7 +590,7 @@
       "<label>Assunto<select name='assunto'>" + ASSUNTOS.map(function (a) { return "<option" + (a === assunto ? " selected" : "") + ">" + esc(a) + "</option>"; }).join("") + "</select></label>" +
       "<label>Mensagem<textarea name='mensagem' rows='4' required maxlength='4000'></textarea></label>" +
       "<p class='lvq-err' role='alert' hidden></p><button class='lvq-envf' type='submit'>Enviar para a equipe</button>";
-    if (ultima && !/^(escrever|falar|quero falar|nenhum|remarcar|pedir|relatar|informar|denunciar|cupom com problema)/i.test(ultima)) f.mensagem.value = ultima;
+    if (ultima && !/^(escrever|falar|quero falar|nenhum|remarcar|pedir|relatar|informar|denunciar)/i.test(ultima)) f.mensagem.value = ultima;
     sessao().then(function (s) {
       if (!s || !sb) return;
       if (!f.email.value) f.email.value = s.user.email || "";

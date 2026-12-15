@@ -62,7 +62,7 @@ Deno.serve(async (req) => {
       [
         `${primeiro}, ${teste ? "o seu teste grátis" : `o seu plano <strong>${nomePlano(a.plano)}</strong>`} no Licitacon vale até <strong>${dataBR(a.fim)}</strong>.`,
         teste
-          ? "Depois do teste você continua no plano Gratuito, com a Biblioteca Jurídica, a calculadora de reajuste e a leitura do fórum. Para continuar perguntando no fórum, usando as planilhas de mão de obra e com desconto em cursos e consultoria, escolha um plano. Nada é cobrado automaticamente."
+          ? "Depois do teste você continua no plano Gratuito, com a Biblioteca Jurídica, a calculadora de reajuste e a leitura do fórum. Para continuar perguntando no fórum, usando as planilhas de mão de obra e com desconto na consultoria, escolha um plano. Nada é cobrado automaticamente."
           : "Não há renovação automática: para não perder o acesso ao fórum e aos descontos, renove quando quiser. O tempo que ainda resta é somado ao novo período.",
       ],
       { texto: teste ? "Escolher um plano" : "Renovar meu plano", url: `${SITE}index.html?p=planos` },
@@ -95,7 +95,7 @@ Deno.serve(async (req) => {
         `${primeiro}, seu teste grátis vale até <strong>${dataBR(t.fim)}</strong>. Três jeitos de tirar proveito dele:`,
         "<strong>1. Pergunte no fórum</strong> — reajuste, repactuação, adesão a ata, aditivos e mais, com resposta da comunidade e do especialista.",
         "<strong>2. Monte uma planilha de mão de obra</strong> — planilha de custos da IN 05/2017, repactuação ou análise da proposta, com download em Excel e PDF.",
-        "<strong>3. Veja o que um plano libera</strong> — os agentes de IA com desconto, cursos e consultoria; no Pro, 1 consultoria por escrito por mês.",
+        "<strong>3. Veja o que um plano libera</strong> — os agentes de IA e a consultoria com desconto; no Pro, 1 consultoria por escrito por mês.",
       ],
       { texto: "Abrir o fórum", url: `${SITE}index.html?p=forum` },
       "Nada é cobrado quando o teste termina.",

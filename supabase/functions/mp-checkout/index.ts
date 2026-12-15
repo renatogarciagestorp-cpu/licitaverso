@@ -4,6 +4,7 @@
 // POST { acao: "criar", tipo: "plano", plano, ciclo, parcelas, contratante, metodo, retorno }
 // POST { acao: "criar", tipo: "consultoria", modalidade, assunto, descricao, metodo, aceite, termo_versao, anexos, retorno }
 // POST { acao: "criar", tipo: "analise", aceite, termo_versao, metodo, retorno }
+// tipo "curso": recusado (cursos não estão disponíveis no momento)
 //      Etapa 1: Pro com cota no mês (teste: na semana) recebe a análise sem pagamento; demais pagam antes de enviar os documentos.
 // POST { acao: "enviar_analise", id, regime, obras, mao_de_obra, documentos: [{tipo, arquivo, nome_arquivo, paginas}] (1 a 3),
 //        cct: {arquivo, nome_arquivo}, normas: [ids], pncp_link }  — etapa 2: documentos; a análise entra na fila.
@@ -335,6 +336,11 @@ Deno.serve(async (req) => {
     let titulo = "";
     let valor = 0;
     let parcelas = 1;
+
+    // cursos não são vendidos nesta fase (o site oferece só consultoria): recusa com mensagem clara
+    if (corpo.tipo === "curso" || corpo.tipo === "cursos") {
+      return erro("Cursos não estão disponíveis no momento. Para um caso concreto, peça uma consultoria técnica.");
+    }
 
     // ------------------------------------------------------------------ plano
     if (corpo.tipo === "plano") {
