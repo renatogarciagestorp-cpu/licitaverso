@@ -207,14 +207,59 @@ def fundamento_do_regime(it, regime):
     return f
 
 
-def montar_itens(roteiro, doc, regime, objetos, extras=()):
+# Documentos de planejamento anexados ao próprio edital (o TR quase sempre vem como anexo). Reconhecidos por um título isolado na linha
+# ("ANEXO III – TERMO DE REFERÊNCIA") seguido de seções típicas do documento; uma simples menção ao TR no corpo do edital não basta.
+ANEXOS_EMBUTIDOS = {  # tipo: (título, seções típicas — ao menos 3 nas linhas seguintes ao título, janela em linhas)
+    "tr": (r"(?:termo de referencia|projeto basico)",
+           ["definicao do objeto", "fundamentacao da contratacao", "descricao da necessidade", "descricao da solucao", "requisitos da contratacao",
+            "modelo de execucao", "modelo de gestao", "criterios de medicao", "forma e criterios de selecao", "estimativas do valor",
+            "adequacao orcamentaria", "especificacao do produto"], 700),
+    "etp": (r"estudos? tecnicos? preliminar(?:es)?",
+            ["levantamento de mercado", "estimativa das quantidades", "posicionamento conclusivo", "contratacoes correlatas",
+             "justificativa para o parcelamento", "providencias a serem adotadas", "demonstrativo dos resultados pretendidos",
+             "declaracao de viabilidade", "alinhamento entre a contratacao e o planejamento"], 700),
+    "riscos": (r"(?:matriz|mapa) de riscos?",
+               ["probabilidade", "impacto", "alocacao", "acao preventiva", "acao de contingencia", "medidas de tratamento", "risco residual"], 300),
+}
+
+def anexos_embutidos(texto):
+    """Tipos de documento (tr, etp, riscos) anexados ao texto do edital → página aproximada do título (ou None sem marcação de página)."""
+    if not texto:
+        return {}
+    achados = {}
+    linhas = texto.split("\n")
+    pos_pag, pag = [], 1
+    for ln in linhas:
+        pag += ln.count("\f"); pos_pag.append(pag)
+    for tipo, (titulo_re, marcas, janela) in ANEXOS_EMBUTIDOS.items():
+        cab = re.compile(r"^(?:anexo\s+[ivxlc\d]+\s*[-–—:.]?\s*)?" + titulo_re + r"(?:\s*\(.{0,40}\))?\s*[.:]?$")
+        for k, ln in enumerate(linhas):
+            n = re.sub(r"\s+", " ", _mapa_normalizado(ln.replace("\f", " "))[0]).strip()
+            letras = [c for c in ln if c.isalpha()]
+            if len(n) > 80 or not cab.match(n) or not (n.startswith("anexo") or sum(c.isupper() for c in letras) >= 0.8 * len(letras)):
+                continue  # título: linha isolada, em maiúsculas ou iniciada por "Anexo" (não a menção ao TR no meio de um parágrafo)
+            depois = re.sub(r"\s+", " ", _mapa_normalizado("\n".join(linhas[k + 1:k + 1 + janela]))[0])
+            if sum(1 for m in marcas if m in depois) >= 3:
+                achados[tipo] = pos_pag[k] if "\f" in texto else None
+                break
+    return achados
+
+
+def montar_itens(roteiro, doc, regime, objetos, extras=(), texto=None):
     """Itens do roteiro do regime para o(s) documento(s) + itens dos módulos do objeto (obras, mão de obra), com o fundamento do regime.
-    Com mais de um documento, entram também os itens de coerência entre documentos ('cruzado')."""
+    Com mais de um documento, entram também os itens de coerência entre documentos ('cruzado'). No edital, o TR/Projeto Básico, o ETP e a
+    matriz de riscos anexados ao próprio texto (anexos_embutidos) contam como documentos adicionais."""
     itens = itens_aplicaveis(roteiro, doc)
-    for t in dict.fromkeys(extras):
-        itens += [i for i in itens_aplicaveis(roteiro, t) if i["id"] not in {x["id"] for x in itens}]
+    embutidos = [t for t in anexos_embutidos(texto) if t not in extras] if doc == "edital" and texto else []
+    for t in dict.fromkeys(list(extras) + embutidos):  # itens dos anexos embutidos levam menos jurisprudência candidata (prompt menor)
+        itens += [dict(i, _embutido=True) if t not in extras else i for i in itens_aplicaveis(roteiro, t) if i["id"] not in {x["id"] for x in itens}]
     if extras:
         itens += [i for i in roteiro["itens"] if i["doc"] == "cruzado" and i["id"] not in {x["id"] for x in itens}]
+    elif embutidos:  # coerência entre edital, anexos e minutas; os de matriz e de mão de obra só quando pertinentes
+        def pertinente(i):
+            t = _mapa_normalizado(i["titulo"])[0]
+            return (("riscos" in embutidos) or ("matriz" not in t and "risco" not in t)) and ("mao-de-obra" in objetos or "mao de obra" not in t)
+        itens += [dict(i, _embutido=True) for i in roteiro["itens"] if i["doc"] == "cruzado" and pertinente(i) and i["id"] not in {x["id"] for x in itens}]
     ids = {i["id"] for i in itens}
     if "mao-de-obra" in objetos:  # itens de planilha do roteiro do regime valem para qualquer documento
         itens += [i for i in roteiro["itens"] if i["doc"] == "planilha" and i["id"] not in ids]
@@ -436,7 +481,7 @@ def bloco_roteiro(itens):
         for f in it["fundamento"]:
             tl = rel.texto_legal(f) or "[texto não disponível na base]"
             fund.append(f"    - {rel.rotulo(f)}: \"{tl}\"")
-        cands = candidatos(it)
+        cands = candidatos(it, n=3 if it.get("_embutido") else 6)
         js = "\n".join(f"    - [{j['id']}] {j.get('orgao','')} {j.get('numero','')}{' (fonte oficial, fora do acervo)' if j.get('_externo') else ''}: {(j.get('tese') or j.get('titulo') or '')[:400]}" for j in cands) or "    (nenhum)"
         linhas.append(
             f"### {it['id']} — {it['titulo']}\n"
@@ -456,8 +501,12 @@ Regras obrigatórias:
    conforme · parcial (atende em parte) · nao_conforme · nao_aplicavel (o item não se aplica a este caso; diga por quê em constatacao) ·
    nao_verificavel (a informação depende de documento que não foi enviado).
 2. Fundamente-se apenas no texto do documento, nos fatos calculados pelo sistema e no texto legal fornecido. Não invente dispositivos,
-   números de acórdão, datas ou valores. Não cite leis fora do roteiro.
+   números de acórdão, datas ou valores. Não cite leis fora do roteiro. Cite o dispositivo COMPLETO (artigo, parágrafo, inciso e alínea)
+   sempre que a conclusão depender dele (ex.: "art. 156, § 4º", "art. 69, II", e não só "art. 156" ou "art. 69"), no texto e no fundamento.
 3. O campo "trecho" deve ser cópia LITERAL de até ~400 caracteres do documento (o sistema confere), e "local" deve indicar item/cláusula e a página ([página N]).
+   O trecho começa e termina em frase ou período completo (não corte no meio da frase nem da palavra) e CONTÉM a expressão decisiva
+   para a conclusão (a exigência, o prazo, o percentual, a vedação); se precisar omitir parte, use [...]. Trecho cortado ou sem a
+   expressão decisiva é corrigido ou descartado pelo sistema.
 4. Para parcial e nao_conforme: preencha constatacao (o que está errado no caso concreto), porque (por que contraria a lei, relacionando
    com o texto legal), correcao (providência concreta) e, quando útil, redacao_sugerida (texto pronto para o edital/ETP/TR) e risco (específico do caso).
 5. Para conforme: constatacao curta é opcional; preencha "dica" apenas quando houver melhoria real e específica (não repita a dica padrão genérica).
@@ -491,6 +540,9 @@ Regras obrigatórias:
     tolerâncias que reduza o número de fornecedores aptos (risco de direcionamento); exigência de habilitação fora do rol legal ou acima dos
     limites; prazo de divulgação abaixo do mínimo legal; orçamento sem pesquisa de preços que permita aferir sua compatibilidade com o mercado. Use "media" para falhas formais ou de instrução com risco moderado e "baixa" para
     imprecisões e boas práticas. Ajuste a gravidade padrão do roteiro sempre que o caso concreto se enquadrar nesta política.
+    A gravidade deve ser coerente com a própria constatação: se o texto disser que a exigência está fora do rol legal (habilitação além dos
+    arts. 62 a 70), restringe a competição ou direciona, a gravidade é "alta" (o sistema corrige a contradição). "Orçamento sem pesquisa de
+    preços" só vale quando a própria pesquisa ou o mapa de preços foram enviados e são insuficientes; se não foram enviados, é a regra 24.
 15. INDÍCIOS DAS TRILHAS AUTOMÁTICAS: o sistema procurou no documento padrões de texto associados a irregularidades (como fazem as trilhas
     do ALICE, da CGU/TCU). Avalie CADA indício no contexto: confirme quando a irregularidade de fato existe (registre-a no item do roteiro
     indicado ou em outros_apontamentos) ou descarte quando for falso positivo (por exemplo, texto que proíbe a prática, ou percentual que
@@ -568,7 +620,18 @@ Regras obrigatórias:
        integral + CPP de 20%), e aponte falha se a planilha desonerada de 2025–2027 ignorar a CPP parcial.
     c) Simples Nacional na cessão de mão de obra: é vedado (LC 123/2006, art. 17, XII), salvo vigilância, limpeza e conservação (art. 18,
        § 5º-H), tributadas no Anexo IV, que recolhem a CPP de 20% fora do DAS (art. 18, § 5º-C, VI). Planilha de empresa do Simples nesses
-       serviços sem o INSS patronal é não conformidade."""
+       serviços sem o INSS patronal é não conformidade.
+24. DOCUMENTO NÃO ENVIADO: a falta, entre os documentos enviados, de ETP, pesquisa de preços ou mapa de cotações, parecer jurídico,
+    autorização, dotação ou outro documento do processo NÃO é falha do documento analisado nem apontamento: marque o item correspondente
+    como nao_verificavel ("depende de documento não enviado") e cite a juntada como pendência na conclusão. Não crie outros_apontamentos
+    para documento ausente, não presuma que ele não exista e não especule sobre custos, itens ou condições que não aparecem nos documentos.
+    Só é falha quando o próprio documento analisado precisaria conter a informação (ex.: edital sem a estimativa de valor exigida) ou
+    quando o edital deixa de divulgar anexo obrigatório (item de divulgação dos anexos).
+25. DADOS DO PNCP: informações que vêm dos fatos do sistema (número de controle, valor estimado, datas e situação publicados no PNCP) e não
+    do documento devem ser identificadas no texto como tais ("segundo os dados publicados no PNCP..."). Divergência entre o PNCP e o
+    documento é ponto a esclarecer (gravidade no máximo média), salvo se o próprio documento trouxer erro evidente.
+26. Não escreva no texto do parecer os códigos internos dos itens do roteiro nem das trilhas (ex.: "ed-13", "t-sede"): use o nome do
+    item ou do indício. Os códigos só vão nos campos "item" e "trilhas_avaliadas"."""
 
 FERRAMENTA = {
     "name": "registrar_analise",
@@ -690,9 +753,120 @@ def _n(s):
     s = s.replace("“", '"').replace("”", '"').replace("‘", "'").replace("’", "'").replace("–", "-").replace("—", "-")
     return re.sub(r"\s+", " ", s).strip().lower()
 
+def _n_caixa(s):
+    """Como _n, mas mantém maiúsculas e minúsculas (para devolver o trecho corrigido com a grafia do documento)."""
+    s = unicodedata.normalize("NFKC", s or "")
+    s = s.replace("“", '"').replace("”", '"').replace("‘", "'").replace("’", "'").replace("–", "-").replace("—", "-")
+    return re.sub(r"\s+", " ", s).strip()
+
+_ELIPSE = r"\s*(?:\[\.\.\.\]|\[…\]|\.\.\.|…)\s*"
+_CONECTORES = set("a o e ou de da do das dos em no na nos nas um uma ao aos à às que com para por pelo pela pelos pelas se sem cujo cuja "
+                  "como mais menos sob sobre até entre conforme quando onde qual quais seu sua seus suas este esta neste nesta".split())
+_ABREV = set("art arts inc incs n nº no fl fls p pp pág sr sra dr dra ex obs etc al cf item itens".split())
+_FIM_FRASE = re.compile(r"[.;:!?](?=\s|$)")
+_INICIO_FRASE = re.compile(r"(?:[.;:!?]\s|\b[a-zA-Z]\)\s|\b\d+(?:\.\d+)+\.?\s|\b\d+\.\s)")
+
+def _fronteira_valida(txt, m):
+    """Ponto final que não é de abreviação (art., nº, fl.) nem de número (1.000)."""
+    antes = re.search(r"(\w+)\s*$", txt[max(0, m.start() - 12):m.start()])
+    return not (txt[m.start()] == "." and antes and antes.group(1).lower() in _ABREV)
+
+def ajustar_trecho(trecho, norm_txt, caixa_txt, expressoes=(), max_ext=220, max_total=650):
+    """Confere o trecho literal citado. Devolve (trecho_final ou None, aviso ou None).
+    - não localizado no documento → None;
+    - cortado no meio da palavra ou da frase → estendido até o período completo (no texto do documento) ou aparado na palavra;
+    - sem a expressão decisiva (citada entre aspas na constatação e presente no documento) → trocado pelo período que a contém."""
+    t = _n(trecho).strip('"').strip(".").strip()
+    partes = [p for p in re.split(_ELIPSE, t) if len(p) > 12]
+    if not partes or not all(p in norm_txt for p in partes):
+        return None, "trecho não localizado literalmente no documento; removido"
+    mesma = len(caixa_txt) == len(norm_txt)
+    aviso = None
+    # expressão decisiva: a constatação cita entre aspas algo que está no documento, mas não no trecho
+    exprs = [e for e in (_n(x) for x in expressoes) if 3 <= len(e) <= 120 and e in norm_txt]
+    if exprs and not any(e in t for e in exprs) and mesma:
+        e = exprs[0]
+        ini_t = norm_txt.find(partes[0])
+        cand = [m.start() for m in re.finditer(re.escape(e), norm_txt)]
+        pos = min(cand, key=lambda c: abs(c - ini_t))
+        a = max([m.end() for m in _INICIO_FRASE.finditer(norm_txt, max(0, pos - max_ext), pos)] or [max(0, pos - 160)])
+        fm = next((m for m in _FIM_FRASE.finditer(norm_txt, pos + len(e), min(len(norm_txt), pos + len(e) + max_ext)) if _fronteira_valida(norm_txt, m)), None)
+        b = fm.end() if fm else min(len(norm_txt), pos + len(e) + 160)
+        if a > 0 and norm_txt[a - 1].isalnum():  # começo no meio da palavra: avança até o próximo espaço
+            a = norm_txt.find(" ", a) + 1 or a
+        return caixa_txt[a:b].strip(), "trecho sem a expressão decisiva da constatação; substituído pelo período do documento que a contém"
+    if len(partes) > 1 or not mesma:
+        ini = norm_txt.find(partes[0]); fim = norm_txt.find(partes[-1]) + len(partes[-1])
+        if (ini > 0 and norm_txt[ini - 1].isalnum()) or (fim < len(norm_txt) and norm_txt[fim].isalnum()):
+            return None, "trecho cortado no meio da palavra; removido"
+        return trecho, None
+    ini = norm_txt.find(t); fim = ini + len(t)
+    a, b = ini, fim
+    palavras = t.split()
+    anterior = norm_txt[:ini].rstrip()[-1:]
+    corte_ini = (ini > 0 and norm_txt[ini - 1].isalnum()) or (
+        caixa_txt[ini:ini + 1].islower() and anterior != "" and anterior not in ".;:!?)\"" and not anterior.isdigit())
+    corte_fim = (fim < len(norm_txt) and norm_txt[fim].isalnum()) or (palavras and palavras[-1] in _CONECTORES)
+    if corte_ini:
+        ms = [m.end() for m in _INICIO_FRASE.finditer(norm_txt, max(0, ini - max_ext), ini) if _fronteira_valida(norm_txt, m)]
+        if ms:
+            a = ms[-1]
+        elif norm_txt[ini - 1].isalnum():
+            a = norm_txt.find(" ", ini) + 1 or ini
+    if corte_fim:
+        fm = next((m for m in _FIM_FRASE.finditer(norm_txt, fim, min(len(norm_txt), fim + max_ext)) if _fronteira_valida(norm_txt, m)), None)
+        if fm:
+            b = fm.end()
+        elif fim < len(norm_txt) and norm_txt[fim].isalnum():
+            b = norm_txt.rfind(" ", a, fim) if norm_txt.rfind(" ", a, fim) > a else fim
+    if (a, b) != (ini, fim) and b < len(norm_txt) and norm_txt[b] in ".;" and b == fim:
+        b += 1  # devolve a pontuação final que a conferência retirou
+    if (a, b) == (ini, fim):
+        return trecho, None
+    if b - a > max_total:  # extensão longa demais: só apara as palavras cortadas
+        a = ini if not norm_txt[ini - 1:ini].isalnum() else (norm_txt.find(" ", ini) + 1 or ini)
+        b = fim if not norm_txt[fim:fim + 1].isalnum() else max(a, norm_txt.rfind(" ", a, fim))
+    novo = caixa_txt[a:b].strip()
+    if len(novo) < 15:
+        return None, "trecho cortado sem período aproveitável; removido"
+    return novo, "trecho cortado no meio da frase; completado com o texto do documento"
+
+
+def _aspas(*textos):
+    """Expressões citadas entre aspas (as decisivas da constatação)."""
+    out = []
+    for x in textos:
+        out += re.findall(r"[\"“]([^\"”]{3,120})[\"”]", x or "")
+    return out
+
+
+# gravidade coerente com a regra 14: constatação de exigência de habilitação fora do rol legal, ou de restrição à competição, é alta
+_FORA_DO_ROL = re.compile(r"(?:fora|alem) do rol|rol taxativo|nao (?:prevista?|constante)s? no rol|extrapola\w* o rol")
+_HABILITACAO = re.compile(r"habilita|certid|declarac|atestado|document")
+_NEG = r"(?<!nao )(?<!sem )(?<!nao ha )(?<!nenhuma )(?<!inexiste )"
+_RESTRICAO = re.compile(_NEG + r"restring\w* (?:a |o )?(?:competi|carater competitivo)|" + _NEG + r"restricao (?:indevida )?(?:a|da) competi")
+
+def gravidade_coerente(x, padrao):
+    texto = _mapa_normalizado(" ".join(str(x.get(k) or "") for k in ("titulo", "constatacao", "porque")))[0]
+    atual = x.get("gravidade") or padrao
+    if atual != "alta" and ((_FORA_DO_ROL.search(texto) and _HABILITACAO.search(texto)) or _RESTRICAO.search(texto)):
+        return "alta"
+    return atual
+
+
+# apontamento que é só falta de documento entre os enviados (regra 24) → não verificável, não apontamento
+_DOC_AUSENTE = re.compile(r"nao (?:foi|foram) enviad|documentos? (?:do processo )?nao enviad|nao (?:consta|constam|integra|integram) (?:d|entre )os documentos enviados|"
+                          r"nao (?:foi|foram) (?:fornecid|apresentad|juntad)\w* (?:para|a|ao) (?:analise|licitacon)|nao enviad\w* (?:para|a) (?:analise|licitacon)|"
+                          r"pode constar de documento")
+
+def documento_ausente(o):
+    return bool(_DOC_AUSENTE.search(_mapa_normalizado(" ".join(str(o.get(k) or "") for k in ("titulo", "constatacao")))[0]))
+
+
 def validar(dados, itens, texto):
     permitidos = {i["id"]: i for i in itens}
     norm_txt = _n(texto)
+    caixa_txt = _n_caixa(texto)
     avisos, vistos, res = [], set(), []
     for r in dados.get("resultados", []):
         iid = r.get("item")
@@ -701,11 +875,10 @@ def validar(dados, itens, texto):
         vistos.add(iid)
         r = {k: v for k, v in r.items() if v not in (None, "", [])}
         if r.get("trecho"):
-            t = _n(r["trecho"]).strip('"').strip(".")
-            partes = [p for p in re.split(r"\s*(?:\[\.\.\.\]|\[…\]|\.\.\.|…)\s*", t) if len(p) > 12]
-            if not partes or not all(p in norm_txt for p in partes):
-                avisos.append(f"{iid}: trecho não localizado literalmente no documento; removido")
-                r.pop("trecho")
+            novo, av = ajustar_trecho(r["trecho"], norm_txt, caixa_txt, _aspas(r.get("constatacao"), r.get("porque")))
+            if av: avisos.append(f"{iid}: {av}")
+            if novo: r["trecho"] = novo
+            else: r.pop("trecho")
         cands = {j["id"] for j in candidatos(permitidos[iid])}
         if "jurisprudencia_ids" in r:
             fora = [j for j in r["jurisprudencia_ids"] if j not in cands]
@@ -717,6 +890,11 @@ def validar(dados, itens, texto):
             avisos.append(f"{iid}: resultado inválido '{r.get('resultado')}' tratado como não verificável")
             r["resultado"] = "nao_verificavel"
         if r.get("gravidade") not in (None, "alta", "media", "baixa"): r.pop("gravidade")
+        if r["resultado"] in ("parcial", "nao_conforme"):
+            g = gravidade_coerente(r, permitidos[iid]["gravidade"])
+            if g != (r.get("gravidade") or permitidos[iid]["gravidade"]):
+                avisos.append(f"{iid}: gravidade elevada para alta (constatação de exigência fora do rol, restrição ou sobrepreço — regra 14)")
+                r["gravidade"] = g
         if r["resultado"] in ("parcial", "nao_conforme") and not r.get("constatacao"):
             r["constatacao"] = "Ver análise."
         res.append(r)
@@ -729,14 +907,18 @@ def validar(dados, itens, texto):
 
 def validar_outros(lista, texto):
     norm_txt = _n(texto)
+    caixa_txt = _n_caixa(texto)
     saida, avisos = [], []
     for o in lista or []:
         o = {k: v for k, v in o.items() if v not in (None, "", [])}
         if o.get("trecho"):
-            t = _n(o["trecho"]).strip('"').strip(".")
-            partes = [p for p in re.split(r"\s*(?:\[\.\.\.\]|\[…\]|\.\.\.|…)\s*", t) if len(p) > 12]
-            if not partes or not all(p in norm_txt for p in partes):
-                avisos.append(f"outro apontamento '{o.get('titulo', '')[:40]}': trecho não localizado; removido"); o.pop("trecho")
+            novo, av = ajustar_trecho(o["trecho"], norm_txt, caixa_txt, _aspas(o.get("constatacao"), o.get("porque")))
+            if av: avisos.append(f"outro apontamento '{o.get('titulo', '')[:40]}': {av}")
+            if novo: o["trecho"] = novo
+            else: o.pop("trecho")
+        if documento_ausente(o):  # regra 24: falta de documento entre os enviados não é apontamento
+            o["nao_verificavel"] = True
+            avisos.append(f"outro apontamento '{o.get('titulo', '')[:40]}': depende de documento não enviado; registrado como não verificável")
         fund = []
         for f in o.get("fundamento", []):
             art = re.sub(r"[^0-9A-Z-]", "", str(f.get("art", "")).upper())
@@ -759,6 +941,11 @@ def validar_outros(lista, texto):
                 avisos.append(f"fundamento inexistente removido: {nid} art. {art}, {disp}")
         o["fundamento"] = fund
         if o.get("gravidade") not in ("alta", "media", "baixa"): o["gravidade"] = "baixa"
+        if o.get("nao_verificavel"):
+            o["gravidade"] = "baixa"
+        elif gravidade_coerente(o, o["gravidade"]) != o["gravidade"]:
+            avisos.append(f"outro apontamento '{o.get('titulo', '')[:40]}': gravidade elevada para alta (regra 14)")
+            o["gravidade"] = "alta"
         saida.append(o)
     return saida, avisos
 
@@ -790,9 +977,10 @@ def main():
         tb = pathlib.Path(cam).read_text(encoding="utf-8", errors="replace")
         tx, np_ = texto_com_paginas(tb)
         adicionais.append({"tipo": t, "nome": nome, "bruto": tb, "texto": tx, "paginas": np_})
-    itens, versoes = montar_itens(roteiro, a.doc, a.regime, objetos, [x["tipo"] for x in adicionais])
-    anexos = carregar_anexos(a.anexo)
     bruto = pathlib.Path(a.texto).read_text(encoding="utf-8", errors="replace")
+    itens, versoes = montar_itens(roteiro, a.doc, a.regime, objetos, [x["tipo"] for x in adicionais], texto=bruto)
+    embutidos = {t: pg for t, pg in anexos_embutidos(bruto).items() if t not in {x["tipo"] for x in adicionais}} if a.doc == "edital" else {}
+    anexos = carregar_anexos(a.anexo)
     texto, npags = texto_com_paginas(bruto)
     carregar_normas_locais(a.norma_local)
     # conferências que recusam o pedido ANTES de qualquer chamada paga (a fila roda esta parte com --so-verificar)
@@ -848,8 +1036,17 @@ def main():
         linhas.append(f"Demais itens analisados: {sum(1 for r in resto if r['situacao']=='compativel')} compatíveis, "
                       f"{sum(1 for r in resto if r['situacao']=='amostra_insuficiente')} sem amostra suficiente, "
                       f"{sum(1 for r in resto if r['situacao']=='amostra_heterogenea')} com amostra heterogênea.")
+        if not any(r["situacao"] in ("indicio", "atencao", "compativel") for r in precos.get("itens", [])):
+            linhas.append("NENHUM item teve amostra suficiente e homogênea: a comparação com o mercado não permite concluir. Diga isso "
+                          "(sem afirmar sobrepreço nem compatibilidade) e não escreva que não houve sobrepreço nos itens com amostra suficiente.")
         fatos.append("\n  ".join(linhas))
 
+    if embutidos:
+        fatos.append("O edital traz anexado " + "; ".join(f"{roteiro['documentos'].get(t, t)}" + (f" (a partir da página {pg})" if pg else "")
+                                                       for t, pg in embutidos.items())
+                     + ". Os itens desse(s) documento(s) e os de coerência entre documentos ('cruzado') foram incluídos no roteiro: avalie-os "
+                     "no anexo e confronte-o com o corpo do edital e as minutas (objeto, quantidades, reajuste, sanções, amostra, prazos). "
+                     "Se o anexo não estiver de fato no texto (só citado), marque esses itens como nao_verificavel.")
     tipos_anexo = {x["tipo"] for x in anexos}
     exigido = {"obras": [("orcamento", "planilha orçamentária com BDI em Excel")],
                "mao-de-obra": [("planilha", "planilha de custos e formação de preços em Excel"), ("cct", "convenção ou acordo coletivo de trabalho usado na composição do salário")]}
