@@ -1,7 +1,7 @@
 # Licitacon — estado atual do projeto
 
 > Documento vivo. **Leia no início de cada conversa nova** (junto com `CLAUDE.md`) e **atualize no fim** de toda conversa
-> que mudar algo: seção "Últimas mudanças", "Pendências" e o que mais tiver mudado. Última atualização: **01/12/2026**.
+> que mudar algo: seção "Últimas mudanças", "Pendências" e o que mais tiver mudado. Última atualização: **15/12/2026**.
 
 ## 1. Como começar uma conversa nova
 - Anexe só o repositório **renatogarciagestorp-cpu/licitaverso** (ele já traz `CLAUDE.md`, este arquivo e todo o código).
@@ -60,6 +60,7 @@
 - Ambiente de nuvem `licitaverso`: rede limitada; tribunais não estão liberados (por isso o leitor do GitHub).
 
 ## 4. Últimas mudanças (mais recentes primeiro)
+- 15/12: **cursos retirados do site** (decisão do dono: nesta fase só consultoria). Saíram a página Cursos (`?p=cursos` agora leva à Consultoria), o menu, os cartões e a cena da página inicial, o desconto em cursos nos planos (cartões, tabela, equipes, assistente), a aba Cursos do painel, o cupom de curso, os textos de termos/missão/SEO/manifest/sitemap e dos e-mails (`avisos`). O `mp-checkout` recusa `tipo: "curso"` ("Cursos não estão disponíveis no momento"). Tabelas `cursos`, `curso_acessos`, `cupons_cursos` e a função `meu_cupom_curso` ficam no banco, sem uso (a exportação LGPD ainda lê `curso_acessos`). Pendência: decidir se os Termos de Uso mudam de versão (o item 6 virou só Consultoria).
 - 14/12: conferência da leitura de segunda: Firecrawl voltou (TJ-RJ lido, atualização 16/11; 1 item gravado). TCE-RJ veio com a tabela vazia (página lida antes de carregar os dados): leitura passa a esperar o carregamento e pedir 50 registros por página (há 19 novos desde 30/09, até 26/10). No ramo; falta publicar e rodar a leitura à mão. Também falharam nesta semana: TCU (portal e API, sem resposta) e STF (403) a partir do GitHub.
 - 11/12: Resolução do Senado Federal nº 61/2026 (DOU 11/12): CBS de referência 10,5% em 2027 e redutor das compras governamentais de 39,7% **só sobre a CBS** (adm. direta, autarquias e fundações; exceções do art. 472, parágrafo único). Calculadora: padrão CBS 10,5% e redutor 39,7% já preenchido; redutor deixou de incidir sobre o IBS (ainda não fixado); textos e regra do Parecerista atualizados. Conta: 10,4% × (1 − 39,7%) = 6,2712% de CBS nas compras de órgãos em 2027. No ramo; falta publicar.
 - 03/12: administrador (só o dono; hoje 2 contas dele em `perfis.admin`) com limites de teste: 60 documentos e 600 páginas no Parecerista e 600 páginas de apoio no Elaborador (site, mp-checkout com verificação em duas etapas, fila). Assinantes continuam com 5 documentos e 300 páginas. Publicado em 03/12.

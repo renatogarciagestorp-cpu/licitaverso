@@ -399,40 +399,10 @@
     };
   }
 
-  function cenaCursos() {
-    var c = el("div", "lvi-cena");
-    var cursos = [["Nova Lei de Licitações na prática", "24 h · Intermediário"], ["Gestão Contratual Sem Erros: reequilíbrios e repactuações", "12 h · Avançado"], ["Registro de preços e adesão a ata", "8 h · Avançado"]];
-    c.innerHTML = '<div class="lvi-doc-cab"><b>Cursos · Renato Garcia</b><span class="lvi-selo">até 50% off no Pro</span></div>' +
-      '<div class="lvi-player"><span class="lvi-play">▶</span><div><small>Assistindo</small><b></b></div><i><u></u></i></div>' +
-      '<div class="lvi-cursos">' + cursos.map(function (k) { return '<div class="lvi-curso"><b>' + k[0] + "</b><small>" + k[1] + "</small></div>"; }).join("") + "</div>";
-    var cards = c.querySelectorAll(".lvi-curso"), titulo = c.querySelector(".lvi-player b"), play = c.querySelector(".lvi-play"), barra = c.querySelector(".lvi-player u"), player = c.querySelector(".lvi-player");
-    return {
-      el: c, prompt: "Quero aprender reequilíbrio e repactuação",
-      inicio: function () {
-        Array.prototype.forEach.call(cards, function (k) { k.classList.remove("on"); k.style.opacity = "0"; });
-        titulo.textContent = cursos[1][0]; barra.style.transform = "scaleX(0)"; player.style.opacity = "0";
-      },
-      rodar: async function (vivo) {
-        await anima(cards, { opacity: [0, 1], y: [16, 0] }, { duration: 0.45, delay: M.stagger(0.12), ease: SUAVE });
-        if (!vivo()) return;
-        for (var i = 0; i < 2; i++) { cards[i].classList.add("on"); await espera(380); if (!vivo()) return; cards[i].classList.remove("on"); }
-        cards[1].classList.add("on");
-        await anima(player, { opacity: [0, 1], y: [-10, 0] }, { duration: 0.4, ease: SUAVE });
-        if (!vivo()) return;
-        anima(play, { scale: [1, 0.8, 1] }, { duration: 0.35 });
-        await anima(barra, { scaleX: [0, 0.62] }, { duration: 1.6, ease: "linear" });
-      },
-      final: function () {
-        Array.prototype.forEach.call(cards, function (k) { k.style.opacity = ""; }); cards[1].classList.add("on");
-        barra.style.transform = "scaleX(0.62)"; player.style.opacity = "";
-      }
-    };
-  }
-
   function montarDemo(caixa) {
-    var cenas = [cenaParecer(), cenaElaborar(), cenaCalc(), cenaGestao(), cenaBiblioteca(), cenaForum(), cenaConsultoria(), cenaCursos()];
-    var nomes = ["Parecerista", "Elaborador", "Calculadora", "Gestão", "Biblioteca", "Fórum", "Consultoria", "Cursos"];
-    var icones = ["✦", "✎", "%", "▦", "⌕", "◍", "◈", "▤"];
+    var cenas = [cenaParecer(), cenaElaborar(), cenaCalc(), cenaGestao(), cenaBiblioteca(), cenaForum(), cenaConsultoria()];
+    var nomes = ["Parecerista", "Elaborador", "Calculadora", "Gestão", "Biblioteca", "Fórum", "Consultoria"];
+    var icones = ["✦", "✎", "%", "▦", "⌕", "◍", "◈"];
     var jan = el("div", "lvi-jan");
     jan.innerHTML = '<div class="lvi-jan-barra"><i></i><i></i><i></i><span>Licitacon · painel</span><em class="lvi-vivo">ao vivo</em></div>' +
       '<div class="lvi-abas">' + nomes.map(function (n, i) { return '<span class="lvi-aba" title="' + n + '"><i>' + icones[i] + "</i><em>" + n + "</em></span>"; }).join("") + '<i class="lvi-aba-marca"></i></div>' +
@@ -443,8 +413,8 @@
     // só a setinha é para leitores de tela; o resto da janela é ilustração
     ["lvi-jan-barra", "lvi-abas", "lvi-corpo", "lvi-campo-txt", "lvi-caret"].forEach(function (k) { var x = jan.querySelector("." + k); if (x) x.setAttribute("aria-hidden", "true"); });
     // a setinha leva à página da ferramenta que está na tela
-    var PAGINAS_DEMO = ["agente", "elaborar", "calculadora", "gestao", "biblioteca", "forum", "consultoria", "cursos"];
-    var NOMES_DEMO = ["O Parecerista", "O Elaborador", "a Calculadora", "a Gestão Contratual", "a Biblioteca Jurídica", "o Fórum", "a Consultoria", "os Cursos"];
+    var PAGINAS_DEMO = ["agente", "elaborar", "calculadora", "gestao", "biblioteca", "forum", "consultoria"];
+    var NOMES_DEMO = ["O Parecerista", "O Elaborador", "a Calculadora", "a Gestão Contratual", "a Biblioteca Jurídica", "o Fórum", "a Consultoria"];
     var seta = jan.querySelector(".lvi-campo-btn"), abaAtual = 0;
     function rotularSeta() { var r = "Abrir " + NOMES_DEMO[abaAtual]; seta.setAttribute("aria-label", r); seta.title = r; }
     rotularSeta();
@@ -571,8 +541,7 @@
     ["▦", "Gestão Contratual", "Seus contratos", "Linha do tempo, prazos de reajuste e prorrogação e avisos por e-mail.", "gestao"],
     ["⌕", "Grátis", "Biblioteca Jurídica", "TCU, Tribunais de Contas, PGEs e TJs de todo o país, com link oficial.", "biblioteca"],
     ["◍", "Comunidade", "Fórum por tema", "Dúvidas respondidas pelo especialista, setor público e privado.", "forum"],
-    ["◈", "Especialista", "Consultoria", "Por escrito, em vídeo ou ao vivo, com desconto de assinante.", "consultoria"],
-    ["▤", "Capacitação", "Cursos", "Cursos práticos de licitações e contratos, até 50% off no Pro.", "cursos"]
+    ["◈", "Especialista", "Consultoria", "Por escrito, em vídeo ou ao vivo, com desconto de assinante.", "consultoria"]
   ];
   function abrir(pagina) {
     if (window.LV_NAV) window.LV_NAV(pagina);

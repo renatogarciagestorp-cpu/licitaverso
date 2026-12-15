@@ -214,7 +214,7 @@
       '<span class="lvu-meta"><em class="lvu-nresp">0 respostas</em><em class="lvu-votos">0 votos</em></span></div></div>' +
       '<div class="lvu-pilha"><div class="lvu-dig"><span class="lvu-av lvu-av-esp">LC</span><span class="lvu-pontinhos"><i></i><i></i><i></i></span><small>Especialista Licitacon está respondendo</small></div>' +
       '<div class="lvu-resp"><span class="lvu-selo">Resposta oficial</span><p class="lvu-resp-t"></p><small>Especialista Licitacon · com 3 decisões citadas</small></div></div>' +
-      '<div class="lvu-pe lvu-pe-esq"><span class="lvu-chip">Curso: Repactuação na prática</span><span class="lvu-chip">Consultoria em vídeo</span></div>');
+      '<div class="lvu-pe lvu-pe-esq"><span class="lvu-chip">Consultoria por escrito</span><span class="lvu-chip">Consultoria em vídeo</span></div>');
     var nresp = q(tela, ".lvu-nresp"), votos = q(tela, ".lvu-votos"), dig = q(tela, ".lvu-dig"), resp = q(tela, ".lvu-resp"), respT = q(tela, ".lvu-resp-t"), chips = qa(tela, ".lvu-pe .lvu-chip"), perg = q(tela, ".lvu-perg"), selo = q(tela, ".lvu-selo");
     var texto = "Sim, desde que o pedido venha antes da prorrogação ou do fim do contrato. Os efeitos financeiros contam da data-base da convenção.";
     var tl = G.timeline({ repeat: -1, repeatDelay: 1.6, defaults: { ease: "power3.out" } });
@@ -382,7 +382,7 @@
     calculadora: "Animação: reajuste de um contrato pelo IPCA, IGP-M, INCC e IPCA-E dos últimos 12 meses, com o acumulado, o valor reajustado e a nota técnica em Excel e PDF.",
     elaborador: "Animação: o questionário é respondido e o Estudo Técnico Preliminar é redigido seção por seção, com a pesquisa de preços no PNCP e no Compras.gov.br e a minuta em Word e PDF.",
     gestao: "Animação: a carteira de contratos numa linha do tempo, com os prazos de prorrogação, repactuação e reajuste e o aviso enviado por e-mail.",
-    comunidade: "Animação: uma pergunta chega ao fórum e o especialista responde com a resposta oficial, que recebe votos e indica curso e consultoria.",
+    comunidade: "Animação: uma pergunta chega ao fórum e o especialista responde com a resposta oficial, que recebe votos e indica a consultoria.",
     parecer: "Animação: o parecer do edital com 62 itens conferidos, três apontamentos por gravidade com o fundamento legal, a redação sugerida para o item 7.4 e os arquivos em PDF e Word.",
     como: "Animação das quatro etapas: envio dos documentos e escolha do regime, leitura do edital item a item, conferência da cláusula com a lei, a súmula do TCU e o roteiro, e o parecer em PDF e Word."
   };

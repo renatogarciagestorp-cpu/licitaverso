@@ -27,7 +27,7 @@ MAPA = RAIZ / "src" / "recursos.json"
 ASSETS = RAIZ / "assets"
 
 SITE = "https://renatogarciagestorp-cpu.github.io/licitaverso/"
-DESCRICAO = ("Jurisprudência de fontes oficiais, fórum de licitações, cursos e consultoria técnica "
+DESCRICAO = ("Jurisprudência de fontes oficiais, fórum de licitações, agentes de IA e consultoria técnica "
              "para quem trabalha com licitações e contratos administrativos. Cadastro gratuito.")
 SEO = f"""<!-- seo -->
 <meta name="description" content="{DESCRICAO}">

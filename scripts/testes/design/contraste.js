@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
   await p.addInitScript(() => { try { localStorage.setItem('licitaverso:cookies', 'essenciais'); } catch (e) {} });
   
   const total = {};
-  for (const pg of ['', 'planos', 'forum', 'cursos', 'consultoria', 'agente', 'elaborar', 'precos', 'calculadora', 'gestao', 'contratos', 'login', 'cadastro', 'institucional', 'conta']) {
+  for (const pg of ['', 'planos', 'forum', 'consultoria', 'agente', 'elaborar', 'precos', 'calculadora', 'gestao', 'contratos', 'login', 'cadastro', 'institucional', 'conta']) {
     await p.goto('http://localhost:8765/index.html' + (pg ? '?p=' + pg : ''), { waitUntil: 'load' }); await p.waitForTimeout(2500);
     const r = await p.evaluate(() => {
       const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
