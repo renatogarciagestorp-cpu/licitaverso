@@ -131,8 +131,9 @@ def main():
         # a tabela do TCE-RJ é montada depois do carregamento: espera os dados e tenta de novo se vier vazia
         # 50 registros por página (o padrão é 10): escolhe 50 no seletor "Itens por página" e espera recarregar
         cinquenta = [{"type": "wait", "milliseconds": 8000},
-                     {"type": "executeJavascript", "script": "var s=document.querySelector('app-jurisprudencia-selecionada select')"
-                      "||document.querySelector('select');if(s){s.value='50';s.dispatchEvent(new Event('change',{bubbles:true}));}"},
+                     {"type": "executeJavascript", "script": "var s=[].slice.call(document.querySelectorAll('select')).filter(function(x){"
+                      "return [].some.call(x.options,function(o){return o.value==='50'})})[0];"
+                      "if(s){s.value='50';s.dispatchEvent(new Event('change',{bubbles:true}));}"},
                      {"type": "wait", "milliseconds": 8000}]
         md, erro = firecrawl(TCERJ_PAGINA, acoes=cinquenta)
         if erro or "Nenhum registro" in md or not re.search(r"\d{2}/\d{2}/20\d{2}", md):
