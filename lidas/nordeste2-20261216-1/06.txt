@@ -1,0 +1,6560 @@
+URL: https://www2.tjal.jus.br/cjsg/resultadoCompleta.do
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Nodo 5 -->
+
+<html> 
+	<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+        
+
+		
+
+
+
+
+
+
+
+
+	<script language="javascript" type="text/JavaScript" src="https://www2.tjal.jus.br/sajcas/verificarLogin.js?script=1797417596176"></script>
+
+	<script language="javascript">
+		if(window.sajcas && window.sajcas.usuarioLogadoNoCasServer) {
+			var urlRetornoSistema = 'https://www2.tjal.jus.br/cjsg/consultaCompleta.do';
+			if(urlRetornoSistema === '') {
+				urlRetornoSistema = window.location.href;
+			}
+
+			if(urlRetornoSistema.lastIndexOf('?') != -1) {
+				urlRetornoSistema += '&';
+			} else {
+				urlRetornoSistema += '?';
+			}
+			urlRetornoSistema+= 'gateway=true';
+			window.location.href = urlRetornoSistema;
+		}
+	</script>
+
+
+		
+
+
+
+
+
+
+
+	<title>Consulta de Jurisprudência do Segundo Grau</title>
+	<script>
+		window.saj = window.saj || {};
+		window.saj.env = window.saj.env || {};
+		window.saj.env.root = '/cjsg';
+		window.saj.env.css = '/cjsg/css';
+		window.saj.env.js = '/cjsg/js';
+		window.saj.env.imagens = '/cjsg/imagens';
+		window.saj.env.cliente = 'AL';
+	</script>
+ 	<script src="/cjsg/js/jquery/jquery.min.js?n=b5d78a2c-2a08-468c-99ae-3769404dce38"></script>
+ 	
+ 	
+ 	<script type="text/JavaScript" src="/cjsg/js/saj/saj-web-2.2.41-4.js?n=6951c1f3-a82b-4673-9bb6-d52002a59308"></script>
+ 	
+ 	
+ 	<script>var localeJS = "pt_BR"; </script> 
+<script language="javascript" type="text/JavaScript" src="/cjsg/js/spw/spwResourceMsg.js"></script> 
+<script language="javascript" type="text/JavaScript" src="/cjsg/js/spw/spwResourceMap_pt.js"></script>
+	<script src="/cjsg/js/jquery/jquery.browser.min.js?n=74a8f43c-7969-44ab-8fbf-ca28740913d2"></script>
+ 	<script src="/cjsg/js/spw/spwConcatenado.js?n=27c52ebe-9241-4c43-a21b-3ddbc0b7d1df"></script>
+ 	<link href="/cjsg/css/spw/spwConcatenado.css" rel="stylesheet" type="text/css" />
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+		
+
+
+
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+<meta http-equiv="pragma" content="no-cache"/>
+<meta http-equiv="cache-control" content="no-cache"/>
+<meta http-equiv="expires" content="0"/>
+
+<link href="https://www2.tjal.jus.br/esaj-layout/tema/padrao/css/esajComum.css" rel="stylesheet" type="text/css" />
+<link href="https://www2.tjal.jus.br/esaj-layout/tema/padrao/css/esajLayout.css" rel="stylesheet" type="text/css" />
+<link href="https://www2.tjal.jus.br/esaj-layout/tema/padrao/clientes/AL/css/esajLayoutAL.css" rel="stylesheet" type="text/css" />
+
+<style type="text/css">
+<!--
+/* botao default means o mais claro, que seria o "botï¿½o principal" */
+.spwBotaoDefault, .spwBotaoDefault-o {
+	background-image: url(https://www2.tjal.jus.br/esaj-layout/tema/padrao/clientes/AL/imagens/layout/fundoBotaoDefault.gif);
+}
+/* o botao secundario, menos provavel de ser clicado, mais escuro */
+.spwBotao, .spwBotao-o {
+	background-image: url(https://www2.tjal.jus.br/esaj-layout/tema/padrao/imagens/layout/fundoBotao.gif);
+}
+-->
+</style>
+
+
+<script language="javascript" type="text/JavaScript" src="https://www2.tjal.jus.br/esaj-layout/tema/padrao/js/menu.js?n=2553626853"></script>
+
+<link rel="shortcut icon" href="https://www2.tjal.jus.br/esaj-layout/tema/padrao/clientes/AL/imagens/favicon.ico" type="image/x-icon" />
+
+
+
+
+<script>
+    var dict = {
+        'certificado.tituloCertificadoDigital': 'Certificado digital',
+        'certificado.msgCarregandoCertificado': 'Carregando certificados...',
+        'certificado.msgNenhumCertificadoEncontrado': 'Nenhum certificado encontrado',
+        'certificado.msgErroCarregarCertificado': 'Erro ao carregar certificados',
+        'certificado.msgCertificadoExpirado': '[Expirado]',
+        'certificado.msgCertificadoNaoValido': '[Ainda não válido]',
+        'certificado.msgCertificadoNaoIcpBrasil': '[Não ICP-Brasil]',
+        'certificado.tituloProblemasAoAssinar': 'Falha de comunicação com o dispositivo de assinatura digital',
+
+        'label.contato': 'Contato',
+        'label.identificarSe': 'Identificar-se ',
+
+        'mensagem.aguarde': 'Por favor, aguarde.',
+        'mensagem.paginaNaoCarregada': 'Não foi possível carregar a página.',
+        'mensagem.marcarLido': 'Marcar como lido',
+        'mensagem.registrosSelecionados': 'Registros selecionados',
+        'mensagem.registroJaSelecionado': 'Este registro já está selecionado',
+
+        'mensagem.data.invalida': 'A data digitada é inválida.',
+        'mensagem.data.anoInvalido': 'O ano informado deve ser maior que',
+        'mensagem.data.mesInvalido': 'O mês não pode ser maior que 12.',
+        'mensagem.data.mes': 'O mês',
+        'mensagem.data.mesMaior29dias': 'não pode ter mais que 29 dias.',
+        'mensagem.data.mesMaior28dias': 'não pode ter mais que 28 dias.',
+        'mensagem.data.mesMaior31dias': 'não pode ter mais que 31 dias.',
+        'mensagem.data.mesMaior30dias': 'não pode ter mais que 30 dias.',
+
+        'mensagem.email.invalido': 'O formato do endereço de e-mail não é válido. Verifique se ele tem o formato "usuario@dominio".',
+        'mensagem.email.caracteresInvalidos': 'O endereço de e-mail possui caracteres inválidos',
+        'mensagem.email.usuarioInvalido': 'O formato do usuário informado no endereço de e-mail não é válido.',
+        'mensagem.email.ipInvalido': 'O endereço IP informado no endereço de e-mail não é válido.',
+        'mensagem.email.dominioInvalido': 'O formato do domínio informado no endereço de e-mail não é válido.',
+        'mensagem.email.dominioIncompleto': 'O domínio informado no endereço de e-mail deve possuir pelo menos duas partes. Por exemplo: "usuario@empresa.com.br".',
+
+        'mensagem.texto.tamanhoInvalido': 'O tamanho do texto digitado é maior do que o tamanho permitido. Tamanho permitido:',
+        'mensagem.texto.caracter': 'O caracter',
+        'mensagem.texto.caracterPosicaoInvalida': 'não está permitido na posição',
+
+        'mensagem.numero.numeroInvalido': 'O valor digitado não é um número válido.',
+        'mensagem.numero.numeroNaoPodeCasasDecimais': 'O número não pode conter casas decimais',
+        'mensagem.numero.numeroCasaDecimaisInvalidas': 'O número de casas decimais é inválido. O número pode conter apenas',
+        'mensagem.numero.casaDecimais': 'casas decimais',
+        'mensagem.numero.numeroInteiroInvalido': 'O número de dígitos inteiros é inválido. O número pode conter apenas',
+        'mensagem.numero.digitosInteiros': 'dígitos inteiros',
+        'mensagem.numero.numeroTamanhoInvalido': 'O número digitado não pode ser maior que',
+        'mensagem.numero.numeroZeroInvalido': 'O número digitado deve ser diferente de zero.'
+    }
+</script>
+
+
+	
+
+
+  
+
+
+ 	
+ 	<script type="text/JavaScript" src="/cjsg/js/cjsg-2.2.5-0.js?n=260410155"></script>
+ 	<link rel="stylesheet" type="text/css" href="/cjsg/css/tema/AL/cjsg.css" />
+	<link rel="stylesheet" type="text/css" href="/cjsg/css/tema/AL/link.css" />
+
+		
+		<link rel="stylesheet" type="text/css" href="/cjsg/css/spw/spwTab.css" />
+		<link rel="stylesheet" type="text/css" href="/cjsg/css/saj/saj-popup-modal.css" />
+		<link rel="stylesheet" type="text/css" href="/cjsg/css/saj/saj-tree.css" />
+		<link rel="stylesheet" type="text/css" href="/cjsg/css/cjsg.css" />
+		
+		
+		<script type="text/JavaScript" src="/cjsg/js/jquery/jquery.blockUI.min.js?n=c5ffc7ba-4326-4414-b73c-417e0a6d4191"></script>
+		<script type="text/JavaScript" src="/cjsg/js/saj/saj-tooltip.js?n=df275a5c-c641-4c60-a60c-034d4d36a519"></script>
+		<script type="text/JavaScript" src="/cjsg/js/spw/spwTab.js?n=2803951349"></script>
+		<script type="text/javascript" src="/cjsg/js/saj/saj-popup-modal-1.0.0-1.js?n=ad7b132a-be56-48a3-a7dc-68ed4400000d"></script>
+		<script type="text/JavaScript" src="/cjsg/js/saj/saj-popup.js?n=2538966893"></script>
+		<script type="text/JavaScript" src="/cjsg/js/saj/saj-tree-2.5.1-1.js?n=13698285-becd-4e70-9ec7-27800642f308"></script>
+
+		<!-- remover valor da versao na proxima versao do sistema -->
+		<script type="text/JavaScript" src="/cjsg/js/filtrosLaterais.js?n=2874483102?c=123"></script>
+		<script type="text/JavaScript" src="/cjsg/jsp/completa/consultaCompleta.js?n=769933514"></script>
+	</head>
+	
+	<body style="margin: 0px;">
+	
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+		
+
+
+<table width="100%" border="0" cellpadding="0" cellspacing="0" class="esajTabelaCabecalhoCliente" summary=" " role="presentation">
+	<tr>
+		<td><a href="http://www.tjal.jus.br"><img src="https://www2.tjal.jus.br/esaj-layout/tema/padrao/clientes/AL/imagens/layout/cabecalhoLogo.jpg" width="433" height="58" alt="Tribunal de Justi&ccedil;a de Alagoas" /></a></td>
+		<td align="right" valign="top"><img src="https://www2.tjal.jus.br/esaj-layout/tema/padrao/clientes/AL/imagens/layout/cabecalhoImagem.jpg" alt=" " width="353" height="58" /></td>
+	</tr>
+</table>
+<script language="javascript" type="text/JavaScript" src="https://www2.tjal.jus.br/esaj-layout/tema/padrao/js/libras.js?n=369456521"></script>
+	
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+		
+
+
+<!-- cabecalho e-Saj -->
+<table width="100%" cellpadding="0" cellspacing="0" class="esajTabelaCabecalhoServico" summary=" " role="presentation">
+	<tr>
+		<td class="esajCelulaCabecalhoServicoLogo">
+
+
+
+
+<a href="https://www2.tjal.jus.br/esaj-layout/redirecionarNovoEsaj.do"><img src="https://www2.tjal.jus.br/esaj-layout/tema/padrao/imagens/layout/eSajServico.gif" title="Voltar para página inicial do e-SAJ" alt="Voltar para página inicial do e-SAJ" width="255" height="53" border="0" /></a><img src="https://www2.tjal.jus.br/esaj-layout/tema/padrao/imagens/layout/eSajServicoInf.gif" alt=" " width="255" height="28" border="0" />
+</td>
+		<td class="esajCelulaCabecalhoServicoMenu">
+		    <table width="100%" border="0" cellpadding="0" cellspacing="0" summary=" " role="presentation">
+				<tr>
+					<td align="right">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+    
+        <div id="divopupContato" style="display: none;">
+                Os números para contato com o suporte ao e-SAJ no Tribunal de Justiça do Estado de Alagoas são:
+(82) 4009-3056/3057/3058/3059
+Alternativamente, é possível o contato pelo e-mail sajpg5@tjal.jus.br
+        </div>
+    
+
+<!-- Devido ao alinhamento inline das imagens, elas nÃ£o podem ter nenhum tipo de espaÃ§amento entre elas, portanto Ã© necessÃ¡rio finalizar a linha iniciando um comentÃ¡rio e fechar o comentÃ¡rio imediatamente antes da abertura da nova tag-->
+<img height="24" width="47" alt=" " src="https://www2.tjal.jus.br/esaj-layout/tema/padrao/imagens/layout/inicioMenuSup.jpg"/><a href="https://www2.tjal.jus.br/caixapostal"><!--
+
+    --><img height="24" width="83" border="0" alt="Caixa Postal" src="https://www2.tjal.jus.br/esaj-layout/tema/padrao/imagens/layout/caixaPostal.gif"/></a><!--
+    --><img height="24" width="4" alt=" " src="https://www2.tjal.jus.br/esaj-layout/tema/padrao/imagens/layout/menuSeparador.jpg"/><a href="https://www2.tjal.jus.br/esaj/cadastro.do"><!--
+
+--><img src="https://www2.tjal.jus.br/esaj-layout/tema/padrao/imagens/layout/cadastro.gif" alt="Cadastro" width="81" height="24" border="0" /></a><!--
+
+    --><img height="24" width="4" alt=" " src="https://www2.tjal.jus.br/esaj-layout/tema/padrao/imagens/layout/menuSeparador.jpg"/><a id="linkContato" href="#"><!--
+    --><img height="24" width="68" border="0" alt="Contato" src="https://www2.tjal.jus.br/esaj-layout/tema/padrao/imagens/layout/contato.gif"/></a><!--
+
+
+    --><img height="24" width="4" alt=" " src="https://www2.tjal.jus.br/esaj-layout/tema/padrao/imagens/layout/menuSeparador.jpg"/><a target="blank" href="https://www2.tjal.jus.br/WebHelp/"><!--
+    --><img height="24" width="61" border="0" alt="Ajuda do e-Saj" src="https://www2.tjal.jus.br/esaj-layout/tema/padrao/imagens/layout/ajuda.gif"/></a><!--
+
+
+-->
+</td>
+				</tr>
+				<tr>
+					<td class="esajCelulaIdentificacaoServico" >
+
+
+
+
+<style>
+
+    td.esajCelulaIdentificacao, td.esajCelulaIdentificacaoServico {
+        position: relative;
+    }
+
+    button.escolhaBeta {
+        border: 0;
+        background: #0078D7;
+        color: #fff;
+        margin-right: 5px;
+        font-family: verdana;
+        font-size: 12px;
+        height: 27px;
+        line-height: 14px;
+        border-radius: 0;
+        text-shadow: 1px 1px 1px #797979;
+        position: absolute;
+        top: 30px;
+        right: 3px;
+        padding: 7px 12px;
+        cursor: pointer;
+    }
+
+    button.escolhaBeta:hover {
+        background-color: #0b5c9c;
+    }
+</style>
+
+<span id="identificacao"></span>
+
+<button style="display: none" class="escolhaBeta"></button>
+
+
+
+
+    
+    
+        <script language="javascript" type="text/JavaScript" src="https://www2.tjal.jus.br/sajcas/conteudoIdentificacao?script=1797406654631"></script>
+    
+
+</td>
+				</tr>
+				<tr>
+					<td class="esajCelulaCabecalhoServicoCaminho" >
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<a href="" class="esajCaminhoLink"></a>
+
+ &gt;
+
+
+<a href="https://www2.tjal.jus.br/esaj?servico=740000" class="esajCaminhoLink">Bem-vindo</a>
+
+ &gt;
+
+
+<a href="https://www2.tjal.jus.br/esaj?servico=780000" class="esajCaminhoLink">Consultas de Jurisprudência</a>
+
+ &gt;
+
+
+
+Consulta Completa
+</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+</table>
+<!-- CONTEUDO -->
+<table width="100%" border="0" cellpadding="0" cellspacing="0" class="esajTabelaTitulo" role="presentation">
+	<tr>
+		<td class="esajCelulaMenuSuspenso">
+		<a href="#" onclick="return showMenuSuspenso()"><img src="https://www2.tjal.jus.br/esaj-layout/tema/padrao/imagens/layout/menuSuspenso.gif" alt="Menu de servi&ccedil;os" width="243" height="21" style="display:block" /></a>
+		<div id="layerMenu" style="display:none">
+			
+
+<!-- MENU -->
+<ul id="esajMenuArea">
+	<li class="esajMenuFechado"><a href="#" onclick="return esajMenu(this)">Consultas</a>
+<ul>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/cpopg/open.do">Processos de 1º Grau</a></li>
+	<li class="esajMenuFechado"><a href="#" onclick="return esajMenu(this)">Ordem de Processos</a>
+<ul>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/cop/abrirConsultaDeOrdemDeAtoPg.do">Publicação e Cumprimento de Atos de 1º Grau</a></li>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/cop/abrirConsultaDeOrdemDeJulgamentoPg.do">Julgamento do 1º Grau</a></li>
+</ul>
+  </li>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/cposg5/open.do">Processos de 2º Grau</a></li>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/pauta-julgamento-virtual">Pauta de Julgamento Virtual do Segundo Grau</a></li>
+</ul>
+  </li>
+	<li class="esajMenuFechado"><a href="#" onclick="return esajMenu(this)">Recolhimento de Custas</a>
+<ul>
+	<li class="esajMenuFechado"><a href="#" onclick="return esajMenu(this)">Custas de 1º Grau</a>
+<ul>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/ccpweb/abrirConsultaCustas.do">Consulta de Custas de 1º Grau</a></li>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/ccpweb/iniciarCalculoDeCustas.do?cdTipoCusta=20&flTipoCusta=0&cdServicoCalculoCusta=690003">Custas Iniciais de 1º Grau</a></li>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/ccpweb/iniciarCalculoDeCustas.do?cdTipoCusta=26&flTipoCusta=5&cdServicoCalculoCusta=690004">Atos Avulsos de 1º Grau</a></li>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/ccpweb/iniciarCalculoDeCustas.do?cdTipoCusta=21&flTipoCusta=1&cdServicoCalculoCusta=690005">Custas de Preparo de 1º Grau</a></li>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/ccpweb/iniciarCalculoDeCustas.do?cdTipoCusta=24&flTipoCusta=0&cdServicoCalculoCusta=690006">Custas Juizado Especial - Recurso Inominado</a></li>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/ccpweb/iniciarCalculoDeCustas.do?cdTipoCusta=28&flTipoCusta=1&cdServicoCalculoCusta=690009">Custas Intermediárias de 1º Grau</a></li>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/ccpweb/iniciarCalculoDeCustas.do?cdTipoCusta=29&flTipoCusta=1&cdServicoCalculoCusta=690010">Custas Intermediárias de 1º Grau</a></li>
+</ul>
+  </li>
+	<li class="esajMenuFechado"><a href="#" onclick="return esajMenu(this)">Custas de 2º Grau</a>
+<ul>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/ccpweb/abrirConsultaCustasSg.do">Consulta de Custas de 2º Grau</a></li>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/ccpweb/iniciarCalculoDeCustasSg.do?cdServicoCalculoCusta=690205&flTipoCusta=0&cdTipoCusta=19">Custas iniciais de 2º Grau</a></li>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/ccpweb/iniciarCalculoDeCustasSg.do?cdServicoCalculoCusta=690206&flTipoCusta=5&cdTipoCusta=20">Custas iniciais de 2º Grau</a></li>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/ccpweb/iniciarCalculoDeCustasSg.do?cdServicoCalculoCusta=690207&flTipoCusta=1&cdTipoCusta=21">Custas iniciais de 2º Grau</a></li>
+</ul>
+  </li>
+</ul>
+  </li>
+	<li class="esajMenuAberto"><a href="#" onclick="return esajMenu(this)">Jurisprudência</a>
+<ul>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/cjsg/consultaSimples.do">Simples</a></li>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/cjsg/consultaCompleta.do">Completa</a></li>
+</ul>
+  </li>
+  <li class="esajMenuFechado"><a href="https://www2.tjal.jus.br/cdje">Diário da Justiça Eletrônico</a></li>
+	<li class="esajMenuFechado"><a href="#" onclick="return esajMenu(this)">Push</a>
+<ul>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/pushpg">1º Grau</a></li>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/pushsg5">2º Grau</a></li>
+</ul>
+  </li>
+	<li class="esajMenuFechado"><a href="#" onclick="return esajMenu(this)">Pauta de Julgamento</a>
+<ul>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/pauta-julgamento/consulta">Consulta da Pauta de Julgamento</a></li>
+</ul>
+  </li>
+	<li class="esajMenuFechado"><a href="#" onclick="return esajMenu(this)">Certidões</a>
+<ul>
+	<li class="esajMenuFechado"><a href="#" onclick="return esajMenu(this)">Certidões de 1º grau</a>
+<ul>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/sco/abrirCadastro.do">Pedido de Certidão de 1º Grau</a></li>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/sco/abrirConferencia.do">Conferência de Certidão de 1º Grau</a></li>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/sco/abrirDownload.do">Baixar Certidão de 1º Grau</a></li>
+</ul>
+  </li>
+</ul>
+  </li>
+	<li class="esajMenuFechado"><a href="#" onclick="return esajMenu(this)">Conferência de Documentos</a>
+<ul>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/pastadigital/pg/abrirConferenciaDocumento.do">Documento Digital do 1º Grau</a></li>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/pastadigital/sg/abrirConferenciaDocumento.do">Documento Digital do 2º Grau</a></li>
+</ul>
+  </li>
+	<li class="esajMenuFechado"><a href="#" onclick="return esajMenu(this)">Intimação e Citação Eletrônica</a>
+<ul>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/intimacoesweb/abrirConsultaAtosRecebidos.do">Consulta de Recebidas</a></li>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/intimacoesweb/abrirConsultaAtosNaoRecebidos.do">Recebimento</a></li>
+</ul>
+  </li>
+	<li class="esajMenuFechado"><a href="#" onclick="return esajMenu(this)">Peticionamento Eletrônico</a>
+<ul>
+	<li class="esajMenuFechado"><a href="#" onclick="return esajMenu(this)">Peticionamento Eletrônico de 1º Grau</a>
+<ul>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/petpg/abrirNovaPeticaoInicial.do?instancia=PG">Peticionamento Inicial de 1º Grau</a></li>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/petpg/abrirNovaPeticaoIntermediaria.do?instancia=PG">Peticionamento Intermediário de 1º Grau</a></li>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/petpg/abrirConsultaPeticoes.do">Consulta de Petições de 1º Grau</a></li>
+</ul>
+  </li>
+	<li class="esajMenuFechado"><a href="#" onclick="return esajMenu(this)">Peticionamento Eletrônico de 2º Grau</a>
+<ul>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/petsg/abrirNovaPeticaoInicial.do?instancia=SG">Peticionamento Inicial de 2º Grau</a></li>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/petsg/abrirNovaPeticaoIntermediaria.do?instancia=SG">Peticionamento Intermediário de 2º Grau</a></li>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/petsg/abrirConsultaPeticoes.do">Consulta de Petições de 2º Grau</a></li>
+</ul>
+  </li>
+	<li class="esajMenuFechado"><a href="#" onclick="return esajMenu(this)">Peticionamento Eletrônico de Turmas Recursais / Plantão (2º Grau)/ Precatórios</a>
+<ul>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/petcr/abrirNovaPeticaoInicial.do?instancia=CR">Peticionamento Inicial - TR/ Plantão TJ/ Precat.</a></li>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/petcr/abrirNovaPeticaoIntermediaria.do?instancia=CR">Peticionamento Intermediário - TR/ Plantão TJ/ Precat.</a></li>
+  <li class="esajMenuItem"><a href="https://www2.tjal.jus.br/petcr/abrirConsultaPeticoes.do">Consulta de Petições - TR/ Plantão TJ/ Precat.</a></li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+
+		</div>
+		</td>
+		<td class="esajCelulaTituloServico"><h1 class="esajTituloPagina">Consulta Completa</h1></td>
+	</tr>
+</table>
+<table width="100%" cellpadding="0" cellspacing="0" summary=" " role="presentation">
+	<tr>
+		<td class="esajCelulaConteudoServico" >
+		
+	
+
+
+  
+
+
+
+		
+
+
+
+
+
+			
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <span class="esajTituloOrientacoes">Orientações</span>
+
+    
+        
+        
+            <ul class="esajUlOrientacoes" id="">
+                
+				
+				
+				
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	<li>
+		
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		
+
+
+Para detalhes sobre cada campo de busca, selecione o campo específico.
+
+
+		
+	</li>
+
+
+
+			
+            </ul>
+        
+    
+
+    
+    <br>
+
+
+			
+			
+			
+
+
+
+
+
+
+
+
+
+<form name="consultaCompletaForm" method="post" action="/cjsg/resultadoCompleta.do;jsessionid=F399427C1AE866574D11427AA3F939EA.cjsg1" autocomplete="off" enctype="" onsubmit="return applySubmit(this, eval('function spwSubmit(t, e){decodificaInputMulSelOnSubmit();if (!IS_enableSubmit) return false; return BENV_isCamposValidos(t); } spwSubmit(this, event);'));" id="" target="">
+	<input type="hidden" name="conversationId" value="">
+
+			
+				
+
+
+<div style="display: none;"> 
+	
+	<div id="inteiroTeor">
+		<b>"Pesquisa Livre"</b> <br />Busca acórdãos que contenham as <br /> palavras/expressões desejadas no seu inteiro teor.
+	</div>
+	
+	<div id="ementa">
+		<b>"Ementa"</b><br>Busca acórdaos que contenham as palavras/express&otilde;es<br />desejadas na ementa do acórdão.
+	</div>
+	
+	<div id="classesTooltip">
+		<b>"Classe"</b><br />Busca decisões que sejam de uma determinada classe processual.<br> Exemplo: Ação Penal.
+	</div>
+	
+	<div id="assuntosTooltip">
+		<b>"Assuntos"</b><br />Busca acórdãos que sejam de um determinado assunto.
+	</div>
+	
+	<div id="secoesTooltip">
+		<b>"Orgão julgadores"</b><br /> Busca acórdãos que sejam de uma determinado orgão julgador.
+	</div>
+	
+	<div id="dtJulgamentoInicioTooltip">
+		<b>"Data do Julgamento"</b><br>Busca acórdãos de julgamentos<br /> que tenham sido realizados em determinado per&iacute;odo.
+	</div>
+	
+	<div id="dtJulgamentoFimTooltip">
+		<b>"Data do Julgamento"</b><br>Busca acórdãos de julgamentos<br /> que tenham sido realizados em determinado per&iacute;odo.
+	</div>
+	
+	<div id="dtPublicacaoInicioTooltip">
+		<b>&quot;Data de Publicação&quot;</b><br> Busca acórdãos que tenham sido publicados em determinado per&iacute;odo.
+	</div>
+
+	<div id="dtPublicacaoFimTooltip">
+		<b>&quot;Data de Publicação&quot;</b><br> Busca acórdãos que tenham sido publicados em determinado per&iacute;odo.
+	</div>
+	
+	<div id="dtRegistroInicioTooltip">
+		<b>&quot;Data de Registro&quot;</b><br> Busca acórdãos que tenham sido registradas em determinado per&iacute;odo.
+	</div>
+
+	<div id="dtRegistroFimTooltip">
+		<b>&quot;Data de Registro&quot;</b><br> Busca acórdãos que tenham sido registradas em determinado per&iacute;odo.
+	</div>
+	
+	<div id="orgaoJulgador">
+		<b>"Órgão Julgador"</b><br />Busca acórdãos que sejam de um determinado órgão julgador.<br />Exemplo: 10ª Câmara de Direito Público.
+	</div>
+	
+	<div id="comarcaTooltip">
+		<b>"Comarca"</b><br>Busca acórdãos que sejam de uma determinada comarca de origem.<br> Exemplo: São Paulo.
+	</div>
+	
+	<div id="agenteTooltip">
+		<b>"Relator"</b><br>Busca acórdãos que sejam de um determinado relator.
+	</div>
+	
+	<div id="juizProlatorTooltip">
+		<b>"Juiz prolator"</b><br>Busca acórdãos para o juiz prolator selecionado.<br />
+	</div>
+	
+	<div id="nuRegistro">
+		<b>&quot;N&uacute;mero do Registro&quot;</b><br>Busca acórdãos que tenham sido registrados<br />com o número informado.
+	</div>
+	
+	<div id="nuProcOrigem">
+		<b>"Número do recurso"</b><br/>Busca acórdãos que se referem ao<br/>número de recurso informado. 
+	</div>
+
+
+</div>	
+
+			
+				
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+	
+	
+		
+			
+		
+		
+	
+	
+	<div class="">
+		
+			<br/>
+			
+			
+				
+				
+					
+
+
+
+
+
+
+
+
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+	<tr valign="top">
+		<td height="21" valign="top" nowrap background="/cjsg/imagens/spw/fundo_subtitulo.gif"> 
+			
+				
+				
+					<h2 class="subtitle">
+						Consulta Completa
+						
+					</h2>
+				
+			
+		</td>
+		<td background="/cjsg/imagens/spw/fundo_subtitulo2.gif" width="90%" aria-hidden="true">
+			<img src="/cjsg/imagens/spw/final_subtitulo.gif" width="16" height="20" tabindex="-1">
+		</td>
+	</tr>
+</table>
+
+				
+			
+			<br/>
+		
+		<table id="" class="secaoFormBody" width="100%" style="" cellpadding="2" cellspacing="0" border="0">
+			
+					
+					
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+	
+
+
+
+	
+
+
+<style>
+	/* remove borda vermelha de elementos required */
+	input:invalid {
+		box-shadow:none;
+	}
+</style>
+
+<script type="text/javascript">
+	(function($){
+		$(function() {
+			var saj = $.saj;
+			var id = 'iddados.buscaInteiroTeor';
+			var idObjetoReferencia = '#' + id;
+			if ('' !== '' && !false) {
+				$(idObjetoReferencia).registrarTooltip({
+					conteudoTooltip: '',
+					posicaoTooltip: 'direita',
+					objReferenciaPosicaoTooltip:$(idObjetoReferencia)
+				});
+			}
+			//remove comportamento de exibir mensagem de erro típica do html5
+			$('form:visible').attr('novalidate','');
+			if (''){
+				$(idObjetoReferencia).attr('aria-required','true').attr('required','');
+			}
+		});		
+	})(jQuery);
+	
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+		
+		
+	
+
+
+
+
+
+
+	
+	
+		
+		
+			
+				<tr class="">
+				
+			
+		
+		
+		
+		  <td id="" width="150" valign="top">
+			
+			  
+		  	  
+				
+				<label for="iddados.buscaInteiroTeor" class="" style="float:left;font-weight:bold;margin-top:3px;">Pesquisa livre</label><div style="text-align:right;font-weight:bold;margin-top:3px;">: </div>
+			  
+		      
+		    
+		  </td>
+		
+		
+		
+		  
+		  
+		    <td valign="top">
+		  
+		
+			
+	
+	
+	
+	
+	
+	<input type="text" name="dados.buscaInteiroTeor" size="100" value="" formatType="TEXT" formato="120" obrigatorio="" rotulo="Pesquisa livre" onkeypress="CT_KPS(this, event);" onblur="CT_BLR(this);" onkeydown="CT_KDN(this, event);" onmousemove="CT_MMOV(this, event);" onmouseout="CT_MOUT(this, event);" onmouseover="CT_MOV(this, event);" onfocus="C_OFC(this, event);" style="" class="spwCampoTexto " id="iddados.buscaInteiroTeor" title="" alt="">
+		
+	
+	
+	
+		
+	    
+						
+						<div class="botoesOperadores" style="margin-top: 3px;">	
+							<input type="button" value=" E " name="E" />
+							<input type="button" value=" OU " name="OU" />
+							<input type="button" value=" N&Atilde;O " name="NAO" />
+							<input type="button" value='"&nbsp;&nbsp;"' name="ASP" />
+							<a style="font-size: 11px; font-weight: bold; padding-left: 10px; padding-right: 2px;" href="https://www2.tjal.jus.br/WebHelp//#id_operadores_logicos.htm" target="_blank">
+								
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+
+
+
+
+
+
+	
+	
+	
+	
+	
+		<span id="">
+		
+	
+	
+	<span id="">Como utilizar os filtros</span>
+	
+	
+	
+	    
+    
+	
+	
+		
+	
+	
+	
+	
+		</span>
+	
+
+
+
+							</a>							
+							<input type="checkbox" name="dados.pesquisarComSinonimos" value="S" uncheckedValue="N"  onclick="CH_updateHiddenValue(this);" style="width: 10px" id="checkBoxSinonimos"><input type="hidden" value="N" name="dados.pesquisarComSinonimos" inputCheckBox="true">
+							<label for="checkBoxSinonimos" >
+								Pesquisar por sinônimos
+							</label>
+							&nbsp;&nbsp;&nbsp;
+						</div>
+					
+    
+	
+	
+	
+	
+		
+		</td>
+		
+			</tr>
+		
+	
+	
+
+
+
+
+
+								
+				
+		</table>
+	</div>
+	
+	
+	
+
+					 
+				
+				
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+	
+	
+		
+			
+		
+		
+	
+	
+	<div class="">
+		
+			<br/>
+			
+			
+				
+				
+					
+
+
+
+
+
+
+
+
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+	<tr valign="top">
+		<td height="21" valign="top" nowrap background="/cjsg/imagens/spw/fundo_subtitulo.gif"> 
+			
+				
+				
+					<h2 class="subtitle">
+						Pesquisa por campos específicos
+						
+					</h2>
+				
+			
+		</td>
+		<td background="/cjsg/imagens/spw/fundo_subtitulo2.gif" width="90%" aria-hidden="true">
+			<img src="/cjsg/imagens/spw/final_subtitulo.gif" width="16" height="20" tabindex="-1">
+		</td>
+	</tr>
+</table>
+
+				
+			
+			<br/>
+		
+		<table id="" class="secaoFormBody" width="100%" style="" cellpadding="2" cellspacing="0" border="0">
+			
+					
+					
+					
+					
+					
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+	
+
+
+
+	
+
+
+<style>
+	/* remove borda vermelha de elementos required */
+	input:invalid {
+		box-shadow:none;
+	}
+</style>
+
+<script type="text/javascript">
+	(function($){
+		$(function() {
+			var saj = $.saj;
+			var id = 'iddados.buscaEmenta';
+			var idObjetoReferencia = '#' + id;
+			if ('' !== '' && !false) {
+				$(idObjetoReferencia).registrarTooltip({
+					conteudoTooltip: '',
+					posicaoTooltip: 'direita',
+					objReferenciaPosicaoTooltip:$(idObjetoReferencia)
+				});
+			}
+			//remove comportamento de exibir mensagem de erro típica do html5
+			$('form:visible').attr('novalidate','');
+			if (''){
+				$(idObjetoReferencia).attr('aria-required','true').attr('required','');
+			}
+		});		
+	})(jQuery);
+	
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+		
+		
+	
+
+
+
+
+
+
+	
+	
+		
+		
+			
+				<tr class="">
+				
+			
+		
+		
+		
+		  <td id="" width="150" valign="">
+			
+			  
+		  	  
+				
+				<label for="iddados.buscaEmenta" class="" style="float:left;font-weight:bold;">Ementa</label><div style="text-align:right;font-weight:bold;">: </div>
+			  
+		      
+		    
+		  </td>
+		
+		
+		
+		  
+		  
+		    <td valign="">
+		  
+		
+			
+	
+	
+	
+	
+	
+	<input type="text" name="dados.buscaEmenta" size="100%" value="pregão" formatType="TEXT" formato="120" obrigatorio="" rotulo="Ementa" onkeypress="CT_KPS(this, event);" onblur="CT_BLR(this);" onkeydown="CT_KDN(this, event);" onmousemove="CT_MMOV(this, event);" onmouseout="CT_MOUT(this, event);" onmouseover="CT_MOV(this, event);" onfocus="C_OFC(this, event);" style="" class="spwCampoTexto " id="iddados.buscaEmenta" title="" alt="">
+		
+	
+	
+	
+		
+	    
+    
+	
+	
+	
+	
+		
+		</td>
+		
+			</tr>
+		
+	
+	
+
+
+
+
+
+					
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+	
+
+
+
+	
+
+
+<style>
+	/* remove borda vermelha de elementos required */
+	input:invalid {
+		box-shadow:none;
+	}
+</style>
+
+<script type="text/javascript">
+	(function($){
+		$(function() {
+			var saj = $.saj;
+			var id = 'iddados.nuProcOrigem';
+			var idObjetoReferencia = '#' + id;
+			if ('' !== '' && !false) {
+				$(idObjetoReferencia).registrarTooltip({
+					conteudoTooltip: '',
+					posicaoTooltip: 'direita',
+					objReferenciaPosicaoTooltip:$(idObjetoReferencia)
+				});
+			}
+			//remove comportamento de exibir mensagem de erro típica do html5
+			$('form:visible').attr('novalidate','');
+			if (''){
+				$(idObjetoReferencia).attr('aria-required','true').attr('required','');
+			}
+		});		
+	})(jQuery);
+	
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+		
+		
+	
+
+
+
+
+
+
+	
+	
+		
+		
+			
+				<tr class="">
+				
+			
+		
+		
+		
+		  <td id="" width="150" valign="">
+			
+			  
+		  	  
+				
+				<label for="iddados.nuProcOrigem" class="" style="float:left;font-weight:bold;">Número do recurso</label><div style="text-align:right;font-weight:bold;">: </div>
+			  
+		      
+		    
+		  </td>
+		
+		
+		
+		  
+		  
+		    <td valign="">
+		  
+		
+			
+	
+	
+	
+	
+	
+	<input type="text" name="dados.nuProcOrigem" size="100%" value="" formatType="TEXT" formato="120" obrigatorio="" rotulo="Número do recurso" onkeypress="CT_KPS(this, event);" onblur="CT_BLR(this);" onkeydown="CT_KDN(this, event);" onmousemove="CT_MMOV(this, event);" onmouseout="CT_MOUT(this, event);" onmouseover="CT_MOV(this, event);" onfocus="C_OFC(this, event);" style="" class="spwCampoTexto " id="iddados.nuProcOrigem" title="" alt="">
+		
+	
+	
+	
+		
+	    
+    
+	
+	
+	
+	
+		
+		</td>
+		
+			</tr>
+		
+	
+	
+
+
+
+
+
+					
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+	
+
+
+
+	
+
+
+<style>
+	/* remove borda vermelha de elementos required */
+	input:invalid {
+		box-shadow:none;
+	}
+</style>
+
+<script type="text/javascript">
+	(function($){
+		$(function() {
+			var saj = $.saj;
+			var id = 'iddados.nuRegistro';
+			var idObjetoReferencia = '#' + id;
+			if ('' !== '' && !false) {
+				$(idObjetoReferencia).registrarTooltip({
+					conteudoTooltip: '',
+					posicaoTooltip: 'direita',
+					objReferenciaPosicaoTooltip:$(idObjetoReferencia)
+				});
+			}
+			//remove comportamento de exibir mensagem de erro típica do html5
+			$('form:visible').attr('novalidate','');
+			if (''){
+				$(idObjetoReferencia).attr('aria-required','true').attr('required','');
+			}
+		});		
+	})(jQuery);
+	
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+		
+		
+	
+
+
+
+
+
+
+
+
+
+
+
+					
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+		
+		
+	
+
+
+
+
+
+
+	
+	
+		
+		
+			
+				<tr class="">
+				
+			
+		
+		
+		
+		  <td id="" width="150" valign="">
+			
+			  
+		  	  
+				
+				<label for="cjsg.consultaCompleta.label.relator" class="" style="float:left;font-weight:bold;">Relator(a)</label><div style="text-align:right;font-weight:bold;">: </div>
+			  
+		      
+		    
+		  </td>
+		
+		
+		
+		  
+		  
+		    <td valign="">
+		  
+		
+			
+	
+	
+	
+	
+	
+	<table cellpadding="0" cellspacing="0" border="0" width="518">
+		<tr>
+			<td>
+				
+				
+				
+						
+
+
+
+
+
+
+
+<table width="100%" cellspacing="0" cellpadding="0">
+	<tr>
+		<td class="inputSelectPersonalizado" width="*">
+			
+							
+								
+								
+								
+							<script>
+
+var agenteNomeCamposArray = new Array();
+ agenteNomeCamposArray[0] = 'codigoCr';
+ agenteNomeCamposArray[1] = 'codigoTr';
+ agenteNomeCamposArray[2] = 'nmAgente';
+ var codigoCrNomeCamposArray = agenteNomeCamposArray;
+ var codigoTrNomeCamposArray = agenteNomeCamposArray;
+ var nmAgenteNomeCamposArray = agenteNomeCamposArray;</script>
+
+<table class="spwInputSelect" width="100%" border="0" cellspacing="0" cellpadding="0" id="agente" idPai="null" filtroPai="null" url="jsp/search/searchAgente.jsp" input-select="agente" property="dados.agentes" name="codigoCr" title="Relatores" ctxPath="/cjsg" multiplaSelecao="true"  useAction="false" bindings="&bind_codigoCr=codigoCr&bind_codigoTr=codigoTr&bind_nmAgente=nmAgente"  entityPKClass="agentePK" idIframe="" altura="300" largura="500" useModulo="true" desabilitarSelecionados="false" carregaFilho="false"><tbody>
+<input type="hidden" name="agenteSelectedEntitiesList"  value="" id="agenteSelectedEntitiesList" />
+<input type="hidden" name="contadoragente"  value="0" id="contadoragente" />
+<input type="hidden" name="contadorMaioragente"  value="0" id="contadorMaioragente" />
+    <tr>
+								<td >
+            <input type="text" name="codigoCr" id="codigoCr" bindingReference="codigoCr" value="" formatType="TEXT" obrigatorio="false" pk="true" onkeypress="CT_KPS(this, event);" onblur="CT_BLR(this);" onkeydown="CT_KDN(this, event);" onmousemove="CT_MMOV(this, event);" onmouseout="CT_MOUT(this, event);" onmouseover="CT_MOV(this, event);" onfocus="C_OFC(this, event);" onchange="IS_request('agente','/AjaxServlet.ajax', 'agente', 'codigoCr', this.value,'/cjsg','jsp/search/searchAgente.jsp', 'true', 'Relatores','300','500', '&bind_codigoCr=codigoCr&bind_codigoTr=codigoTr&bind_nmAgente=nmAgente', 'false', event, 'InputSelectAutoComplete', '','false'); " style="width:100%" class="hidden" input-select="agente" idIframe=""></td>
+								<td >
+            <input type="text" name="codigoTr" id="codigoTr" bindingReference="codigoTr" value="" formatType="TEXT" obrigatorio="false" pk="true" onkeypress="CT_KPS(this, event);" onblur="CT_BLR(this);" onkeydown="CT_KDN(this, event);" onmousemove="CT_MMOV(this, event);" onmouseout="CT_MOUT(this, event);" onmouseover="CT_MOV(this, event);" onfocus="C_OFC(this, event);" onchange="IS_request('agente','/AjaxServlet.ajax', 'agente', 'codigoTr', this.value,'/cjsg','jsp/search/searchAgente.jsp', 'true', 'Relatores','300','500', '&bind_codigoCr=codigoCr&bind_codigoTr=codigoTr&bind_nmAgente=nmAgente', 'false', event, 'InputSelectAutoComplete', '','false'); " style="width:100%" class="hidden" input-select="agente" idIframe=""></td>
+								<td >
+            <input type="text" name="nmAgente" id="nmAgente" bindingReference="nmAgente" value="" formatType="TEXT" obrigatorio="false" onkeypress="CT_KPS(this, event);" onblur="CT_BLR(this);" onkeydown="CT_KDN(this, event);" onmousemove="CT_MMOV(this, event);" onmouseout="CT_MOUT(this, event);" onmouseover="CT_MOV(this, event);" onfocus="C_OFC(this, event);" onchange="IS_request('agente','/AjaxServlet.ajax', 'agente', 'nmAgente', this.value,'/cjsg','jsp/search/searchAgente.jsp', 'true', 'Relatores','300','500', '&bind_codigoCr=codigoCr&bind_codigoTr=codigoTr&bind_nmAgente=nmAgente', 'false', event, 'InputSelectAutoComplete', '','false'); " style="width: 477px;" input-select="agente" idIframe=""></td>
+							
+        <td width="20" align="center"><img src="/cjsg/imagens/spw/botProcurar.gif" width="16" height="17" border="0" title="Abre a consulta" onmouseover="IH_mOver(this)" onmouseout="IH_mOut(this)" onclick="IS_request('agente','/AjaxServlet.ajax', 'agente', 'codigoCr','','/cjsg','jsp/search/searchAgente.jsp', 'true', 'Relatores','300','500', '&bind_codigoCr=codigoCr&bind_codigoTr=codigoTr&bind_nmAgente=nmAgente', 'true', event, 'InputSelectSearchGrid','','false')" ><img src="/cjsg/imagens/spw/botProcurar-d.gif" width="16" height="17" border="0" style="display:none" >
+        </td>
+    </tr>
+</tbody>
+</table>
+<script>
+
+</script>
+
+						
+		</td>
+		<td width="16" valign="middle">
+			<img src="/cjsg/imagens/spw/botLimpar.gif" width="16" height="17" border="0" title="Limpar campo"
+				onclick="jQuery.saj.limparInputSelect('agente');"
+				onmouseout="IH_mOut(this)" onmouseover="IH_mOver(this)"
+				style="cursor:pointer;" id="agenteLimpar" />
+		</td>
+	</tr>
+</table>
+
+					
+				
+			</td>
+		</tr>
+	  </table>
+	
+	
+	
+	
+	
+	
+		
+		</td>
+		
+			</tr>
+		
+	
+	
+
+
+
+					
+					
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+		
+		
+	
+
+
+
+
+
+
+	
+	
+		
+		
+			
+				<tr class="">
+				
+			
+		
+		
+		
+		  <td id="" width="150" valign="">
+			
+			  
+		  	  
+				
+				<label for="cjsg.consultaCompleta.label.juizProlator" class="" style="float:left;font-weight:bold;">Magistrado prolator</label><div style="text-align:right;font-weight:bold;">: </div>
+			  
+		      
+		    
+		  </td>
+		
+		
+		
+		  
+		  
+		    <td valign="">
+		  
+		
+			
+	
+	
+	
+	
+	
+	<table cellpadding="0" cellspacing="0" border="0" width="518">
+		<tr>
+			<td>
+				
+				
+				
+						
+
+
+
+
+
+
+
+<table width="100%" cellspacing="0" cellpadding="0">
+	<tr>
+		<td class="inputSelectPersonalizado" width="*">
+			
+							
+								
+								
+								
+							<script>
+
+var juizProlatorNomeCamposArray = new Array();
+ juizProlatorNomeCamposArray[0] = 'codigoJuizCr';
+ juizProlatorNomeCamposArray[1] = 'codigoJuizTr';
+ juizProlatorNomeCamposArray[2] = 'nmJuiz';
+ var codigoJuizCrNomeCamposArray = juizProlatorNomeCamposArray;
+ var codigoJuizTrNomeCamposArray = juizProlatorNomeCamposArray;
+ var nmJuizNomeCamposArray = juizProlatorNomeCamposArray;</script>
+
+<table class="spwInputSelect" width="100%" border="0" cellspacing="0" cellpadding="0" id="juizProlator" idPai="null" filtroPai="null" url="jsp/search/searchJuizProlator.jsp" input-select="juizProlator" property="dados.juizesProlatores" name="codigoJuizCr" title="Juizes prolatores" ctxPath="/cjsg" multiplaSelecao="true"  useAction="false" bindings="&bind_codigoJuizCr=codigoJuizCr&bind_codigoJuizTr=codigoJuizTr&bind_nmJuiz=nmJuiz"  entityPKClass="agentePK" idIframe="" altura="300" largura="500" useModulo="true" desabilitarSelecionados="false" carregaFilho="false"><tbody>
+<input type="hidden" name="juizProlatorSelectedEntitiesList"  value="" id="juizProlatorSelectedEntitiesList" />
+<input type="hidden" name="contadorjuizProlator"  value="0" id="contadorjuizProlator" />
+<input type="hidden" name="contadorMaiorjuizProlator"  value="0" id="contadorMaiorjuizProlator" />
+    <tr>
+								<td >
+            <input type="text" name="codigoJuizCr" id="codigoJuizCr" bindingReference="codigoJuizCr" value="" formatType="TEXT" obrigatorio="false" pk="true" onkeypress="CT_KPS(this, event);" onblur="CT_BLR(this);" onkeydown="CT_KDN(this, event);" onmousemove="CT_MMOV(this, event);" onmouseout="CT_MOUT(this, event);" onmouseover="CT_MOV(this, event);" onfocus="C_OFC(this, event);" onchange="IS_request('juizProlator','/AjaxServlet.ajax', 'juizProlator', 'codigoJuizCr', this.value,'/cjsg','jsp/search/searchJuizProlator.jsp', 'true', 'Juizes prolatores','300','500', '&bind_codigoJuizCr=codigoJuizCr&bind_codigoJuizTr=codigoJuizTr&bind_nmJuiz=nmJuiz', 'false', event, 'InputSelectAutoComplete', '','false'); " style="width:100%" class="hidden" input-select="juizProlator" idIframe=""></td>
+								<td >
+            <input type="text" name="codigoJuizTr" id="codigoJuizTr" bindingReference="codigoJuizTr" value="" formatType="TEXT" obrigatorio="false" pk="true" onkeypress="CT_KPS(this, event);" onblur="CT_BLR(this);" onkeydown="CT_KDN(this, event);" onmousemove="CT_MMOV(this, event);" onmouseout="CT_MOUT(this, event);" onmouseover="CT_MOV(this, event);" onfocus="C_OFC(this, event);" onchange="IS_request('juizProlator','/AjaxServlet.ajax', 'juizProlator', 'codigoJuizTr', this.value,'/cjsg','jsp/search/searchJuizProlator.jsp', 'true', 'Juizes prolatores','300','500', '&bind_codigoJuizCr=codigoJuizCr&bind_codigoJuizTr=codigoJuizTr&bind_nmJuiz=nmJuiz', 'false', event, 'InputSelectAutoComplete', '','false'); " style="width:100%" class="hidden" input-select="juizProlator" idIframe=""></td>
+								<td >
+            <input type="text" name="nmJuiz" id="nmJuiz" bindingReference="nmJuiz" value="" formatType="TEXT" obrigatorio="false" onkeypress="CT_KPS(this, event);" onblur="CT_BLR(this);" onkeydown="CT_KDN(this, event);" onmousemove="CT_MMOV(this, event);" onmouseout="CT_MOUT(this, event);" onmouseover="CT_MOV(this, event);" onfocus="C_OFC(this, event);" onchange="IS_request('juizProlator','/AjaxServlet.ajax', 'juizProlator', 'nmJuiz', this.value,'/cjsg','jsp/search/searchJuizProlator.jsp', 'true', 'Juizes prolatores','300','500', '&bind_codigoJuizCr=codigoJuizCr&bind_codigoJuizTr=codigoJuizTr&bind_nmJuiz=nmJuiz', 'false', event, 'InputSelectAutoComplete', '','false'); " style="width: 477px;" input-select="juizProlator" idIframe=""></td>
+							
+        <td width="20" align="center"><img src="/cjsg/imagens/spw/botProcurar.gif" width="16" height="17" border="0" title="Abre a consulta" onmouseover="IH_mOver(this)" onmouseout="IH_mOut(this)" onclick="IS_request('juizProlator','/AjaxServlet.ajax', 'juizProlator', 'codigoJuizCr','','/cjsg','jsp/search/searchJuizProlator.jsp', 'true', 'Juizes prolatores','300','500', '&bind_codigoJuizCr=codigoJuizCr&bind_codigoJuizTr=codigoJuizTr&bind_nmJuiz=nmJuiz', 'true', event, 'InputSelectSearchGrid','','false')" ><img src="/cjsg/imagens/spw/botProcurar-d.gif" width="16" height="17" border="0" style="display:none" >
+        </td>
+    </tr>
+</tbody>
+</table>
+<script>
+
+</script>
+
+						
+		</td>
+		<td width="16" valign="middle">
+			<img src="/cjsg/imagens/spw/botLimpar.gif" width="16" height="17" border="0" title="Limpar campo"
+				onclick="jQuery.saj.limparInputSelect('juizProlator');"
+				onmouseout="IH_mOut(this)" onmouseover="IH_mOver(this)"
+				style="cursor:pointer;" id="juizLimpar" />
+		</td>
+	</tr>
+</table>
+
+					
+				
+			</td>
+		</tr>
+	  </table>
+	
+	
+	
+	
+	
+	
+		
+		</td>
+		
+			</tr>
+		
+	
+	
+
+
+
+					
+					
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+		
+		
+	
+
+
+
+
+
+
+	
+	
+		
+		
+			
+				<tr class="">
+				
+			
+		
+		
+		
+		  <td id="" width="150" valign="">
+			
+			  
+		  	  
+				
+				<label for="classes_selectionText" class="" style="float:left;font-weight:bold;">Classe</label><div style="text-align:right;font-weight:bold;">: </div>
+			  
+		      
+		    
+		  </td>
+		
+		
+		
+		  
+		  
+		    <td valign="">
+		  
+		
+			
+	
+	
+	
+	
+	
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table id="classesId" cellspacing="0" cellpadding="0" width="517" class="treeSelect">
+	<tr>
+		<td width="*">
+			<table cellspacing="0" cellpadding="0" width="100%">
+				<tr>
+					<td>
+						<input type="hidden" name="classesTreeSelection.values" value="" id="classes">
+						<span id="classes_action" value="/cjsg/classesTreeSelect.do" />
+						
+						<input type="text" name="classesTreeSelection.text" value="" formatType="TEXT" onkeypress="CT_KPS(this, event);" onblur="CT_BLR(this);" onkeydown="CT_KDN(this, event);" onmousemove="CT_MMOV(this, event);" onmouseout="CT_MOUT(this, event);" onmouseover="CT_MOV(this, event);" onfocus="C_OFC(this, event);" onchange="$.saj.tree.onTextPropertyChangeEvent({data:{ campoId: 'classes', 
+								treeSelectId: 'classesId',
+								url: '/cjsg/classesTreeSelect.do', 
+								processandoImgUrl: '/cjsg/imagens/spw/processandoNovo.gif', 
+								width: 600,
+								expectedHeight: 400, 
+								reload: '' }}, event);" style="width:100%;" id="classes_selectionText">
+					     
+					</td>
+					<td align="center" width="20">
+						<img id="botaoProcurar_classes"
+						src="/cjsg/imagens/spw/botProcurar.gif" class="treeSelect_botaoHabilitado" height="17" border="0" width="16" title="Abre a consulta" style="cursor: pointer; margin-left: 4px;" onmouseout="IH_mOut(this)" onmouseover="IH_mOver(this)" /><img
+						src="/cjsg/imagens/spw/botProcurar-d.gif" class="treeSelect_botaoDesabilitado" height="17" border="0" width="16" style="display:none; margin-left: 8px;" />
+					</td>
+				</tr>
+			</table>
+        </td>
+		<td width="16" valign="middle">
+			<img id="botaoLimpar_classes" 
+			src="/cjsg/imagens/spw/botLimpar.gif" class="treeSelect_botaoHabilitado" height="17" width="16" border="0" title="Limpa campo" onmouseout="IH_mOut(this)" onmouseover="IH_mOver(this)" /><img
+			src="/cjsg/imagens/spw/botLimpar-d.gif" class="treeSelect_botaoDesabilitado" height="17" width="16" border="0" style="display:none" />
+		</td>
+		
+		
+    </tr>
+</table>
+<script>
+	(function($) {
+				
+		var bindTreeSelect = function() {
+			var options = {
+				campoId: 'classes',
+				treeSelectId: 'classesId',
+				url: '/cjsg/classesTreeSelect.do',
+				processandoImgUrl: '/cjsg/imagens/spw/processandoNovo.gif',
+				width: 600,
+				expectedHeight: 400,
+				reload: '',
+				mostrarBotoesSelecaoRapida: true
+			};
+
+			$.saj.tree.updateSelectionText(options);
+			
+			$('#botaoProcurar_classes').bind('click', options, $.saj.tree.onPopupEvent);
+			$('#botaoLimpar_classes').bind('click', options, $.saj.tree.onClearSelection);
+			
+			
+		};
+
+		bindTreeSelect();
+
+		
+		
+	})(jQuery);
+</script>
+	
+
+	
+	
+	
+	
+	
+	
+		
+		</td>
+		
+			</tr>
+		
+	
+	
+
+
+
+					
+					
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+		
+		
+	
+
+
+
+
+
+
+	
+	
+		
+		
+			
+				<tr class="">
+				
+			
+		
+		
+		
+		  <td id="" width="150" valign="">
+			
+			  
+		  	  
+				
+				<label for="assuntos_selectionText" class="" style="float:left;font-weight:bold;">Assunto</label><div style="text-align:right;font-weight:bold;">: </div>
+			  
+		      
+		    
+		  </td>
+		
+		
+		
+		  
+		  
+		    <td valign="">
+		  
+		
+			
+	
+	
+	
+	
+	
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table id="assuntosId" cellspacing="0" cellpadding="0" width="517" class="treeSelect">
+	<tr>
+		<td width="*">
+			<table cellspacing="0" cellpadding="0" width="100%">
+				<tr>
+					<td>
+						<input type="hidden" name="assuntosTreeSelection.values" value="" id="assuntos">
+						<span id="assuntos_action" value="/cjsg/assuntosTreeSelect.do" />
+						
+						<input type="text" name="assuntosTreeSelection.text" value="" formatType="TEXT" onkeypress="CT_KPS(this, event);" onblur="CT_BLR(this);" onkeydown="CT_KDN(this, event);" onmousemove="CT_MMOV(this, event);" onmouseout="CT_MOUT(this, event);" onmouseover="CT_MOV(this, event);" onfocus="C_OFC(this, event);" onchange="$.saj.tree.onTextPropertyChangeEvent({data:{ campoId: 'assuntos', 
+								treeSelectId: 'assuntosId',
+								url: '/cjsg/assuntosTreeSelect.do', 
+								processandoImgUrl: '/cjsg/imagens/spw/processandoNovo.gif', 
+								width: 600,
+								expectedHeight: 400, 
+								reload: '' }}, event);" style="width:100%;" id="assuntos_selectionText">
+					     
+					</td>
+					<td align="center" width="20">
+						<img id="botaoProcurar_assuntos"
+						src="/cjsg/imagens/spw/botProcurar.gif" class="treeSelect_botaoHabilitado" height="17" border="0" width="16" title="Abre a consulta" style="cursor: pointer; margin-left: 4px;" onmouseout="IH_mOut(this)" onmouseover="IH_mOver(this)" /><img
+						src="/cjsg/imagens/spw/botProcurar-d.gif" class="treeSelect_botaoDesabilitado" height="17" border="0" width="16" style="display:none; margin-left: 8px;" />
+					</td>
+				</tr>
+			</table>
+        </td>
+		<td width="16" valign="middle">
+			<img id="botaoLimpar_assuntos" 
+			src="/cjsg/imagens/spw/botLimpar.gif" class="treeSelect_botaoHabilitado" height="17" width="16" border="0" title="Limpa campo" onmouseout="IH_mOut(this)" onmouseover="IH_mOver(this)" /><img
+			src="/cjsg/imagens/spw/botLimpar-d.gif" class="treeSelect_botaoDesabilitado" height="17" width="16" border="0" style="display:none" />
+		</td>
+		
+		
+    </tr>
+</table>
+<script>
+	(function($) {
+				
+		var bindTreeSelect = function() {
+			var options = {
+				campoId: 'assuntos',
+				treeSelectId: 'assuntosId',
+				url: '/cjsg/assuntosTreeSelect.do',
+				processandoImgUrl: '/cjsg/imagens/spw/processandoNovo.gif',
+				width: 600,
+				expectedHeight: 400,
+				reload: '',
+				mostrarBotoesSelecaoRapida: true
+			};
+
+			$.saj.tree.updateSelectionText(options);
+			
+			$('#botaoProcurar_assuntos').bind('click', options, $.saj.tree.onPopupEvent);
+			$('#botaoLimpar_assuntos').bind('click', options, $.saj.tree.onClearSelection);
+			
+			
+		};
+
+		bindTreeSelect();
+
+		
+		
+	})(jQuery);
+</script>
+	
+
+	
+	
+	
+	
+	
+	
+		
+		</td>
+		
+			</tr>
+		
+	
+	
+
+
+
+					
+					
+						
+					
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+		
+		
+	
+
+
+
+
+
+
+	
+	
+		
+		
+			
+				<tr class="">
+				
+			
+		
+		
+		
+		  <td id="" width="150" valign="">
+			
+			  
+		  	  
+				
+				<label for="secoes_selectionText" class="" style="float:left;font-weight:bold;">Órgão julgador</label><div style="text-align:right;font-weight:bold;">: </div>
+			  
+		      
+		    
+		  </td>
+		
+		
+		
+		  
+		  
+		    <td valign="">
+		  
+		
+			
+	
+	
+	
+	
+	
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table id="secaoId" cellspacing="0" cellpadding="0" width="517" class="treeSelect">
+	<tr>
+		<td width="*">
+			<table cellspacing="0" cellpadding="0" width="100%">
+				<tr>
+					<td>
+						<input type="hidden" name="secoesTreeSelection.values" value="" id="secoes">
+						<span id="secoes_action" value="/cjsg/secaoTreeSelect.do" />
+						
+						<input type="text" name="secoesTreeSelection.text" value="" formatType="TEXT" onkeypress="CT_KPS(this, event);" onblur="CT_BLR(this);" onkeydown="CT_KDN(this, event);" onmousemove="CT_MMOV(this, event);" onmouseout="CT_MOUT(this, event);" onmouseover="CT_MOV(this, event);" onfocus="C_OFC(this, event);" onchange="$.saj.tree.onTextPropertyChangeEvent({data:{ campoId: 'secoes', 
+								treeSelectId: 'secaoId',
+								url: '/cjsg/secaoTreeSelect.do', 
+								processandoImgUrl: '/cjsg/imagens/spw/processandoNovo.gif', 
+								width: 600,
+								expectedHeight: 400, 
+								reload: '' }}, event);" style="width:100%;" id="secoes_selectionText">
+					     
+					</td>
+					<td align="center" width="20">
+						<img id="botaoProcurar_secoes"
+						src="/cjsg/imagens/spw/botProcurar.gif" class="treeSelect_botaoHabilitado" height="17" border="0" width="16" title="Abre a consulta" style="cursor: pointer; margin-left: 4px;" onmouseout="IH_mOut(this)" onmouseover="IH_mOver(this)" /><img
+						src="/cjsg/imagens/spw/botProcurar-d.gif" class="treeSelect_botaoDesabilitado" height="17" border="0" width="16" style="display:none; margin-left: 8px;" />
+					</td>
+				</tr>
+			</table>
+        </td>
+		<td width="16" valign="middle">
+			<img id="botaoLimpar_secoes" 
+			src="/cjsg/imagens/spw/botLimpar.gif" class="treeSelect_botaoHabilitado" height="17" width="16" border="0" title="Limpa campo" onmouseout="IH_mOut(this)" onmouseover="IH_mOver(this)" /><img
+			src="/cjsg/imagens/spw/botLimpar-d.gif" class="treeSelect_botaoDesabilitado" height="17" width="16" border="0" style="display:none" />
+		</td>
+		
+		
+    </tr>
+</table>
+<script>
+	(function($) {
+				
+		var bindTreeSelect = function() {
+			var options = {
+				campoId: 'secoes',
+				treeSelectId: 'secaoId',
+				url: '/cjsg/secaoTreeSelect.do',
+				processandoImgUrl: '/cjsg/imagens/spw/processandoNovo.gif',
+				width: 600,
+				expectedHeight: 400,
+				reload: '',
+				mostrarBotoesSelecaoRapida: true
+			};
+
+			$.saj.tree.updateSelectionText(options);
+			
+			$('#botaoProcurar_secoes').bind('click', options, $.saj.tree.onPopupEvent);
+			$('#botaoLimpar_secoes').bind('click', options, $.saj.tree.onClearSelection);
+			
+			
+		};
+
+		bindTreeSelect();
+
+		
+		
+	})(jQuery);
+</script>
+	
+
+	
+	
+	
+	
+	
+	
+		
+		</td>
+		
+			</tr>
+		
+	
+	
+
+
+
+				
+					
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+		
+		
+	
+
+
+
+
+
+
+	
+	
+		
+		
+			
+				<tr class="">
+				
+			
+		
+		
+		
+		  <td id="" width="150" valign="">
+			
+			  
+		  	  
+				
+				<label for="cjsg.consultaCompleta.label.dtJulgamento" class="" style="float:left;font-weight:bold;">Data do julgamento</label><div style="text-align:right;font-weight:bold;">: </div>
+			  
+		      
+		    
+		  </td>
+		
+		
+		
+		  
+		  
+		    <td valign="">
+		  
+		
+			
+	
+	
+	
+	
+	
+	<table cellpadding="0" cellspacing="0" border="0" width="600">
+		<tr>
+			<td>
+				
+				
+				
+							
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+	
+
+
+<style>
+	/* remove borda vermelha de elementos required */
+	input:invalid {
+		box-shadow:none;
+	}
+</style>
+
+<script type="text/javascript">
+	(function($){
+		$(function() {
+			var saj = $.saj;
+			var id = 'iddados.dtJulgamentoInicio';
+			var idObjetoReferencia = '#' + id;
+			if ('' !== '' && !false) {
+				$(idObjetoReferencia).registrarTooltip({
+					conteudoTooltip: '',
+					posicaoTooltip: 'direita',
+					objReferenciaPosicaoTooltip:$(idObjetoReferencia)
+				});
+			}
+			//remove comportamento de exibir mensagem de erro típica do html5
+			$('form:visible').attr('novalidate','');
+			if (''){
+				$(idObjetoReferencia).attr('aria-required','true').attr('required','');
+			}
+		});		
+	})(jQuery);
+	
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+		
+		
+	
+
+
+
+
+
+
+	
+	
+	
+	
+	
+		<span id="dtJulgamentoInicio">
+		
+	
+	
+	<input type="text" name="dados.dtJulgamentoInicio" size="" value="01/01/2025" formatType="DATE" formato="" obrigatorio="" rotulo="(dd/mm/aaaa) " onkeypress="CD_KPS(this, event);" onblur="CD_BLR(this);" onkeydown="CD_KDN(this, event);" onmousemove="CD_MMOV(this, event);" onmouseout="CD_MOUT(this, event);" onmouseover="CD_MOV(this, event);" onfocus="CD_OFC(this, event);" style="" class="spwCampoTexto " id="iddados.dtJulgamentoInicio" title="" alt="">
+		
+	
+	
+	
+		
+	    
+    
+	
+	
+	
+		
+	
+	
+	
+	
+		</span>
+	
+
+
+
+
+
+							até
+							
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+	
+
+
+<style>
+	/* remove borda vermelha de elementos required */
+	input:invalid {
+		box-shadow:none;
+	}
+</style>
+
+<script type="text/javascript">
+	(function($){
+		$(function() {
+			var saj = $.saj;
+			var id = 'iddados.dtJulgamentoFim';
+			var idObjetoReferencia = '#' + id;
+			if ('' !== '' && !false) {
+				$(idObjetoReferencia).registrarTooltip({
+					conteudoTooltip: '',
+					posicaoTooltip: 'direita',
+					objReferenciaPosicaoTooltip:$(idObjetoReferencia)
+				});
+			}
+			//remove comportamento de exibir mensagem de erro típica do html5
+			$('form:visible').attr('novalidate','');
+			if (''){
+				$(idObjetoReferencia).attr('aria-required','true').attr('required','');
+			}
+		});		
+	})(jQuery);
+	
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+		
+		
+	
+
+
+
+
+
+
+	
+	
+	
+	
+	
+		<span id="dtJulgamentoFim">
+		
+	
+	
+	<input type="text" name="dados.dtJulgamentoFim" size="" value="30/06/2025" formatType="DATE" formato="" obrigatorio="" rotulo="(dd/mm/aaaa) " onkeypress="CD_KPS(this, event);" onblur="CD_BLR(this);" onkeydown="CD_KDN(this, event);" onmousemove="CD_MMOV(this, event);" onmouseout="CD_MOUT(this, event);" onmouseover="CD_MOV(this, event);" onfocus="CD_OFC(this, event);" style="" class="spwCampoTexto " id="iddados.dtJulgamentoFim" title="" alt="">
+		
+	
+	
+	
+		
+	    
+    
+	
+	
+	
+		
+	
+	
+	
+	
+		</span>
+	
+
+
+
+
+
+							<span id="dtJulgamentoFormato"> 
+								(dd/mm/aaaa) 
+							</span>
+					
+				
+			</td>
+		</tr>
+	  </table>
+	
+	
+	
+	
+	
+	
+		
+		</td>
+		
+			</tr>
+		
+	
+	
+
+
+	
+				
+					
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+		
+		
+	
+
+
+
+
+
+
+	
+	
+		
+		
+			
+				<tr class="">
+				
+			
+		
+		
+		
+		  <td id="" width="150" valign="">
+			
+			  
+		  	  
+				
+				<label for="cjsg.consultaCompleta.label.dtPublicacao" class="" style="float:left;font-weight:bold;">Data de publicação</label><div style="text-align:right;font-weight:bold;">: </div>
+			  
+		      
+		    
+		  </td>
+		
+		
+		
+		  
+		  
+		    <td valign="">
+		  
+		
+			
+	
+	
+	
+	
+	
+	<table cellpadding="0" cellspacing="0" border="0" width="600">
+		<tr>
+			<td>
+				
+				
+				
+						
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+	
+
+
+<style>
+	/* remove borda vermelha de elementos required */
+	input:invalid {
+		box-shadow:none;
+	}
+</style>
+
+<script type="text/javascript">
+	(function($){
+		$(function() {
+			var saj = $.saj;
+			var id = 'iddados.dtPublicacaoInicio';
+			var idObjetoReferencia = '#' + id;
+			if ('' !== '' && !false) {
+				$(idObjetoReferencia).registrarTooltip({
+					conteudoTooltip: '',
+					posicaoTooltip: 'direita',
+					objReferenciaPosicaoTooltip:$(idObjetoReferencia)
+				});
+			}
+			//remove comportamento de exibir mensagem de erro típica do html5
+			$('form:visible').attr('novalidate','');
+			if (''){
+				$(idObjetoReferencia).attr('aria-required','true').attr('required','');
+			}
+		});		
+	})(jQuery);
+	
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+		
+		
+	
+
+
+
+
+
+
+	
+	
+	
+	
+	
+		<span id="dtPublicacaoInicio">
+		
+	
+	
+	<input type="text" name="dados.dtPublicacaoInicio" size="" value="" formatType="DATE" formato="" obrigatorio="" rotulo="(dd/mm/aaaa) " onkeypress="CD_KPS(this, event);" onblur="CD_BLR(this);" onkeydown="CD_KDN(this, event);" onmousemove="CD_MMOV(this, event);" onmouseout="CD_MOUT(this, event);" onmouseover="CD_MOV(this, event);" onfocus="CD_OFC(this, event);" style="" class="spwCampoTexto " id="iddados.dtPublicacaoInicio" title="" alt="">
+		
+	
+	
+	
+		
+	    
+    
+	
+	
+	
+		
+	
+	
+	
+	
+		</span>
+	
+
+
+
+
+
+						até
+						
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+	
+
+
+<style>
+	/* remove borda vermelha de elementos required */
+	input:invalid {
+		box-shadow:none;
+	}
+</style>
+
+<script type="text/javascript">
+	(function($){
+		$(function() {
+			var saj = $.saj;
+			var id = 'iddados.dtPublicacaoFim';
+			var idObjetoReferencia = '#' + id;
+			if ('' !== '' && !false) {
+				$(idObjetoReferencia).registrarTooltip({
+					conteudoTooltip: '',
+					posicaoTooltip: 'direita',
+					objReferenciaPosicaoTooltip:$(idObjetoReferencia)
+				});
+			}
+			//remove comportamento de exibir mensagem de erro típica do html5
+			$('form:visible').attr('novalidate','');
+			if (''){
+				$(idObjetoReferencia).attr('aria-required','true').attr('required','');
+			}
+		});		
+	})(jQuery);
+	
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+		
+		
+	
+
+
+
+
+
+
+	
+	
+	
+	
+	
+		<span id="dtPublicacaoFim">
+		
+	
+	
+	<input type="text" name="dados.dtPublicacaoFim" size="" value="" formatType="DATE" formato="" obrigatorio="" rotulo="(dd/mm/aaaa) " onkeypress="CD_KPS(this, event);" onblur="CD_BLR(this);" onkeydown="CD_KDN(this, event);" onmousemove="CD_MMOV(this, event);" onmouseout="CD_MOUT(this, event);" onmouseover="CD_MOV(this, event);" onfocus="CD_OFC(this, event);" style="" class="spwCampoTexto " id="iddados.dtPublicacaoFim" title="" alt="">
+		
+	
+	
+	
+		
+	    
+    
+	
+	
+	
+		
+	
+	
+	
+	
+		</span>
+	
+
+
+
+
+
+						<span id="dtPublicacaoFormato">
+							(dd/mm/aaaa) 
+						</span>
+					
+				
+			</td>
+		</tr>
+	  </table>
+	
+	
+	
+	
+	
+	
+		
+		</td>
+		
+			</tr>
+		
+	
+	
+
+
+
+					
+					
+					
+					
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+		
+		
+	
+
+
+
+
+
+
+	
+	
+		
+		
+			
+				<tr class="">
+				
+			
+		
+		
+		
+		  <td id="" width="150" valign="">
+			
+			  
+		  	  
+				
+				<label for="cjsg.consultaCompleta.label.origem" class="" style="float:left;font-weight:bold;">Origem</label><div style="text-align:right;font-weight:bold;">: </div>
+			  
+		      
+		    
+		  </td>
+		
+		
+		
+		  
+		  
+		    <td valign="">
+		  
+		
+			
+	
+	
+	
+	
+	
+	<table cellpadding="0" cellspacing="0" border="0" width="100%">
+		<tr>
+			<td>
+				
+				
+				
+						<input type="checkbox" name="dados.origensSelecionadas" value="T" checked="checked" id="origem2grau">
+						<label for="origem2grau">
+							2° grau
+						</label>
+						<input type="checkbox" name="dados.origensSelecionadas" value="R" id="origemRecursal">
+						<label for="origemRecursal">
+							
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+	
+		
+		
+					
+
+
+		
+
+
+Colégios Recursais
+
+
+						</label>
+					
+				
+			</td>
+		</tr>
+	  </table>
+	
+	
+	
+	
+	
+	
+		
+		</td>
+		
+			</tr>
+		
+	
+	
+
+
+
+					
+					
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+		
+		
+	
+
+
+
+
+
+
+	
+	
+		
+		
+			
+				<tr class="">
+				
+			
+		
+		
+		
+		  <td id="" width="150" valign="">
+			
+			  
+		  	  
+				
+				<label for="cjsg.consultaCompleta.label.tpDecisao" class="" style="float:left;font-weight:bold;">Tipo de Publicação</label><div style="text-align:right;font-weight:bold;">: </div>
+			  
+		      
+		    
+		  </td>
+		
+		
+		
+		  
+		  
+		    <td valign="">
+		  
+		
+			
+	
+	
+	
+	
+	
+	<table cellpadding="0" cellspacing="0" border="0" width="100%">
+		<tr>
+			<td>
+				
+				
+				
+						<div id="linhaTipoDecisao">
+							
+								<input type="checkbox" name="tipoDecisaoSelecionados" value="A" checked="checked" id="Acheckbox">
+								<label for="Acheckbox">
+									Acórdãos
+								</label>
+							
+						</div>
+					
+				
+			</td>
+		</tr>
+	  </table>
+	
+	
+	
+	
+	
+	
+		
+		</td>
+		
+			</tr>
+		
+	
+	
+
+
+
+					
+					
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+		
+		
+	
+
+
+
+
+
+
+	
+	
+		
+		
+			
+				<tr class="">
+				
+			
+		
+		
+		
+		  <td id="" width="150" valign="">
+			
+			  
+		  	  
+				
+				<label for="cjsg.consultaCompleta.label.ordenar" class="" style="float:left;font-weight:bold;">Ordenar por</label><div style="text-align:right;font-weight:bold;">: </div>
+			  
+		      
+		    
+		  </td>
+		
+		
+		
+		  
+		  
+		    <td valign="">
+		  
+		
+			
+	
+	
+	
+	
+	
+	<table cellpadding="0" cellspacing="0" border="0" width="600">
+		<tr>
+			<td>
+				
+				
+				
+						
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+	
+
+
+
+	
+
+
+
+	
+
+
+
+
+
+	<span id="">
+		<label for="id_cjsg.consultaCompleta.label.ordenardtPublicacao">
+			<input type="radio" name="dados.ordenarPor" id="id_cjsg.consultaCompleta.label.ordenardtPublicacao" value="dtPublicacao" style="vertical-align:middle;" onclick="" class="" title=""  checked/>
+			Data de publicação
+		</label>
+		
+	</span>
+
+
+						
+						
+						
+						
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+	
+
+
+
+	
+
+
+
+
+
+
+
+	<span id="">
+		<label for="id_cjsg.consultaCompleta.label.ordenarRelevancia">
+			<input type="radio" name="dados.ordenarPor" id="id_cjsg.consultaCompleta.label.ordenarRelevancia" value="relevancia" style="vertical-align:middle;" onclick="" class="" title=""  />
+			Relevância 
+		</label>
+		
+	</span>
+
+
+					
+				
+			</td>
+		</tr>
+	  </table>
+	
+	
+	
+	
+	
+	
+		
+		</td>
+		
+			</tr>
+		
+	
+	
+
+
+
+									
+				
+		</table>
+	</div>
+	
+	
+	
+
+
+				
+				
+				
+
+
+
+
+
+
+
+
+
+
+
+	<table id="" class="secaoBotoesBody" width="100%" style="" cellpadding="2" cellspacing="0" border="0">
+		<tr>
+ 			
+ 				<td width="150">&nbsp;</td>
+ 			
+			<td align="">
+			
+			    	
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+		
+	
+	<input type="submit" name="pbSubmit" value="Pesquisar" onclick="" onmouseover="B_mOver(this);" onmouseout="B_mOut(this);" onmouseover="B_mOver(this);" onmouseout="B_mOut(this);" class="spwBotaoDefault " id="pbSubmit">
+
+
+					
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+		
+	
+	
+	    
+	<input type="button" name="pbLimpar" value="Limpar" onclick="" onmouseover="B_mOver(this);" onmouseout="B_mOut(this);" class="spwBotao " id="pbLimpar">
+
+
+				
+			</td>
+		</tr>
+	</table>
+
+
+				
+				
+				
+			
+</form>
+
+			
+			
+			
+			<!-- Resultado consulta -->
+			
+				<!-- Tabs -->
+				<div id="tabs">
+					<ul>
+						
+							<li tipo="A" >
+								<a href="A">
+									<span  id="nomeAba-A" >Acórdãos(10)</span>
+									<input id="totalResultadoAba-A" type="hidden" value="10" />
+								</a> 
+							</li> 
+						
+					</ul>
+					
+						<div id="tabs-A">
+						
+						 
+							
+
+
+
+
+
+
+
+<div id="paginacaoSuperior-A" style="padding-bottom: 15px;" >
+	
+
+
+
+
+
+
+
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" >
+	<tr height="20">
+		<td bgcolor="#EEEEEE">
+			Resultados
+
+			<strong>
+				1 a 10
+			</strong>
+			de 10
+		</td>
+			
+		<td bgcolor="#EEEEEE" align="right">
+
+		<div class="trocaDePagina">
+		
+
+		
+		
+
+		
+		
+			
+		
+		
+			
+				
+					<span class="paginaAtual" >
+						1
+					</span>
+				
+				
+			
+		
+
+		
+
+		</div>
+
+		</td>
+	</tr>
+
+	<tr>
+		<td height="1" bgcolor="#999999" colspan="2"></td>
+	</tr>
+</table>
+&nbsp;
+</div>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+	<tr>
+		<td height="1" valign="top" id="tdResultados" width="*" >
+			<div id="divDadosResultado-A" >							
+				
+
+
+
+
+
+
+
+
+	<table cellspacing="0" cellpadding="0" class="" width="100%">
+		
+			<tr class="fundocinza1">
+				<td width="40" align="left" valign="top" class="ementaClass">
+					<strong>1&nbsp;-</strong>
+				</td>
+				<td valign="top">
+					<table cellspacing="0" cellpadding="0" width="100%"  >									
+						<tr class="ementaClass" >
+							<td colspan="2" align="left">
+								
+									<a class="esajLinkLogin downloadEmenta" style="vertical-align: top" title="Visualizar Inteiro Teor" cdAcordao="695750" cdForo="0" >
+										0714858-68.2017.8.02.0001
+									</a>
+									
+									<a class="downloadEmenta" cdAcordao="695750" cdForo="0">&nbsp;
+										<img src="imagens/saj/ico_pdf.gif" border="0" title="Visualizar inteiro teor"/> <span class="downloadEmenta"></span>
+									</a>
+									<a class="textoSemFormatacao" onclick="abrirPopUpDadosSemFormatacao(695750);" >&nbsp;										
+										<img src="imagens/saj/ico_txt.gif" border="0" title="Visualizar ementa sem formatação"/> <span class="textoSemFormatacao"></span>
+										
+
+
+
+
+
+
+<div id="dadosSemFormatacao_695750" style="display: none;" >									
+	<div id="textAreaDados_695750" class="mensagemSemFormatacao" >
+		DIREITO ADMINISTRATIVO. A&Ccedil;&Atilde;O DECLARAT&Oacute;RIA DE NULIDADE DE ATOS, PROCESSO E DECIS&Atilde;O ADMINISTRATIVA. CONTRATO ADMINISTRATIVO. INADIMPLEMENTO CONTRATUAL. SAN&Ccedil;&Otilde;ES ADMINISTRATIVAS. RECURSO CONHECIDO E PARCIALMENTE PROVIDO.
+I. CASO EM EXAME
+A&ccedil;&atilde;o de origem: A&ccedil;&atilde;o declarat&oacute;ria de nulidade de atos, processo e decis&atilde;o administrativa, com pedido subsidi&aacute;rio de revis&atilde;o de penalidade, ajuizada por empresa que alegou interpreta&ccedil;&atilde;o equivocada de edital de licita&ccedil;&atilde;o.
+O recurso: Apela&ccedil;&atilde;o interposta por Planet Graf - Com&eacute;rcio e Impress&atilde;o de Papel Ltda - ME contra senten&ccedil;a proferida pelo Ju&iacute;zo da 16&ordf; Vara C&iacute;vel da Capital, que julgou improcedentes os pedidos formulados na a&ccedil;&atilde;o origin&aacute;ria.
+Sum&aacute;ria descri&ccedil;&atilde;o do caso: A apelante participou de Preg&atilde;o Eletr&ocirc;nico (n&ordm; 10.180/2015) e, ap&oacute;s ser vencedora, n&atilde;o cumpriu o contrato por alegar equ&iacute;voco na interpreta&ccedil;&atilde;o do edital quanto &agrave; unidade de fornecimento de envelopes (caixa com 250 unidades versus unidade individual). A Administra&ccedil;&atilde;o aplicou penalidades de multa e suspens&atilde;o tempor&aacute;ria, as quais a empresa busca anular por meio da a&ccedil;&atilde;o judicial.
+H&aacute; tr&ecirc;s quest&otilde;es em discuss&atilde;o: (i) saber se a gratuidade de justi&ccedil;a anteriormente concedida deveria ser mantida; (ii) saber se a senten&ccedil;a deve ser cassada por viola&ccedil;&atilde;o ao art. 489, &sect;1&ordm;, IV, do CPC; e (iii) saber se as penalidades administrativas aplicadas &agrave; empresa por inadimplemento contratual s&atilde;o v&aacute;lidas, considerando a alega&ccedil;&atilde;o de que o edital n&atilde;o era claro quanto ao objeto licitado.
+III. RAZ&Otilde;ES DE DECIDIR
+1) Quanto &agrave; gratuidade da justi&ccedil;a, o ju&iacute;zo de primeiro grau revogou o benef&iacute;cio sem oportunizar previamente &agrave; parte autora a comprova&ccedil;&atilde;o dos pressupostos legais para sua concess&atilde;o, em desacordo com o art. 99, &sect;2&ordm;, do CPC/2015, raz&atilde;o pela qual deve ser restabelecido o benef&iacute;cio.
+2) A senten&ccedil;a n&atilde;o padece de nulidade por viola&ccedil;&atilde;o ao art. 489, &sect;1&ordm;, IV, do CPC, pois, embora sucinta, enfrentou os principais argumentos deduzidos no processo, com fundamenta&ccedil;&atilde;o suficiente para embasar a conclus&atilde;o.
+3) O instrumento convocat&oacute;rio estabeleceu de forma clara o objeto da licita&ccedil;&atilde;o, especificando no item 01 do Termo de Refer&ecirc;ncia n&ordm; 164/2015 que a unidade de fornecimento seria &quot;caixa com 250 unidades&quot; de envelopes, tendo sido prevista a aquisi&ccedil;&atilde;o de 51.617 unidades.
+4) Por for&ccedil;a do princ&iacute;pio da vincula&ccedil;&atilde;o ao instrumento convocat&oacute;rio (art. 3&ordm; da Lei n&ordm; 8.666/93), cabia &agrave; apelante verificar com cautela os termos do edital antes de formular sua proposta.
+5) As penalidades de multa de 15% e suspens&atilde;o tempor&aacute;ria de 12 meses estavam previstas no edital, na Lei n&ordm; 8.666/93 e no Decreto Estadual n&ordm; 4.054/08, sendo cab&iacute;veis diante do inadimplemento contratual e observando os princ&iacute;pios da proporcionalidade e razoabilidade.
+6) N&atilde;o se aplica a possibilidade de revis&atilde;o do contrato sem aplica&ccedil;&atilde;o de penalidades (art. 65, II, &quot;d&quot;, da Lei n&ordm; 8.666/93), pois o desequil&iacute;brio alegado decorre da pr&oacute;pria interpreta&ccedil;&atilde;o equivocada do edital pela apelante, n&atilde;o configurando evento superveniente ou imprevis&iacute;vel.
+7) O dano decorrente do inadimplemento contratual n&atilde;o se limita ao aspecto financeiro, incluindo tamb&eacute;m o comprometimento do interesse p&uacute;blico e da efici&ecirc;ncia administrativa.
+IV. DISPOSITIVO
+Conhecimento do recurso de apela&ccedil;&atilde;o para, no m&eacute;rito, dar-lhe parcial provimento, apenas para restabelecer o benef&iacute;cio da gratuidade da justi&ccedil;a anteriormente concedido, mantendo-se no mais a senten&ccedil;a recorrida.
+__________________________________
+Dispositivos normativos relevantes citados:
+Art. 99, &sect;2&ordm;, do CPC/2015
+Art. 489, &sect;1&ordm;, IV, do CPC/2015
+Art. 3&ordm; da Lei n&ordm; 8.666/93
+Art. 87 da Lei n&ordm; 8.666/93
+Art. 65, II, &quot;d&quot;, da Lei n&ordm; 8.666/93
+Art. 190 da Lei n&ordm; 14.133/21
+Decreto Estadual n&ordm; 4.054/08, art. 5&ordm;, inciso V
+Decreto Estadual n&ordm; 4.054/08, art. 6&ordm;, III
+Jurisprud&ecirc;ncia relevante citada:
+Jurisprud&ecirc;ncia n&atilde;o citada. <br><br>(N&uacute;mero do Processo: 0714858-68.2017.8.02.0001; Relator (a):&nbsp;Des. Klever R&ecirc;go Loureiro; Comarca:&nbsp;Foro de Macei&oacute;; &Oacute;rg&atilde;o julgador: 1&ordf; C&acirc;mara C&iacute;vel; Data do julgamento: 05/06/2025; Data de registro: 06/06/2025)<br>
+	</div>
+</div>
+
+									</a>
+								
+									
+									
+										<span class="segredoJustica">(2 ocorrências encontradas no inteiro teor do documento)</span>
+									
+								
+							</td>
+						</tr>
+						
+						<span class="assuntoClasse">&nbsp;
+							
+								
+									<tr class="ementaClass2">
+										<td align="left">
+											<strong>
+												Classe/Assunto:
+											</strong> Apelação Cível / Multas e demais Sanções											
+										</td>
+									</tr>									
+								
+								
+																		
+							
+						</span>						
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Relator(a):
+									</strong> Des. Klever Rêgo Loureiro
+									
+								</td>
+							</tr>
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Comarca:
+									</strong> 
+									Maceió
+								</td>
+							</tr>
+											
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Órgão julgador:
+									</strong>
+									1ª Câmara Cível
+								</td>
+							</tr>
+						
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Data do julgamento:
+									</strong>
+									05/06/2025
+								</td>
+							</tr>
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Data de publicação:
+									</strong>
+									06/06/2025
+								</td>
+							</tr>
+						
+						
+						
+																
+						
+													
+														
+									<tr class="ementaClass2">
+										<td colspan="2" align="left">
+											<div align="justify">
+												<strong>Ementa: </strong>DIREITO ADMINISTRATIVO. AÇÃO DECLARATÓRIA DE NULIDADE DE ATOS, PROCESSO E DECISÃO ADMINISTRATIVA. CONTRATO ADMINISTRATIVO. INADIMPLEMENTO CONTRATUAL. SANÇÕES ADMINISTRATIVAS. RECURSO CONHECIDO E PARCIALMENTE PROVIDO.
+I. CASO EM EXAME
+Ação de origem: Ação declaratória de nulidade de atos, processo e decisão administrativa, com pedido subsidiário de revisão de penalidade, ajuizada por empresa que
+											 	<a >
+											 		<img class="mostrarOcultarEmenta cursorPointer" src="/cjsg/imagens/saj/icoMais.png" height="12" width="12" border="0" title="Visualizar Ementa Completa"/>
+												</a>														
+											</div>		
+											<div align="justify" style="display: none;">
+												<strong>Ementa: </strong>DIREITO ADMINISTRATIVO. AÇÃO DECLARATÓRIA DE NULIDADE DE ATOS, PROCESSO E DECISÃO ADMINISTRATIVA. CONTRATO ADMINISTRATIVO. INADIMPLEMENTO CONTRATUAL. SANÇÕES ADMINISTRATIVAS. RECURSO CONHECIDO E PARCIALMENTE PROVIDO.
+I. CASO EM EXAME
+Ação de origem: Ação declaratória de nulidade de atos, processo e decisão administrativa, com pedido subsidiário de revisão de penalidade, ajuizada por empresa que alegou interpretação equivocada de edital de licitação.
+O recurso: Apelação interposta por Planet Graf - Comércio e Impressão de Papel Ltda - ME contra sentença proferida pelo Juízo da 16ª Vara Cível da Capital, que julgou improcedentes os pedidos formulados na ação originária.
+Sumária descrição do caso: A apelante participou de <em>Pregão</em> Eletrônico (nº 10.180/2015) e, após ser vencedora, não cumpriu o contrato por alegar equívoco na interpretação do edital quanto à unidade de fornecimento de envelopes (caixa com 250 unidades versus unidade individual). A Administração aplicou penalidades de multa e suspensão temporária, as quais a empresa busca anular por meio da ação judicial.
+Há três questões em discussão: (i) saber se a gratuidade de justiça anteriormente concedida deveria ser mantida; (ii) saber se a sentença deve ser cassada por violação ao art. 489, §1º, IV, do CPC; e (iii) saber se as penalidades administrativas aplicadas à empresa por inadimplemento contratual são válidas, considerando a alegação de que o edital não era claro quanto ao objeto licitado.
+III. RAZÕES DE DECIDIR
+1) Quanto à gratuidade da justiça, o juízo de primeiro grau revogou o benefício sem oportunizar previamente à parte autora a comprovação dos pressupostos legais para sua concessão, em desacordo com o art. 99, §2º, do CPC/2015, razão pela qual deve ser restabelecido o benefício.
+2) A sentença não padece de nulidade por violação ao art. 489, §1º, IV, do CPC, pois, embora sucinta, enfrentou os principais argumentos deduzidos no processo, com fundamentação suficiente para embasar a conclusão.
+3) O instrumento convocatório estabeleceu de forma clara o objeto da licitação, especificando no item 01 do Termo de Referência nº 164/2015 que a unidade de fornecimento seria "caixa com 250 unidades" de envelopes, tendo sido prevista a aquisição de 51.617 unidades.
+4) Por força do princípio da vinculação ao instrumento convocatório (art. 3º da Lei nº 8.666/93), cabia à apelante verificar com cautela os termos do edital antes de formular sua proposta.
+5) As penalidades de multa de 15% e suspensão temporária de 12 meses estavam previstas no edital, na Lei nº 8.666/93 e no Decreto Estadual nº 4.054/08, sendo cabíveis diante do inadimplemento contratual e observando os princípios da proporcionalidade e razoabilidade.
+6) Não se aplica a possibilidade de revisão do contrato sem aplicação de penalidades (art. 65, II, "d", da Lei nº 8.666/93), pois o desequilíbrio alegado decorre da própria interpretação equivocada do edital pela apelante, não configurando evento superveniente ou imprevisível.
+7) O dano decorrente do inadimplemento contratual não se limita ao aspecto financeiro, incluindo também o comprometimento do interesse público e da eficiência administrativa.
+IV. DISPOSITIVO
+Conhecimento do recurso de apelação para, no mérito, dar-lhe parcial provimento, apenas para restabelecer o benefício da gratuidade da justiça anteriormente concedido, mantendo-se no mais a sentença recorrida.
+__________________________________
+Dispositivos normativos relevantes citados:
+Art. 99, §2º, do CPC/2015
+Art. 489, §1º, IV, do CPC/2015
+Art. 3º da Lei nº 8.666/93
+Art. 87 da Lei nº 8.666/93
+Art. 65, II, "d", da Lei nº 8.666/93
+Art. 190 da Lei nº 14.133/21
+Decreto Estadual nº 4.054/08, art. 5º, inciso V
+Decreto Estadual nº 4.054/08, art. 6º, III
+Jurisprudência relevante citada:
+Jurisprudência não citada.								
+												<a >
+													<img class="mostrarOcultarEmenta cursorPointer" src="/cjsg/imagens/saj/icoMenos.png" height="12" width="12" border="0" title="Visualizar Ementa Completa"/>
+												</a>	
+											</div>					
+										</td>
+									</tr>						
+								
+															
+								
+							
+						
+					</table>
+					<br /><br />
+				</td>
+			</tr>
+		
+			<tr class="fundocinza1">
+				<td width="40" align="left" valign="top" class="ementaClass">
+					<strong>2&nbsp;-</strong>
+				</td>
+				<td valign="top">
+					<table cellspacing="0" cellpadding="0" width="100%"  >									
+						<tr class="ementaClass" >
+							<td colspan="2" align="left">
+								
+									<a class="esajLinkLogin downloadEmenta" style="vertical-align: top" title="Visualizar Inteiro Teor" cdAcordao="694914" cdForo="0" >
+										0700277-42.2024.8.02.0053
+									</a>
+									
+									<a class="downloadEmenta" cdAcordao="694914" cdForo="0">&nbsp;
+										<img src="imagens/saj/ico_pdf.gif" border="0" title="Visualizar inteiro teor"/> <span class="downloadEmenta"></span>
+									</a>
+									<a class="textoSemFormatacao" onclick="abrirPopUpDadosSemFormatacao(694914);" >&nbsp;										
+										<img src="imagens/saj/ico_txt.gif" border="0" title="Visualizar ementa sem formatação"/> <span class="textoSemFormatacao"></span>
+										
+
+
+
+
+
+
+<div id="dadosSemFormatacao_694914" style="display: none;" >									
+	<div id="textAreaDados_694914" class="mensagemSemFormatacao" >
+		DIREITO ADMINISTRATIVO. REMESSA NECESS&Aacute;RIA. MANDADO DE SEGURAN&Ccedil;A. LICITA&Ccedil;&Atilde;O P&Uacute;BLICA. CLASSIFICA&Ccedil;&Atilde;O INDEVIDA DE COOPERATIVA. REVOGA&Ccedil;&Atilde;O SUPERVENIENTE DO CERTAME. PERDA DO OBJETO. DENEGA&Ccedil;&Atilde;O DA SEGURAN&Ccedil;A.
+I. CASO EM EXAME
+1. Trata-se de Reexame Necess&aacute;rio de senten&ccedil;a proferida nos autos do Mandado de Seguran&ccedil;a impetrado contra ato que concedeu a seguran&ccedil;a para declarar a nulidade da classifica&ccedil;&atilde;o da cooperativa como vencedora do Preg&atilde;o Eletr&ocirc;nico n&ordm; 017/2023, determinando o prosseguimento do certame para aprecia&ccedil;&atilde;o dos documentos da impetrante.
+II. QUEST&Atilde;O EM DISCUSS&Atilde;O
+2. A quest&atilde;o em discuss&atilde;o consiste em verificar a conforma&ccedil;&atilde;o da senten&ccedil;a aos contornos da lide.
+III. RAZ&Otilde;ES DE DECIDIR
+3. A revoga&ccedil;&atilde;o do procedimento licitat&oacute;rio pelo Munic&iacute;pio da Barra de S&atilde;o Miguel extingue o objeto do mandado de seguran&ccedil;a, pois elimina a utilidade e necessidade da presta&ccedil;&atilde;o jurisdicional originalmente pleiteada. 
+4. A perda superveniente do objeto gera a aus&ecirc;ncia de interesse processual, conforme o disposto no art. 6&ordm;, &sect; 5&ordm; da Lei n. 12.016/2009 e art. 485, VI, do CPC/2015.
+5. O Poder Judici&aacute;rio, no &acirc;mbito do mandado de seguran&ccedil;a, n&atilde;o pode adentrar na an&aacute;lise da legalidade do ato de revoga&ccedil;&atilde;o da licita&ccedil;&atilde;o, mat&eacute;ria estranha aos limites da causa.
+6. A jurisprud&ecirc;ncia dos Tribunais confirma que a extin&ccedil;&atilde;o do objeto em mandado de seguran&ccedil;a imp&otilde;e a denega&ccedil;&atilde;o da ordem e a extin&ccedil;&atilde;o do feito sem resolu&ccedil;&atilde;o de m&eacute;rito.
+IV. DISPOSITIVO E TESE
+7. Remessa necess&aacute;ria conhecida, senten&ccedil;a reformada.
+_____________________
+Dispositivos relevantes citados: Lei n. 12.016/2009, art. 6&ordm;, &sect; 5&ordm;; CPC/2015, art. 485, VI. 
+Jurisprud&ecirc;ncia relevante citada: TJ-MT, Reexame Necess&aacute;rio, n&ordm; 10004429520218110109, Rel. Des. Antonio Veloso Peleja Junior, j. 01.11.2022; TJ-MT, MS n&ordm; 01406996820178110000, Rel. Des. Helena Maria Bezerra Ramos, j. 04.07.2019; TJ-PR, MS n&ordm; 0060210-30.2022.8.16.0000, Rel. Des. Maria Aparecida Blanco de Lima, j. 12.04.2023. <br><br>(N&uacute;mero do Processo: 0700277-42.2024.8.02.0053; Relator (a):&nbsp;Des. Alcides Gusm&atilde;o da Silva; Comarca:&nbsp;Foro de S&atilde;o Miguel dos Campos; &Oacute;rg&atilde;o julgador: 3&ordf; C&acirc;mara C&iacute;vel; Data do julgamento: 06/06/2025; Data de registro: 06/06/2025)<br>
+	</div>
+</div>
+
+									</a>
+								
+									
+									
+										<span class="segredoJustica">(2 ocorrências encontradas no inteiro teor do documento)</span>
+									
+								
+							</td>
+						</tr>
+						
+						<span class="assuntoClasse">&nbsp;
+							
+								
+									<tr class="ementaClass2">
+										<td align="left">
+											<strong>
+												Classe/Assunto:
+											</strong> Remessa Necessária Cível / Habilitação / Registro Cadastral / Julgamento / Homologação											
+										</td>
+									</tr>									
+								
+								
+																		
+							
+						</span>						
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Relator(a):
+									</strong> Des. Alcides Gusmão da Silva
+									
+								</td>
+							</tr>
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Comarca:
+									</strong> 
+									São Miguel dos Campos
+								</td>
+							</tr>
+											
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Órgão julgador:
+									</strong>
+									3ª Câmara Cível
+								</td>
+							</tr>
+						
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Data do julgamento:
+									</strong>
+									06/06/2025
+								</td>
+							</tr>
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Data de publicação:
+									</strong>
+									06/06/2025
+								</td>
+							</tr>
+						
+						
+						
+																
+						
+													
+														
+									<tr class="ementaClass2">
+										<td colspan="2" align="left">
+											<div align="justify">
+												<strong>Ementa: </strong>DIREITO ADMINISTRATIVO. REMESSA NECESSÁRIA. MANDADO DE SEGURANÇA. LICITAÇÃO PÚBLICA. CLASSIFICAÇÃO INDEVIDA DE COOPERATIVA. REVOGAÇÃO SUPERVENIENTE DO CERTAME. PERDA DO OBJETO. DENEGAÇÃO DA SEGURANÇA.
+I. CASO EM EXAME
+1. Trata-se de Reexame Necessário de sentença proferida nos autos do Mandado de Segurança impetrado contra ato que concedeu a segurança para declarar a nulidade da classificação
+											 	<a >
+											 		<img class="mostrarOcultarEmenta cursorPointer" src="/cjsg/imagens/saj/icoMais.png" height="12" width="12" border="0" title="Visualizar Ementa Completa"/>
+												</a>														
+											</div>		
+											<div align="justify" style="display: none;">
+												<strong>Ementa: </strong>DIREITO ADMINISTRATIVO. REMESSA NECESSÁRIA. MANDADO DE SEGURANÇA. LICITAÇÃO PÚBLICA. CLASSIFICAÇÃO INDEVIDA DE COOPERATIVA. REVOGAÇÃO SUPERVENIENTE DO CERTAME. PERDA DO OBJETO. DENEGAÇÃO DA SEGURANÇA.
+I. CASO EM EXAME
+1. Trata-se de Reexame Necessário de sentença proferida nos autos do Mandado de Segurança impetrado contra ato que concedeu a segurança para declarar a nulidade da classificação da cooperativa como vencedora do <em>Pregão</em> Eletrônico nº 017/2023, determinando o prosseguimento do certame para apreciação dos documentos da impetrante.
+II. QUESTÃO EM DISCUSSÃO
+2. A questão em discussão consiste em verificar a conformação da sentença aos contornos da lide.
+III. RAZÕES DE DECIDIR
+3. A revogação do procedimento licitatório pelo Município da Barra de São Miguel extingue o objeto do mandado de segurança, pois elimina a utilidade e necessidade da prestação jurisdicional originalmente pleiteada. 
+4. A perda superveniente do objeto gera a ausência de interesse processual, conforme o disposto no art. 6º, § 5º da Lei n. 12.016/2009 e art. 485, VI, do CPC/2015.
+5. O Poder Judiciário, no âmbito do mandado de segurança, não pode adentrar na análise da legalidade do ato de revogação da licitação, matéria estranha aos limites da causa.
+6. A jurisprudência dos Tribunais confirma que a extinção do objeto em mandado de segurança impõe a denegação da ordem e a extinção do feito sem resolução de mérito.
+IV. DISPOSITIVO E TESE
+7. Remessa necessária conhecida, sentença reformada.
+_____________________
+Dispositivos relevantes citados: Lei n. 12.016/2009, art. 6º, § 5º; CPC/2015, art. 485, VI. 
+Jurisprudência relevante citada: TJ-MT, Reexame Necessário, nº 10004429520218110109, Rel. Des. Antonio Veloso Peleja Junior, j. 01.11.2022; TJ-MT, MS nº 01406996820178110000, Rel. Des. Helena Maria Bezerra Ramos, j. 04.07.2019; TJ-PR, MS nº 0060210-30.2022.8.16.0000, Rel. Des. Maria Aparecida Blanco de Lima, j. 12.04.2023.								
+												<a >
+													<img class="mostrarOcultarEmenta cursorPointer" src="/cjsg/imagens/saj/icoMenos.png" height="12" width="12" border="0" title="Visualizar Ementa Completa"/>
+												</a>	
+											</div>					
+										</td>
+									</tr>						
+								
+															
+								
+							
+						
+					</table>
+					<br /><br />
+				</td>
+			</tr>
+		
+			<tr class="fundocinza1">
+				<td width="40" align="left" valign="top" class="ementaClass">
+					<strong>3&nbsp;-</strong>
+				</td>
+				<td valign="top">
+					<table cellspacing="0" cellpadding="0" width="100%"  >									
+						<tr class="ementaClass" >
+							<td colspan="2" align="left">
+								
+									<a class="esajLinkLogin downloadEmenta" style="vertical-align: top" title="Visualizar Inteiro Teor" cdAcordao="692331" cdForo="0" >
+										0812600-52.2024.8.02.0000
+									</a>
+									
+									<a class="downloadEmenta" cdAcordao="692331" cdForo="0">&nbsp;
+										<img src="imagens/saj/ico_pdf.gif" border="0" title="Visualizar inteiro teor"/> <span class="downloadEmenta"></span>
+									</a>
+									<a class="textoSemFormatacao" onclick="abrirPopUpDadosSemFormatacao(692331);" >&nbsp;										
+										<img src="imagens/saj/ico_txt.gif" border="0" title="Visualizar ementa sem formatação"/> <span class="textoSemFormatacao"></span>
+										
+
+
+
+
+
+
+<div id="dadosSemFormatacao_692331" style="display: none;" >									
+	<div id="textAreaDados_692331" class="mensagemSemFormatacao" >
+		DIREITO ADMINISTRATIVO. AGRAVO DE INSTRUMENTO. LICITA&Ccedil;&Atilde;O. PREG&Atilde;O ELETR&Ocirc;NICO. DESCLASSIFICA&Ccedil;&Atilde;O DE LICITANTE POR DESCUMPRIMENTO DO EDITAL. PRETENS&Atilde;O DE REABILITA&Ccedil;&Atilde;O. INEXIST&Ecirc;NCIA DE COMPROVA&Ccedil;&Atilde;O DA CONFORMIDADE DO PRODUTO OFERTADO. RECURSO CONHECIDO EM PARTE E N&Atilde;O PROVIDO.
+I. CASO EM EXAME
+1. Agravo de instrumento interposto com o objetivo de reformar decis&atilde;o que indeferiu liminar em mandado de seguran&ccedil;a impetrado por empresa desclassificada em certame licitat&oacute;rio, sob o fundamento de que o produto ofertado n&atilde;o atendia &agrave;s especifica&ccedil;&otilde;es constantes no edital.
+II. QUEST&Atilde;O EM DISCUSS&Atilde;O
+2. H&aacute; duas quest&otilde;es em discuss&atilde;o: saber se (i) &eacute; cab&iacute;vel o controle judicial do ato administrativo que desclassificou a empresa licitante por descumprimento do edital, diante da alegada regularidade do produto ofertado; (ii) a via do mandado de seguran&ccedil;a &eacute; adequada para impugnar a reabilita&ccedil;&atilde;o de terceiro em certame licitat&oacute;rio, &agrave; luz da aus&ecirc;ncia de interesse processual.
+III. RAZ&Otilde;ES DE DECIDIR
+3. A pretens&atilde;o de anular a reabilita&ccedil;&atilde;o da empresa concorrente carece de interesse processual, pois n&atilde;o interfere diretamente na esfera jur&iacute;dica da agravante.
+4. A desclassifica&ccedil;&atilde;o da recorrente baseou-se na aus&ecirc;ncia de regulador de press&atilde;o e v&aacute;cuo, conforme exig&ecirc;ncia expressa do item 5.1.7 do edital. O produto apontado como compat&iacute;vel n&atilde;o foi o mesmo apresentado na proposta licitat&oacute;ria, sendo identificados n&uacute;meros de registro divergentes perante a ANVISA.
+5. O princ&iacute;pio da vincula&ccedil;&atilde;o ao instrumento convocat&oacute;rio imp&otilde;e o cumprimento integral das exig&ecirc;ncias do edital, sob pena de inabilita&ccedil;&atilde;o. A jurisprud&ecirc;ncia local &eacute; firme no sentido de que a n&atilde;o apresenta&ccedil;&atilde;o dos documentos ou especifica&ccedil;&otilde;es t&eacute;cnicas previstas em edital justifica a desclassifica&ccedil;&atilde;o da proposta. 
+6. A presun&ccedil;&atilde;o de legitimidade dos atos administrativos impede, em sede de cogni&ccedil;&atilde;o sum&aacute;ria, a suspens&atilde;o do ato de desclassifica&ccedil;&atilde;o sem prova inequ&iacute;voca de ilegalidade.
+IV. DISPOSITIVO E TESE
+7. Recurso conhecido em parte e n&atilde;o provido.
+Tese de julgamento:
+A aus&ecirc;ncia de atendimento &agrave;s exig&ecirc;ncias t&eacute;cnicas previstas no edital justifica a desclassifica&ccedil;&atilde;o de proposta em certame licitat&oacute;rio. O controle judicial de atos administrativos em mat&eacute;ria licitat&oacute;ria exige demonstra&ccedil;&atilde;o inequ&iacute;voca de ilegalidade ou afronta ao edital, o que n&atilde;o se configurou no caso.
+___________________
+Jurisprud&ecirc;ncia relevante citada:
+TJAL &ndash; Processo n&ordm; 0707256-21.2020.8.02.0001, Rel. Desa. Elisabeth Carvalho Nascimento, julgado em 09/04/2021; TJAL &ndash; Processo n&ordm; 0804757-12.2019.8.02.0000, Rel. Des. Pedro Augusto Mendon&ccedil;a de Ara&uacute;jo, julgado em 16/04/2020. <br><br>(N&uacute;mero do Processo: 0812600-52.2024.8.02.0000; Relator (a):&nbsp;Des. Alcides Gusm&atilde;o da Silva; Comarca:&nbsp;Foro de Macei&oacute;; &Oacute;rg&atilde;o julgador: 3&ordf; C&acirc;mara C&iacute;vel; Data do julgamento: 29/05/2025; Data de registro: 02/06/2025)<br>
+	</div>
+</div>
+
+									</a>
+								
+									
+									
+										<span class="segredoJustica">(3 ocorrências encontradas no inteiro teor do documento)</span>
+									
+								
+							</td>
+						</tr>
+						
+						<span class="assuntoClasse">&nbsp;
+							
+								
+									<tr class="ementaClass2">
+										<td align="left">
+											<strong>
+												Classe/Assunto:
+											</strong> Agravo de Instrumento / Abuso de Poder											
+										</td>
+									</tr>									
+								
+								
+																		
+							
+						</span>						
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Relator(a):
+									</strong> Des. Alcides Gusmão da Silva
+									
+								</td>
+							</tr>
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Comarca:
+									</strong> 
+									Maceió
+								</td>
+							</tr>
+											
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Órgão julgador:
+									</strong>
+									3ª Câmara Cível
+								</td>
+							</tr>
+						
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Data do julgamento:
+									</strong>
+									29/05/2025
+								</td>
+							</tr>
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Data de publicação:
+									</strong>
+									02/06/2025
+								</td>
+							</tr>
+						
+						
+						
+																
+						
+													
+														
+									<tr class="ementaClass2">
+										<td colspan="2" align="left">
+											<div align="justify">
+												<strong>Ementa: </strong>DIREITO ADMINISTRATIVO. AGRAVO DE INSTRUMENTO. LICITAÇÃO. <em>PREGÃO</em> ELETRÔNICO. DESCLASSIFICAÇÃO DE LICITANTE POR DESCUMPRIMENTO DO EDITAL. PRETENSÃO DE REABILITAÇÃO. INEXISTÊNCIA DE COMPROVAÇÃO DA CONFORMIDADE DO PRODUTO OFERTADO. RECURSO CONHECIDO EM PARTE E NÃO PROVIDO.
+I. CASO EM EXAME
+1. Agravo de instrumento interposto com o objetivo de reformar decisão que indeferiu liminar em
+											 	<a >
+											 		<img class="mostrarOcultarEmenta cursorPointer" src="/cjsg/imagens/saj/icoMais.png" height="12" width="12" border="0" title="Visualizar Ementa Completa"/>
+												</a>														
+											</div>		
+											<div align="justify" style="display: none;">
+												<strong>Ementa: </strong>DIREITO ADMINISTRATIVO. AGRAVO DE INSTRUMENTO. LICITAÇÃO. <em>PREGÃO</em> ELETRÔNICO. DESCLASSIFICAÇÃO DE LICITANTE POR DESCUMPRIMENTO DO EDITAL. PRETENSÃO DE REABILITAÇÃO. INEXISTÊNCIA DE COMPROVAÇÃO DA CONFORMIDADE DO PRODUTO OFERTADO. RECURSO CONHECIDO EM PARTE E NÃO PROVIDO.
+I. CASO EM EXAME
+1. Agravo de instrumento interposto com o objetivo de reformar decisão que indeferiu liminar em mandado de segurança impetrado por empresa desclassificada em certame licitatório, sob o fundamento de que o produto ofertado não atendia às especificações constantes no edital.
+II. QUESTÃO EM DISCUSSÃO
+2. Há duas questões em discussão: saber se (i) é cabível o controle judicial do ato administrativo que desclassificou a empresa licitante por descumprimento do edital, diante da alegada regularidade do produto ofertado; (ii) a via do mandado de segurança é adequada para impugnar a reabilitação de terceiro em certame licitatório, à luz da ausência de interesse processual.
+III. RAZÕES DE DECIDIR
+3. A pretensão de anular a reabilitação da empresa concorrente carece de interesse processual, pois não interfere diretamente na esfera jurídica da agravante.
+4. A desclassificação da recorrente baseou-se na ausência de regulador de pressão e vácuo, conforme exigência expressa do item 5.1.7 do edital. O produto apontado como compatível não foi o mesmo apresentado na proposta licitatória, sendo identificados números de registro divergentes perante a ANVISA.
+5. O princípio da vinculação ao instrumento convocatório impõe o cumprimento integral das exigências do edital, sob pena de inabilitação. A jurisprudência local é firme no sentido de que a não apresentação dos documentos ou especificações técnicas previstas em edital justifica a desclassificação da proposta. 
+6. A presunção de legitimidade dos atos administrativos impede, em sede de cognição sumária, a suspensão do ato de desclassificação sem prova inequívoca de ilegalidade.
+IV. DISPOSITIVO E TESE
+7. Recurso conhecido em parte e não provido.
+Tese de julgamento:
+A ausência de atendimento às exigências técnicas previstas no edital justifica a desclassificação de proposta em certame licitatório. O controle judicial de atos administrativos em matéria licitatória exige demonstração inequívoca de ilegalidade ou afronta ao edital, o que não se configurou no caso.
+___________________
+Jurisprudência relevante citada:
+TJAL – Processo nº 0707256-21.2020.8.02.0001, Rel. Desa. Elisabeth Carvalho Nascimento, julgado em 09/04/2021; TJAL – Processo nº 0804757-12.2019.8.02.0000, Rel. Des. Pedro Augusto Mendonça de Araújo, julgado em 16/04/2020.								
+												<a >
+													<img class="mostrarOcultarEmenta cursorPointer" src="/cjsg/imagens/saj/icoMenos.png" height="12" width="12" border="0" title="Visualizar Ementa Completa"/>
+												</a>	
+											</div>					
+										</td>
+									</tr>						
+								
+															
+								
+							
+						
+					</table>
+					<br /><br />
+				</td>
+			</tr>
+		
+			<tr class="fundocinza1">
+				<td width="40" align="left" valign="top" class="ementaClass">
+					<strong>4&nbsp;-</strong>
+				</td>
+				<td valign="top">
+					<table cellspacing="0" cellpadding="0" width="100%"  >									
+						<tr class="ementaClass" >
+							<td colspan="2" align="left">
+								
+									<a class="esajLinkLogin downloadEmenta" style="vertical-align: top" title="Visualizar Inteiro Teor" cdAcordao="690232" cdForo="0" >
+										9000034-14.2025.8.02.0000
+									</a>
+									
+									<a class="downloadEmenta" cdAcordao="690232" cdForo="0">&nbsp;
+										<img src="imagens/saj/ico_pdf.gif" border="0" title="Visualizar inteiro teor"/> <span class="downloadEmenta"></span>
+									</a>
+									<a class="textoSemFormatacao" onclick="abrirPopUpDadosSemFormatacao(690232);" >&nbsp;										
+										<img src="imagens/saj/ico_txt.gif" border="0" title="Visualizar ementa sem formatação"/> <span class="textoSemFormatacao"></span>
+										
+
+
+
+
+
+
+<div id="dadosSemFormatacao_690232" style="display: none;" >									
+	<div id="textAreaDados_690232" class="mensagemSemFormatacao" >
+		DIREITO ADMINISTRATIVO. AGRAVO DE INSTRUMENTO EM MANDADO DE SEGURAN&Ccedil;A COM PEDIDO LIMINAR. IMPOSSIBILIDADE DE CONTROLE DO ATO ADMINISTRATIVO DE HABILITA&Ccedil;&Atilde;O DE LICITANTE COM BASE EM PARECER T&Eacute;CNICO. DESCONFORMIDADE COM O EDITAL E AUS&Ecirc;NCIA DE ADEQUADA FUNDAMENTA&Ccedil;&Atilde;O DO ATO. DESPROVIMENTO.
+ I. Caso em exame
+1. Agravo de instrumento interposto pelo Estado de Alagoas contra decis&atilde;o da origem que deferiu tutela provis&oacute;ria requestada pela impetrante no sentido de suspender &quot;o Preg&atilde;o Eletr&ocirc;nico n&ordm; 91.106/2024 somente quanto ao item 19&quot;.
+ii. Quest&atilde;o em discuss&atilde;o
+2. A quest&atilde;o em discuss&atilde;o consiste em verificar a se est&atilde;o presentes os requisitos autorizadores da concess&atilde;o da tutela provis&oacute;ria de urg&ecirc;ncia, em sede de mandado de seguran&ccedil;a, sobre a possibilidade de controle do ato administrativo de pregoeiro que habilitou licitante com proposta que n&atilde;o atenderia a descri&ccedil;&atilde;o do objeto prevista no edital.
+iii. raz&otilde;es de decidir
+3. O controle judicial da discricionariedade administrativa n&atilde;o ofende ao princ&iacute;pio da separa&ccedil;&atilde;o dos poderes, consoante jurisprud&ecirc;ncia do Supremo Tribunal Federal.
+4. Via de regra, &eacute; vedado ao Poder Judici&aacute;rio o incurso no m&eacute;rito do ato administrativo, restringindo-se o controle judicial ao exame da legalidade ou juridicidade do ato e da regularidade do procedimento, conforme entendimento sedimentado pelo Superior Tribunal de Justi&ccedil;a.
+5. &Eacute; poss&iacute;vel o controle judicial da discricionariedade t&eacute;cnica especialmente nas hip&oacute;teses em que o ato administrativo n&atilde;o for adequadamente fundamentado. 
+6. Caso em que o ato administrativo consubstanciado na decis&atilde;o do pregoeiro habilitou empresa em desacordo com a descri&ccedil;&atilde;o do produto prevista no Edital, com base em parecer t&eacute;cnico sem fundamenta&ccedil;&atilde;o suficiente e relativo a quest&otilde;es de legalidade do ato. Possibilidade de revis&atilde;o do ato praticado em desacordo com o princ&iacute;pio da vincula&ccedil;&atilde;o ao instrumento convocat&oacute;rio.
+7. Necess&aacute;ria manuten&ccedil;&atilde;o da decis&atilde;o agravada, em confirma&ccedil;&atilde;o da decis&atilde;o monocr&aacute;tica proferida anteriormente por esta Relatoria.
+iv. Dispositivo e tese
+8. Recurso conhecido e desprovido.
+_________
+Dispositivos relevantes citados: Lei 14.133/2021, art. 5&ordm;; Decreto-Lei 4.657/1942 (LINDB), art. 20, par&aacute;grafo &uacute;nico.
+Jurisprud&ecirc;ncia relevante citada: STF, RE 1335550/RS, Rel. Min. Carmen L&uacute;cia, Primeira Turma, j. 14.03.2022. <br><br>(N&uacute;mero do Processo: 9000034-14.2025.8.02.0000; Relator (a):&nbsp;Des. F&aacute;bio Costa de Almeida Ferrario; Comarca:&nbsp;Foro de Macei&oacute;; &Oacute;rg&atilde;o julgador: 4&ordf; C&acirc;mara C&iacute;vel; Data do julgamento: 28/05/2025; Data de registro: 28/05/2025)<br>
+	</div>
+</div>
+
+									</a>
+								
+									
+									
+										<span class="segredoJustica">(6 ocorrências encontradas no inteiro teor do documento)</span>
+									
+								
+							</td>
+						</tr>
+						
+						<span class="assuntoClasse">&nbsp;
+							
+								
+									<tr class="ementaClass2">
+										<td align="left">
+											<strong>
+												Classe/Assunto:
+											</strong> Agravo de Instrumento / Edital											
+										</td>
+									</tr>									
+								
+								
+																		
+							
+						</span>						
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Relator(a):
+									</strong> Des. Fábio Costa de Almeida Ferrario
+									
+								</td>
+							</tr>
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Comarca:
+									</strong> 
+									Maceió
+								</td>
+							</tr>
+											
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Órgão julgador:
+									</strong>
+									4ª Câmara Cível
+								</td>
+							</tr>
+						
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Data do julgamento:
+									</strong>
+									28/05/2025
+								</td>
+							</tr>
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Data de publicação:
+									</strong>
+									28/05/2025
+								</td>
+							</tr>
+						
+						
+						
+																
+						
+													
+														
+									<tr class="ementaClass2">
+										<td colspan="2" align="left">
+											<div align="justify">
+												<strong>Ementa: </strong>DIREITO ADMINISTRATIVO. AGRAVO DE INSTRUMENTO EM MANDADO DE SEGURANÇA COM PEDIDO LIMINAR. IMPOSSIBILIDADE DE CONTROLE DO ATO ADMINISTRATIVO DE HABILITAÇÃO DE LICITANTE COM BASE EM PARECER TÉCNICO. DESCONFORMIDADE COM O EDITAL E AUSÊNCIA DE ADEQUADA FUNDAMENTAÇÃO DO ATO. DESPROVIMENTO.
+ I. Caso em exame
+1. Agravo de instrumento interposto pelo Estado de Alagoas contra decisão da origem que
+											 	<a >
+											 		<img class="mostrarOcultarEmenta cursorPointer" src="/cjsg/imagens/saj/icoMais.png" height="12" width="12" border="0" title="Visualizar Ementa Completa"/>
+												</a>														
+											</div>		
+											<div align="justify" style="display: none;">
+												<strong>Ementa: </strong>DIREITO ADMINISTRATIVO. AGRAVO DE INSTRUMENTO EM MANDADO DE SEGURANÇA COM PEDIDO LIMINAR. IMPOSSIBILIDADE DE CONTROLE DO ATO ADMINISTRATIVO DE HABILITAÇÃO DE LICITANTE COM BASE EM PARECER TÉCNICO. DESCONFORMIDADE COM O EDITAL E AUSÊNCIA DE ADEQUADA FUNDAMENTAÇÃO DO ATO. DESPROVIMENTO.
+ I. Caso em exame
+1. Agravo de instrumento interposto pelo Estado de Alagoas contra decisão da origem que deferiu tutela provisória requestada pela impetrante no sentido de suspender "o <em>Pregão</em> Eletrônico nº 91.106/2024 somente quanto ao item 19".
+ii. Questão em discussão
+2. A questão em discussão consiste em verificar a se estão presentes os requisitos autorizadores da concessão da tutela provisória de urgência, em sede de mandado de segurança, sobre a possibilidade de controle do ato administrativo de pregoeiro que habilitou licitante com proposta que não atenderia a descrição do objeto prevista no edital.
+iii. razões de decidir
+3. O controle judicial da discricionariedade administrativa não ofende ao princípio da separação dos poderes, consoante jurisprudência do Supremo Tribunal Federal.
+4. Via de regra, é vedado ao Poder Judiciário o incurso no mérito do ato administrativo, restringindo-se o controle judicial ao exame da legalidade ou juridicidade do ato e da regularidade do procedimento, conforme entendimento sedimentado pelo Superior Tribunal de Justiça.
+5. É possível o controle judicial da discricionariedade técnica especialmente nas hipóteses em que o ato administrativo não for adequadamente fundamentado. 
+6. Caso em que o ato administrativo consubstanciado na decisão do pregoeiro habilitou empresa em desacordo com a descrição do produto prevista no Edital, com base em parecer técnico sem fundamentação suficiente e relativo a questões de legalidade do ato. Possibilidade de revisão do ato praticado em desacordo com o princípio da vinculação ao instrumento convocatório.
+7. Necessária manutenção da decisão agravada, em confirmação da decisão monocrática proferida anteriormente por esta Relatoria.
+iv. Dispositivo e tese
+8. Recurso conhecido e desprovido.
+_________
+Dispositivos relevantes citados: Lei 14.133/2021, art. 5º; Decreto-Lei 4.657/1942 (LINDB), art. 20, parágrafo único.
+Jurisprudência relevante citada: STF, RE 1335550/RS, Rel. Min. Carmen Lúcia, Primeira Turma, j. 14.03.2022.								
+												<a >
+													<img class="mostrarOcultarEmenta cursorPointer" src="/cjsg/imagens/saj/icoMenos.png" height="12" width="12" border="0" title="Visualizar Ementa Completa"/>
+												</a>	
+											</div>					
+										</td>
+									</tr>						
+								
+															
+								
+							
+						
+					</table>
+					<br /><br />
+				</td>
+			</tr>
+		
+			<tr class="fundocinza1">
+				<td width="40" align="left" valign="top" class="ementaClass">
+					<strong>5&nbsp;-</strong>
+				</td>
+				<td valign="top">
+					<table cellspacing="0" cellpadding="0" width="100%"  >									
+						<tr class="ementaClass" >
+							<td colspan="2" align="left">
+								
+									<a class="esajLinkLogin downloadEmenta" style="vertical-align: top" title="Visualizar Inteiro Teor" cdAcordao="685929" cdForo="0" >
+										0705965-64.2012.8.02.0001
+									</a>
+									
+									<a class="downloadEmenta" cdAcordao="685929" cdForo="0">&nbsp;
+										<img src="imagens/saj/ico_pdf.gif" border="0" title="Visualizar inteiro teor"/> <span class="downloadEmenta"></span>
+									</a>
+									<a class="textoSemFormatacao" onclick="abrirPopUpDadosSemFormatacao(685929);" >&nbsp;										
+										<img src="imagens/saj/ico_txt.gif" border="0" title="Visualizar ementa sem formatação"/> <span class="textoSemFormatacao"></span>
+										
+
+
+
+
+
+
+<div id="dadosSemFormatacao_685929" style="display: none;" >									
+	<div id="textAreaDados_685929" class="mensagemSemFormatacao" >
+		DIREITO ADMINISTRATIVO E PROCESSUAL CIVIL. EMBARGOS DE DECLARA&Ccedil;&Atilde;O. ALEGA&Ccedil;&Atilde;O DE OMISS&Atilde;O QUANTO &Agrave; PRESCRI&Ccedil;&Atilde;O E INTERESSE PROCESSUAL. EMBARGOS ACOLHIDOS EM PARTE, SEM  EFEITOS INFRINGENTES.
+I. CASO EM EXAME: Embargos de declara&ccedil;&atilde;o opostos por Equatorial Alagoas Distribuidora de Energia S.A. contra ac&oacute;rd&atilde;o que reconheceu a ilegalidade da desclassifica&ccedil;&atilde;o da licitante apelante em preg&atilde;o eletr&ocirc;nico promovido pela Companhia Energ&eacute;tica do Estado de Alagoas (CEAL), fixou indeniza&ccedil;&atilde;o por danos morais e inverteu os &ocirc;nus da sucumb&ecirc;ncia. A embargante sustenta omiss&atilde;o do ac&oacute;rd&atilde;o quanto &agrave; prescri&ccedil;&atilde;o da pretens&atilde;o indenizat&oacute;ria, &agrave; superveniente perda de interesse processual diante da privatiza&ccedil;&atilde;o da empresa, e &agrave; aus&ecirc;ncia de comprova&ccedil;&atilde;o de dano &agrave; honra objetiva, bem como busca o prequestionamento da mat&eacute;ria.
+II. QUEST&Atilde;O EM DISCUSS&Atilde;O: H&aacute; duas quest&otilde;es em discuss&atilde;o: (i) verificar a exist&ecirc;ncia de omiss&atilde;o no ac&oacute;rd&atilde;o quanto &agrave;s preliminares de prescri&ccedil;&atilde;o da pretens&atilde;o indenizat&oacute;ria e de perda superveniente do interesse processual; (ii) definir se as demais alega&ccedil;&otilde;es caracterizam omiss&otilde;es pass&iacute;veis de corre&ccedil;&atilde;o via embargos de declara&ccedil;&atilde;o.
+III. RAZ&Otilde;ES DE DECIDIR: 1. Os embargos de declara&ccedil;&atilde;o s&atilde;o cab&iacute;veis para sanar omiss&atilde;o, contradi&ccedil;&atilde;o, obscuridade ou erro material, conforme disposto no art. 1.022 do CPC, n&atilde;o se prestando &agrave; rediscuss&atilde;o do m&eacute;rito. 2. O ac&oacute;rd&atilde;o embargado &eacute; omisso quanto &agrave; an&aacute;lise das preliminares de prescri&ccedil;&atilde;o e perda de interesse processual, as quais foram suscitadas em contrarraz&otilde;es, cabendo sua aprecia&ccedil;&atilde;o. 3. A pretens&atilde;o indenizat&oacute;ria, por envolver empresa estatal prestadora de servi&ccedil;o p&uacute;blico essencial &agrave; &eacute;poca dos fatos, est&aacute; sujeita ao prazo prescricional quinquenal previsto no Decreto n&ordm; 20.910/1932. Como a demanda foi proposta em 30/03/2012 e a desclassifica&ccedil;&atilde;o ocorreu em 26/12/2007, n&atilde;o h&aacute; prescri&ccedil;&atilde;o. 4. A alegada perda de interesse processual decorrente da privatiza&ccedil;&atilde;o da CEAL e do cumprimento do contrato afeta apenas a pretens&atilde;o de anula&ccedil;&atilde;o do ato administrativo, n&atilde;o se aplicando &agrave; pretens&atilde;o indenizat&oacute;ria. 5. As demais alega&ccedil;&otilde;es dizem respeito a quest&otilde;es j&aacute; analisadas e decididas no ac&oacute;rd&atilde;o, n&atilde;o configurando omiss&atilde;o, mas mera tentativa de rediscuss&atilde;o da mat&eacute;ria, o que &eacute; vedado em sede de embargos de declara&ccedil;&atilde;o. 6. Quanto ao prequestionamento, aplica-se o art. 1.025 do CPC, que dispensa manifesta&ccedil;&atilde;o expressa sobre todos os dispositivos suscitados quando a tese jur&iacute;dica tenha sido debatida e decidida.
+IV. DISPOSITIVO 
+Embargos de declara&ccedil;&atilde;o acolhidos em parte, sem efeitos infringentes.
+Dispositivos relevantes citados: CPC, arts. 1.022, 1.023, &sect;2&ordm;, 1.025; CC, art. 206, &sect;3&ordm;, V; Decreto n&ordm; 20.910/1932.
+Jurisprud&ecirc;ncia relevante citada: STJ, REsp n. 1.635.716/DF, rel. Min. Regina Helena Costa, Primeira Turma, j. 04.10.2022, DJe 11.10.2022. <br><br>(N&uacute;mero do Processo: 0705965-64.2012.8.02.0001; Relator (a):&nbsp;Des. Ot&aacute;vio Le&atilde;o Praxedes; Comarca:&nbsp;Foro de Macei&oacute;; &Oacute;rg&atilde;o julgador: 2&ordf; C&acirc;mara C&iacute;vel; Data do julgamento: 21/05/2025; Data de registro: 21/05/2025)<br>
+	</div>
+</div>
+
+									</a>
+								
+									
+									
+										<span class="segredoJustica">(4 ocorrências encontradas no inteiro teor do documento)</span>
+									
+								
+							</td>
+						</tr>
+						
+						<span class="assuntoClasse">&nbsp;
+							
+								
+									<tr class="ementaClass2">
+										<td align="left">
+											<strong>
+												Classe/Assunto:
+											</strong> Embargos de Declaração Cível / Habilitação / Registro Cadastral / Julgamento / Homologação											
+										</td>
+									</tr>									
+								
+								
+																		
+							
+						</span>						
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Relator(a):
+									</strong> Des. Otávio Leão Praxedes
+									
+								</td>
+							</tr>
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Comarca:
+									</strong> 
+									Maceió
+								</td>
+							</tr>
+											
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Órgão julgador:
+									</strong>
+									2ª Câmara Cível
+								</td>
+							</tr>
+						
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Data do julgamento:
+									</strong>
+									21/05/2025
+								</td>
+							</tr>
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Data de publicação:
+									</strong>
+									21/05/2025
+								</td>
+							</tr>
+						
+						
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Outros números:
+									</strong> 
+									705965642012802000150000
+								</td>
+							</tr>
+																
+						
+													
+														
+									<tr class="ementaClass2">
+										<td colspan="2" align="left">
+											<div align="justify">
+												<strong>Ementa: </strong>DIREITO ADMINISTRATIVO E PROCESSUAL CIVIL. EMBARGOS DE DECLARAÇÃO. ALEGAÇÃO DE OMISSÃO QUANTO À PRESCRIÇÃO E INTERESSE PROCESSUAL. EMBARGOS ACOLHIDOS EM PARTE, SEM  EFEITOS INFRINGENTES.
+I. CASO EM EXAME: Embargos de declaração opostos por Equatorial Alagoas Distribuidora de Energia S.A. contra acórdão que reconheceu a ilegalidade da desclassificação da licitante apelante em <em>pregão</em>
+											 	<a >
+											 		<img class="mostrarOcultarEmenta cursorPointer" src="/cjsg/imagens/saj/icoMais.png" height="12" width="12" border="0" title="Visualizar Ementa Completa"/>
+												</a>														
+											</div>		
+											<div align="justify" style="display: none;">
+												<strong>Ementa: </strong>DIREITO ADMINISTRATIVO E PROCESSUAL CIVIL. EMBARGOS DE DECLARAÇÃO. ALEGAÇÃO DE OMISSÃO QUANTO À PRESCRIÇÃO E INTERESSE PROCESSUAL. EMBARGOS ACOLHIDOS EM PARTE, SEM  EFEITOS INFRINGENTES.
+I. CASO EM EXAME: Embargos de declaração opostos por Equatorial Alagoas Distribuidora de Energia S.A. contra acórdão que reconheceu a ilegalidade da desclassificação da licitante apelante em <em>pregão</em> eletrônico promovido pela Companhia Energética do Estado de Alagoas (CEAL), fixou indenização por danos morais e inverteu os ônus da sucumbência. A embargante sustenta omissão do acórdão quanto à prescrição da pretensão indenizatória, à superveniente perda de interesse processual diante da privatização da empresa, e à ausência de comprovação de dano à honra objetiva, bem como busca o prequestionamento da matéria.
+II. QUESTÃO EM DISCUSSÃO: Há duas questões em discussão: (i) verificar a existência de omissão no acórdão quanto às preliminares de prescrição da pretensão indenizatória e de perda superveniente do interesse processual; (ii) definir se as demais alegações caracterizam omissões passíveis de correção via embargos de declaração.
+III. RAZÕES DE DECIDIR: 1. Os embargos de declaração são cabíveis para sanar omissão, contradição, obscuridade ou erro material, conforme disposto no art. 1.022 do CPC, não se prestando à rediscussão do mérito. 2. O acórdão embargado é omisso quanto à análise das preliminares de prescrição e perda de interesse processual, as quais foram suscitadas em contrarrazões, cabendo sua apreciação. 3. A pretensão indenizatória, por envolver empresa estatal prestadora de serviço público essencial à época dos fatos, está sujeita ao prazo prescricional quinquenal previsto no Decreto nº 20.910/1932. Como a demanda foi proposta em 30/03/2012 e a desclassificação ocorreu em 26/12/2007, não há prescrição. 4. A alegada perda de interesse processual decorrente da privatização da CEAL e do cumprimento do contrato afeta apenas a pretensão de anulação do ato administrativo, não se aplicando à pretensão indenizatória. 5. As demais alegações dizem respeito a questões já analisadas e decididas no acórdão, não configurando omissão, mas mera tentativa de rediscussão da matéria, o que é vedado em sede de embargos de declaração. 6. Quanto ao prequestionamento, aplica-se o art. 1.025 do CPC, que dispensa manifestação expressa sobre todos os dispositivos suscitados quando a tese jurídica tenha sido debatida e decidida.
+IV. DISPOSITIVO 
+Embargos de declaração acolhidos em parte, sem efeitos infringentes.
+Dispositivos relevantes citados: CPC, arts. 1.022, 1.023, §2º, 1.025; CC, art. 206, §3º, V; Decreto nº 20.910/1932.
+Jurisprudência relevante citada: STJ, REsp n. 1.635.716/DF, rel. Min. Regina Helena Costa, Primeira Turma, j. 04.10.2022, DJe 11.10.2022.								
+												<a >
+													<img class="mostrarOcultarEmenta cursorPointer" src="/cjsg/imagens/saj/icoMenos.png" height="12" width="12" border="0" title="Visualizar Ementa Completa"/>
+												</a>	
+											</div>					
+										</td>
+									</tr>						
+								
+															
+								
+							
+						
+					</table>
+					<br /><br />
+				</td>
+			</tr>
+		
+			<tr class="fundocinza1">
+				<td width="40" align="left" valign="top" class="ementaClass">
+					<strong>6&nbsp;-</strong>
+				</td>
+				<td valign="top">
+					<table cellspacing="0" cellpadding="0" width="100%"  >									
+						<tr class="ementaClass" >
+							<td colspan="2" align="left">
+								
+									<a class="esajLinkLogin downloadEmenta" style="vertical-align: top" title="Visualizar Inteiro Teor" cdAcordao="683710" cdForo="0" >
+										0800126-94.2018.8.02.0053
+									</a>
+									
+									<a class="downloadEmenta" cdAcordao="683710" cdForo="0">&nbsp;
+										<img src="imagens/saj/ico_pdf.gif" border="0" title="Visualizar inteiro teor"/> <span class="downloadEmenta"></span>
+									</a>
+									<a class="textoSemFormatacao" onclick="abrirPopUpDadosSemFormatacao(683710);" >&nbsp;										
+										<img src="imagens/saj/ico_txt.gif" border="0" title="Visualizar ementa sem formatação"/> <span class="textoSemFormatacao"></span>
+										
+
+
+
+
+
+
+<div id="dadosSemFormatacao_683710" style="display: none;" >									
+	<div id="textAreaDados_683710" class="mensagemSemFormatacao" >
+		DIREITO ADMINISTRATIVO SANCIONADOR E PROCESSUAL CIVIL. REEXAME NECESS&Aacute;RIO E APELA&Ccedil;&Otilde;ES C&Iacute;VEIS. A&Ccedil;&Atilde;O CIVIL P&Uacute;BLICA POR ATO DE IMPROBIDADE ADMINISTRATIVA. SUPOSTO DIRECIONAMENTO DE LICITA&Ccedil;&Atilde;O E FRAUDE CONTRATUAL. IMPROCED&Ecirc;NCIA NA ORIGEM. APLICA&Ccedil;&Atilde;O DA LEI FEDERAL N&ordm; 14.230/2021 (TEMA 1.199/STF). EXIG&Ecirc;NCIA DE DOLO ESPEC&Iacute;FICO N&Atilde;O COMPROVADO. MULTA A TERCEIRO (INSTITUI&Ccedil;&Atilde;O FINANCEIRA) POR DESCUMPRIMENTO DE ORDEM JUDICIAL MANTIDA. REEXAME NECESS&Aacute;RIO E RECURSOS CONHECIDOS E N&Atilde;O PROVIDOS. DECIS&Atilde;O UN&Acirc;NIME.
+I. Caso em exame
+1.Reexame necess&aacute;rio e apela&ccedil;&otilde;es c&iacute;veis interpostas pelo Minist&eacute;rio P&uacute;blico e por institui&ccedil;&atilde;o financeira contra senten&ccedil;a que julgou improcedente a&ccedil;&atilde;o civil p&uacute;blica por ato de improbidade administrativa (suposto direcionamento de licita&ccedil;&atilde;o - Preg&atilde;o Presencial n. 051/2014 - e fraude na execu&ccedil;&atilde;o de contrato de loca&ccedil;&atilde;o de ve&iacute;culos, com alegado preju&iacute;zo ao er&aacute;rio e viola&ccedil;&atilde;o a princ&iacute;pios) e aplicou multa &agrave; institui&ccedil;&atilde;o financeira por descumprimento de ordem judicial.
+II. Quest&atilde;o em discuss&atilde;o
+2. H&aacute; duas quest&otilde;es centrais em discuss&atilde;o: (i) saber se as condutas imputadas aos agentes p&uacute;blicos e &agrave; empresa configuram ato de improbidade administrativa que causa dano ao er&aacute;rio (art. 10 da LIA), considerando a necessidade de comprova&ccedil;&atilde;o de dolo espec&iacute;fico ap&oacute;s as altera&ccedil;&otilde;es da Lei n&ordm; 14.230/2021 e a tese firmada no Tema 1.199/STF; (ii) saber se a multa aplicada &agrave; institui&ccedil;&atilde;o financeira por descumprimento de ordem judicial para fornecimento de informa&ccedil;&otilde;es banc&aacute;rias &eacute; legal, proporcional e razo&aacute;vel.
+III. Raz&otilde;es de decidir
+3. A tipifica&ccedil;&atilde;o dos atos de improbidade administrativa, inclusive aqueles que causam preju&iacute;zo ao er&aacute;rio (art. 10 da LIA), exige a comprova&ccedil;&atilde;o de responsabilidade subjetiva dolosa, com a demonstra&ccedil;&atilde;o da vontade livre e consciente do agente de alcan&ccedil;ar o resultado il&iacute;cito (dolo espec&iacute;fico), n&atilde;o bastando a mera voluntariedade, neglig&ecirc;ncia ou irregularidade administrativa, conforme tese vinculante do STF (Tema 1.199).
+4. Embora presentes ind&iacute;cios que levantem suspeitas sobre a regularidade do procedimento licitat&oacute;rio e da execu&ccedil;&atilde;o contratual, o acervo probat&oacute;rio n&atilde;o foi suficiente para demonstrar, de forma inequ&iacute;voca, o dolo espec&iacute;fico dos r&eacute;us em direcionar a licita&ccedil;&atilde;o, fraudar o contrato ou desviar recursos p&uacute;blicos, &ocirc;nus que incumbia ao autor da a&ccedil;&atilde;o. Mant&eacute;m-se a improced&ecirc;ncia da a&ccedil;&atilde;o de improbidade.
+5. &Eacute; leg&iacute;tima a imposi&ccedil;&atilde;o de multa coercitiva (astreintes) a terceiro que, de forma reiterada e injustificada, descumpre ordem judicial para apresentar informa&ccedil;&otilde;es essenciais &agrave; instru&ccedil;&atilde;o de processo, o que configura entrave &agrave; efetividade da jurisdi&ccedil;&atilde;o e ao dever de coopera&ccedil;&atilde;o (arts. 77, IV, 139, IV, 536, &sect; 1&ordm;, e 537 do CPC). A recalcitr&acirc;ncia da institui&ccedil;&atilde;o financeira em fornecer dados banc&aacute;rios requisitados em a&ccedil;&atilde;o de improbidade justifica a san&ccedil;&atilde;o.
+6. O valor da multa (R$ 30.000,00) mostra-se razo&aacute;vel e proporcional &agrave; luz da reiterada conduta omissiva do banco, sua capacidade econ&ocirc;mica e a relev&acirc;ncia das informa&ccedil;&otilde;es para a apura&ccedil;&atilde;o de atos contra o patrim&ocirc;nio p&uacute;blico, cumprindo a fun&ccedil;&atilde;o coercitiva e pedag&oacute;gica.
+IV. Dispositivo e tese
+7. Tese de julgamento: &quot;1. A condena&ccedil;&atilde;o por ato de improbidade administrativa que causa preju&iacute;zo ao er&aacute;rio (art. 10 da LIA) pressup&otilde;e a comprova&ccedil;&atilde;o inequ&iacute;voca do dolo espec&iacute;fico do agente, consistente na vontade livre e consciente de lesar os cofres p&uacute;blicos ou obter vantagem indevida, n&atilde;o sendo suficiente a mera demonstra&ccedil;&atilde;o de irregularidades administrativas ou ind&iacute;cios sem confirma&ccedil;&atilde;o robusta (Aplica&ccedil;&atilde;o do Tema 1.199/STF). 2. &Eacute; cab&iacute;vel e proporcional a aplica&ccedil;&atilde;o de multa coercitiva (astreintes) a institui&ccedil;&atilde;o financeira que descumpre reiteradamente ordens judiciais para fornecimento de dados banc&aacute;rios necess&aacute;rios &agrave; instru&ccedil;&atilde;o de a&ccedil;&atilde;o civil p&uacute;blica, dada a sua recalcitr&acirc;ncia e o dever de colabora&ccedil;&atilde;o com a justi&ccedil;a.&quot;
+8. Reexame necess&aacute;rio e recursos conhecidos e n&atilde;o providos. Decis&atilde;o un&acirc;nime.
+Dispositivos relevantes citados: Lei n&ordm; 8.429/1992 (LIA), arts. 9&ordm;, 10 (esp. X), 11 (esp. II revogado), 12, II, 23-B, &sect; 2&ordm;; Lei n&ordm; 14.230/2021; Lei n&ordm; 4.717/1965, art. 19; CPC/2015, arts. 77, IV, 80, 139, IV, 487, I, 536, &sect; 1&ordm;, 537 (esp. &sect; 1&ordm;, II); CF/1988, art. 5&ordm;, XXXVI; LC n&ordm; 157/2016.
+Jurisprud&ecirc;ncia relevante citada: STF, Tema 1.199 (ARE 843989); S&uacute;mula 372/STJ; STJ, REsp 246.746/MG; STJ, REsp 965.671/RS; STJ, RMS 74.674/PR; STJ, REsp 1.819.069/SC; TJAL, Apela&ccedil;&atilde;o C&iacute;vel 0700302-96.2015.8.02.0012; TJAL, Apela&ccedil;&atilde;o C&iacute;vel 0800121-74.2018.8.02.0020. <br><br>(N&uacute;mero do Processo: 0800126-94.2018.8.02.0053; Relator (a):&nbsp;Des. Carlos Cavalcanti de Albuquerque Filho; Comarca:&nbsp;Foro de S&atilde;o Miguel dos Campos; &Oacute;rg&atilde;o julgador: 2&ordf; C&acirc;mara C&iacute;vel; Data do julgamento: 08/05/2025; Data de registro: 16/05/2025)<br>
+	</div>
+</div>
+
+									</a>
+								
+									
+									
+										<span class="segredoJustica">(3 ocorrências encontradas no inteiro teor do documento)</span>
+									
+								
+							</td>
+						</tr>
+						
+						<span class="assuntoClasse">&nbsp;
+							
+								
+									<tr class="ementaClass2">
+										<td align="left">
+											<strong>
+												Classe/Assunto:
+											</strong> Apelação Cível / Dano ao Erário											
+										</td>
+									</tr>									
+								
+								
+																		
+							
+						</span>						
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Relator(a):
+									</strong> Des. Carlos Cavalcanti de Albuquerque Filho
+									
+								</td>
+							</tr>
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Comarca:
+									</strong> 
+									São Miguel dos Campos
+								</td>
+							</tr>
+											
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Órgão julgador:
+									</strong>
+									2ª Câmara Cível
+								</td>
+							</tr>
+						
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Data do julgamento:
+									</strong>
+									08/05/2025
+								</td>
+							</tr>
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Data de publicação:
+									</strong>
+									16/05/2025
+								</td>
+							</tr>
+						
+						
+						
+																
+						
+													
+														
+									<tr class="ementaClass2">
+										<td colspan="2" align="left">
+											<div align="justify">
+												<strong>Ementa: </strong>DIREITO ADMINISTRATIVO SANCIONADOR E PROCESSUAL CIVIL. REEXAME NECESSÁRIO E APELAÇÕES CÍVEIS. AÇÃO CIVIL PÚBLICA POR ATO DE IMPROBIDADE ADMINISTRATIVA. SUPOSTO DIRECIONAMENTO DE LICITAÇÃO E FRAUDE CONTRATUAL. IMPROCEDÊNCIA NA ORIGEM. APLICAÇÃO DA LEI FEDERAL Nº 14.230/2021 (TEMA 1.199/STF). EXIGÊNCIA DE DOLO ESPECÍFICO NÃO COMPROVADO. MULTA A TERCEIRO (INSTITUIÇÃO FINANCEIRA) POR DESCUMPRIMENTO
+											 	<a >
+											 		<img class="mostrarOcultarEmenta cursorPointer" src="/cjsg/imagens/saj/icoMais.png" height="12" width="12" border="0" title="Visualizar Ementa Completa"/>
+												</a>														
+											</div>		
+											<div align="justify" style="display: none;">
+												<strong>Ementa: </strong>DIREITO ADMINISTRATIVO SANCIONADOR E PROCESSUAL CIVIL. REEXAME NECESSÁRIO E APELAÇÕES CÍVEIS. AÇÃO CIVIL PÚBLICA POR ATO DE IMPROBIDADE ADMINISTRATIVA. SUPOSTO DIRECIONAMENTO DE LICITAÇÃO E FRAUDE CONTRATUAL. IMPROCEDÊNCIA NA ORIGEM. APLICAÇÃO DA LEI FEDERAL Nº 14.230/2021 (TEMA 1.199/STF). EXIGÊNCIA DE DOLO ESPECÍFICO NÃO COMPROVADO. MULTA A TERCEIRO (INSTITUIÇÃO FINANCEIRA) POR DESCUMPRIMENTO DE ORDEM JUDICIAL MANTIDA. REEXAME NECESSÁRIO E RECURSOS CONHECIDOS E NÃO PROVIDOS. DECISÃO UNÂNIME.
+I. Caso em exame
+1.Reexame necessário e apelações cíveis interpostas pelo Ministério Público e por instituição financeira contra sentença que julgou improcedente ação civil pública por ato de improbidade administrativa (suposto direcionamento de licitação - <em>Pregão</em> Presencial n. 051/2014 - e fraude na execução de contrato de locação de veículos, com alegado prejuízo ao erário e violação a princípios) e aplicou multa à instituição financeira por descumprimento de ordem judicial.
+II. Questão em discussão
+2. Há duas questões centrais em discussão: (i) saber se as condutas imputadas aos agentes públicos e à empresa configuram ato de improbidade administrativa que causa dano ao erário (art. 10 da LIA), considerando a necessidade de comprovação de dolo específico após as alterações da Lei nº 14.230/2021 e a tese firmada no Tema 1.199/STF; (ii) saber se a multa aplicada à instituição financeira por descumprimento de ordem judicial para fornecimento de informações bancárias é legal, proporcional e razoável.
+III. Razões de decidir
+3. A tipificação dos atos de improbidade administrativa, inclusive aqueles que causam prejuízo ao erário (art. 10 da LIA), exige a comprovação de responsabilidade subjetiva dolosa, com a demonstração da vontade livre e consciente do agente de alcançar o resultado ilícito (dolo específico), não bastando a mera voluntariedade, negligência ou irregularidade administrativa, conforme tese vinculante do STF (Tema 1.199).
+4. Embora presentes indícios que levantem suspeitas sobre a regularidade do procedimento licitatório e da execução contratual, o acervo probatório não foi suficiente para demonstrar, de forma inequívoca, o dolo específico dos réus em direcionar a licitação, fraudar o contrato ou desviar recursos públicos, ônus que incumbia ao autor da ação. Mantém-se a improcedência da ação de improbidade.
+5. É legítima a imposição de multa coercitiva (astreintes) a terceiro que, de forma reiterada e injustificada, descumpre ordem judicial para apresentar informações essenciais à instrução de processo, o que configura entrave à efetividade da jurisdição e ao dever de cooperação (arts. 77, IV, 139, IV, 536, § 1º, e 537 do CPC). A recalcitrância da instituição financeira em fornecer dados bancários requisitados em ação de improbidade justifica a sanção.
+6. O valor da multa (R$ 30.000,00) mostra-se razoável e proporcional à luz da reiterada conduta omissiva do banco, sua capacidade econômica e a relevância das informações para a apuração de atos contra o patrimônio público, cumprindo a função coercitiva e pedagógica.
+IV. Dispositivo e tese
+7. Tese de julgamento: "1. A condenação por ato de improbidade administrativa que causa prejuízo ao erário (art. 10 da LIA) pressupõe a comprovação inequívoca do dolo específico do agente, consistente na vontade livre e consciente de lesar os cofres públicos ou obter vantagem indevida, não sendo suficiente a mera demonstração de irregularidades administrativas ou indícios sem confirmação robusta (Aplicação do Tema 1.199/STF). 2. É cabível e proporcional a aplicação de multa coercitiva (astreintes) a instituição financeira que descumpre reiteradamente ordens judiciais para fornecimento de dados bancários necessários à instrução de ação civil pública, dada a sua recalcitrância e o dever de colaboração com a justiça."
+8. Reexame necessário e recursos conhecidos e não providos. Decisão unânime.
+Dispositivos relevantes citados: Lei nº 8.429/1992 (LIA), arts. 9º, 10 (esp. X), 11 (esp. II revogado), 12, II, 23-B, § 2º; Lei nº 14.230/2021; Lei nº 4.717/1965, art. 19; CPC/2015, arts. 77, IV, 80, 139, IV, 487, I, 536, § 1º, 537 (esp. § 1º, II); CF/1988, art. 5º, XXXVI; LC nº 157/2016.
+Jurisprudência relevante citada: STF, Tema 1.199 (ARE 843989); Súmula 372/STJ; STJ, REsp 246.746/MG; STJ, REsp 965.671/RS; STJ, RMS 74.674/PR; STJ, REsp 1.819.069/SC; TJAL, Apelação Cível 0700302-96.2015.8.02.0012; TJAL, Apelação Cível 0800121-74.2018.8.02.0020.								
+												<a >
+													<img class="mostrarOcultarEmenta cursorPointer" src="/cjsg/imagens/saj/icoMenos.png" height="12" width="12" border="0" title="Visualizar Ementa Completa"/>
+												</a>	
+											</div>					
+										</td>
+									</tr>						
+								
+															
+								
+							
+						
+					</table>
+					<br /><br />
+				</td>
+			</tr>
+		
+			<tr class="fundocinza1">
+				<td width="40" align="left" valign="top" class="ementaClass">
+					<strong>7&nbsp;-</strong>
+				</td>
+				<td valign="top">
+					<table cellspacing="0" cellpadding="0" width="100%"  >									
+						<tr class="ementaClass" >
+							<td colspan="2" align="left">
+								
+									<a class="esajLinkLogin downloadEmenta" style="vertical-align: top" title="Visualizar Inteiro Teor" cdAcordao="666940" cdForo="0" >
+										0705965-64.2012.8.02.0001
+									</a>
+									
+									<a class="downloadEmenta" cdAcordao="666940" cdForo="0">&nbsp;
+										<img src="imagens/saj/ico_pdf.gif" border="0" title="Visualizar inteiro teor"/> <span class="downloadEmenta"></span>
+									</a>
+									<a class="textoSemFormatacao" onclick="abrirPopUpDadosSemFormatacao(666940);" >&nbsp;										
+										<img src="imagens/saj/ico_txt.gif" border="0" title="Visualizar ementa sem formatação"/> <span class="textoSemFormatacao"></span>
+										
+
+
+
+
+
+
+<div id="dadosSemFormatacao_666940" style="display: none;" >									
+	<div id="textAreaDados_666940" class="mensagemSemFormatacao" >
+		DIREITO ADMINISTRATIVO. LICITA&Ccedil;&Atilde;O. PREG&Atilde;O ELETR&Ocirc;NICO. DESCLASSIFICA&Ccedil;&Atilde;O DE LICITANTE. VIOLA&Ccedil;&Atilde;O AOS PRINC&Iacute;PIOS DA ISONOMIA E DA VINCULA&Ccedil;&Atilde;O AO EDITAL. DANO MORAL CONFIGURADO. PARCIAL PROVIMENTO DO RECURSO.
+I. CASO EM EXAME: Recursos de apela&ccedil;&atilde;o interpostos contra senten&ccedil;a que julgou improcedente o pedido da empresa autora de anula&ccedil;&atilde;o da sua desclassifica&ccedil;&atilde;o do Preg&atilde;o Eletr&ocirc;nico n.&ordm; 166/2007, promovido pela Companhia Energ&eacute;tica do Estado de Alagoas (CEAL), e indeferiu pedido de indeniza&ccedil;&atilde;o por danos morais e patrimoniais. A empresa demandante  sustenta que houve afronta ao princ&iacute;pio da isonomia, pois a empresa apelada foi reclassificada com dispensa de exig&ecirc;ncias edital&iacute;cias. Requer a anula&ccedil;&atilde;o da decis&atilde;o administrativa, a indeniza&ccedil;&atilde;o por danos patrimoniais e morais e a condena&ccedil;&atilde;o das apeladas ao &ocirc;nus da sucumb&ecirc;ncia.
+O escrit&oacute;rio da parte apelada busca em seu recurso a majora&ccedil;&atilde;o dos honor&aacute;rios advocat&iacute;cios.
+II. QUEST&Atilde;O EM DISCUSS&Atilde;O: H&aacute; tr&ecirc;s quest&otilde;es em discuss&atilde;o: i) determinar a legalidade do ato administrativo que desclassificou a apelante e reclassificou a apelada no Preg&atilde;o Eletr&ocirc;nico n.&ordm; 166/2007; (ii) verificar o dever da Administra&ccedil;&atilde;o de indenizar os danos morais e patrimoniais alegados pela recorrente; (iii) definir o crit&eacute;rio de fixa&ccedil;&atilde;o dos honor&aacute;rios advocat&iacute;cios.
+III. RAZ&Otilde;ES DE DECIDIR: 1. O Poder Judici&aacute;rio pode exercer controle de legalidade sobre atos administrativos, mas sem adentrar no m&eacute;rito administrativo, conforme precedentes do STJ. 2. O princ&iacute;pio da vincula&ccedil;&atilde;o ao edital exige que a Administra&ccedil;&atilde;o siga os crit&eacute;rios previamente estabelecidos para a licita&ccedil;&atilde;o. 3. No caso, a empresa apelada foi reclassificada com dispensa de exig&ecirc;ncias do edital, configurando viola&ccedil;&atilde;o aos princ&iacute;pios da isonomia e da vincula&ccedil;&atilde;o ao edital; 4. Caberia &agrave; Administra&ccedil;&atilde;o P&uacute;blica determinar a anula&ccedil;&atilde;o ou a revoga&ccedil;&atilde;o do procedimento licitat&oacute;rio, e n&atilde;o superar exig&ecirc;ncias contidas no edital em favor de uma das licitantes; 5. A realiza&ccedil;&atilde;o de novo certame possibilitaria, ademais, que a empresa apelante, que apresentou o menor pre&ccedil;o, adequasse a sua proposta e corrigisse os pontos que ensejaram a sua desclassifica&ccedil;&atilde;o. 6. A anula&ccedil;&atilde;o do ato administrativo e a realiza&ccedil;&atilde;o de novo certame s&atilde;o invi&aacute;veis diante da privatiza&ccedil;&atilde;o da CEAL e da execu&ccedil;&atilde;o do contrato pela empresa vencedora. 7.  &Eacute; cab&iacute;vel a indeniza&ccedil;&atilde;o por danos morais, fixada em R$ 100.000,00. 8. A invers&atilde;o do &ocirc;nus da sucumb&ecirc;ncia imp&otilde;e &agrave; parte r&eacute; o pagamento das custas processuais e honor&aacute;rios advocat&iacute;cios fixados em 10% sobre o valor da condena&ccedil;&atilde;o, prejudicando o recurso do escrit&oacute;rio D&eacute;cio Freire e Advogados Associados S/C.
+IV. DISPOSITIVO
+Recurso da WNI Equipamentos Eletr&ocirc;nicos Ltda. conhecido em parte e, no m&eacute;rito, parcialmente provido. Recurso de D&eacute;cio Freire e Advogados Associados S/C julgado prejudicado.
+Dispositivos relevantes citados: Lei 8.666/93, arts. 3&ordm; e 41; Lei 10.520/2002, art. 4&ordm;; CPC, arts. 85, &sect; 2&ordm;, e 499, 927, 928.
+Jurisprud&ecirc;ncia relevante citada: STJ, Tema 1076; STJ, AgInt no MS n. 26.447/DF, relator Ministro Francisco Falc&atilde;o, Primeira Se&ccedil;&atilde;o, julgado em 20/9/2022, DJe de 22/9/2022; TJ-MG - AC: 00213994320178130684, Relator.: Des.(a) Caetano Levi Lopes, Data de Julgamento: 08/02/2023, C&acirc;maras C&iacute;veis / 2&ordf; C&Acirc;MARA C&Iacute;VEL, Data de Publica&ccedil;&atilde;o: 09/02/2023; TJ-RJ - APL: 00049167720188190055, Relator.: Des(a). JOS&Eacute; CARLOS PAES, Data de Julgamento: 20/05/2020, D&Eacute;CIMA QUARTA C&Acirc;MARA C&Iacute;VEL, Data de Publica&ccedil;&atilde;o: 2020-05-22; TJ-AM - Agravo de Instrumento: 4001012-90.2023 .8.04.0000 Manaus, Relator.: Henrique Veiga Lima, Data de Julgamento: 13/12/2023, C&acirc;maras Reunidas, Data de Publica&ccedil;&atilde;o: 13/12/2023; TRF-4 - AC: 50663046420124047100 RS 5066304-64.2012.4.04.7100, Relator.: FERNANDO QUADROS DA SILVA, Data de Julgamento: 13/05/2015, TERCEIRA TURMA; TJ-RO - APL: 00144832920128220001 RO 0014483-29.2012.822 .0001, Relator.: Desembargador Walter Waltenberg Silva Junior, Data de Julgamento: 12/03/2013, 2&ordf; C&acirc;mara Especial, Data de Publica&ccedil;&atilde;o: Processo publicado no Di&aacute;rio Oficial em 23/11/2015; STJ - AgInt no AREsp: 2035009 SP 2021/0379163-7, Relator.: GURGEL DE FARIA, Data de Julgamento: 29/05/2023, T1 - PRIMEIRA TURMA, Data de Publica&ccedil;&atilde;o: DJe 02/06/2023 <br><br>(N&uacute;mero do Processo: 0705965-64.2012.8.02.0001; Relator (a):&nbsp;Des. Ot&aacute;vio Le&atilde;o Praxedes; Comarca:&nbsp;Foro de Macei&oacute;; &Oacute;rg&atilde;o julgador: 2&ordf; C&acirc;mara C&iacute;vel; Data do julgamento: 03/04/2025; Data de registro: 04/04/2025)<br>
+	</div>
+</div>
+
+									</a>
+								
+									
+									
+										<span class="segredoJustica">(16 ocorrências encontradas no inteiro teor do documento)</span>
+									
+								
+							</td>
+						</tr>
+						
+						<span class="assuntoClasse">&nbsp;
+							
+								
+									<tr class="ementaClass2">
+										<td align="left">
+											<strong>
+												Classe/Assunto:
+											</strong> Apelação Cível / Habilitação / Registro Cadastral / Julgamento / Homologação											
+										</td>
+									</tr>									
+								
+								
+																		
+							
+						</span>						
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Relator(a):
+									</strong> Des. Otávio Leão Praxedes
+									
+								</td>
+							</tr>
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Comarca:
+									</strong> 
+									Maceió
+								</td>
+							</tr>
+											
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Órgão julgador:
+									</strong>
+									2ª Câmara Cível
+								</td>
+							</tr>
+						
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Data do julgamento:
+									</strong>
+									03/04/2025
+								</td>
+							</tr>
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Data de publicação:
+									</strong>
+									04/04/2025
+								</td>
+							</tr>
+						
+						
+						
+																
+						
+													
+														
+									<tr class="ementaClass2">
+										<td colspan="2" align="left">
+											<div align="justify">
+												<strong>Ementa: </strong>DIREITO ADMINISTRATIVO. LICITAÇÃO. <em>PREGÃO</em> ELETRÔNICO. DESCLASSIFICAÇÃO DE LICITANTE. VIOLAÇÃO AOS PRINCÍPIOS DA ISONOMIA E DA VINCULAÇÃO AO EDITAL. DANO MORAL CONFIGURADO. PARCIAL PROVIMENTO DO RECURSO.
+I. CASO EM EXAME: Recursos de apelação interpostos contra sentença que julgou improcedente o pedido da empresa autora de anulação da sua desclassificação do <em>Pregão</em> Eletrônico
+											 	<a >
+											 		<img class="mostrarOcultarEmenta cursorPointer" src="/cjsg/imagens/saj/icoMais.png" height="12" width="12" border="0" title="Visualizar Ementa Completa"/>
+												</a>														
+											</div>		
+											<div align="justify" style="display: none;">
+												<strong>Ementa: </strong>DIREITO ADMINISTRATIVO. LICITAÇÃO. <em>PREGÃO</em> ELETRÔNICO. DESCLASSIFICAÇÃO DE LICITANTE. VIOLAÇÃO AOS PRINCÍPIOS DA ISONOMIA E DA VINCULAÇÃO AO EDITAL. DANO MORAL CONFIGURADO. PARCIAL PROVIMENTO DO RECURSO.
+I. CASO EM EXAME: Recursos de apelação interpostos contra sentença que julgou improcedente o pedido da empresa autora de anulação da sua desclassificação do <em>Pregão</em> Eletrônico n.º 166/2007, promovido pela Companhia Energética do Estado de Alagoas (CEAL), e indeferiu pedido de indenização por danos morais e patrimoniais. A empresa demandante  sustenta que houve afronta ao princípio da isonomia, pois a empresa apelada foi reclassificada com dispensa de exigências editalícias. Requer a anulação da decisão administrativa, a indenização por danos patrimoniais e morais e a condenação das apeladas ao ônus da sucumbência.
+O escritório da parte apelada busca em seu recurso a majoração dos honorários advocatícios.
+II. QUESTÃO EM DISCUSSÃO: Há três questões em discussão: i) determinar a legalidade do ato administrativo que desclassificou a apelante e reclassificou a apelada no <em>Pregão</em> Eletrônico n.º 166/2007; (ii) verificar o dever da Administração de indenizar os danos morais e patrimoniais alegados pela recorrente; (iii) definir o critério de fixação dos honorários advocatícios.
+III. RAZÕES DE DECIDIR: 1. O Poder Judiciário pode exercer controle de legalidade sobre atos administrativos, mas sem adentrar no mérito administrativo, conforme precedentes do STJ. 2. O princípio da vinculação ao edital exige que a Administração siga os critérios previamente estabelecidos para a licitação. 3. No caso, a empresa apelada foi reclassificada com dispensa de exigências do edital, configurando violação aos princípios da isonomia e da vinculação ao edital; 4. Caberia à Administração Pública determinar a anulação ou a revogação do procedimento licitatório, e não superar exigências contidas no edital em favor de uma das licitantes; 5. A realização de novo certame possibilitaria, ademais, que a empresa apelante, que apresentou o menor preço, adequasse a sua proposta e corrigisse os pontos que ensejaram a sua desclassificação. 6. A anulação do ato administrativo e a realização de novo certame são inviáveis diante da privatização da CEAL e da execução do contrato pela empresa vencedora. 7.  É cabível a indenização por danos morais, fixada em R$ 100.000,00. 8. A inversão do ônus da sucumbência impõe à parte ré o pagamento das custas processuais e honorários advocatícios fixados em 10% sobre o valor da condenação, prejudicando o recurso do escritório Décio Freire e Advogados Associados S/C.
+IV. DISPOSITIVO
+Recurso da WNI Equipamentos Eletrônicos Ltda. conhecido em parte e, no mérito, parcialmente provido. Recurso de Décio Freire e Advogados Associados S/C julgado prejudicado.
+Dispositivos relevantes citados: Lei 8.666/93, arts. 3º e 41; Lei 10.520/2002, art. 4º; CPC, arts. 85, § 2º, e 499, 927, 928.
+Jurisprudência relevante citada: STJ, Tema 1076; STJ, AgInt no MS n. 26.447/DF, relator Ministro Francisco Falcão, Primeira Seção, julgado em 20/9/2022, DJe de 22/9/2022; TJ-MG - AC: 00213994320178130684, Relator.: Des.(a) Caetano Levi Lopes, Data de Julgamento: 08/02/2023, Câmaras Cíveis / 2ª CÂMARA CÍVEL, Data de Publicação: 09/02/2023; TJ-RJ - APL: 00049167720188190055, Relator.: Des(a). JOSÉ CARLOS PAES, Data de Julgamento: 20/05/2020, DÉCIMA QUARTA CÂMARA CÍVEL, Data de Publicação: 2020-05-22; TJ-AM - Agravo de Instrumento: 4001012-90.2023 .8.04.0000 Manaus, Relator.: Henrique Veiga Lima, Data de Julgamento: 13/12/2023, Câmaras Reunidas, Data de Publicação: 13/12/2023; TRF-4 - AC: 50663046420124047100 RS 5066304-64.2012.4.04.7100, Relator.: FERNANDO QUADROS DA SILVA, Data de Julgamento: 13/05/2015, TERCEIRA TURMA; TJ-RO - APL: 00144832920128220001 RO 0014483-29.2012.822 .0001, Relator.: Desembargador Walter Waltenberg Silva Junior, Data de Julgamento: 12/03/2013, 2ª Câmara Especial, Data de Publicação: Processo publicado no Diário Oficial em 23/11/2015; STJ - AgInt no AREsp: 2035009 SP 2021/0379163-7, Relator.: GURGEL DE FARIA, Data de Julgamento: 29/05/2023, T1 - PRIMEIRA TURMA, Data de Publicação: DJe 02/06/2023								
+												<a >
+													<img class="mostrarOcultarEmenta cursorPointer" src="/cjsg/imagens/saj/icoMenos.png" height="12" width="12" border="0" title="Visualizar Ementa Completa"/>
+												</a>	
+											</div>					
+										</td>
+									</tr>						
+								
+															
+								
+							
+						
+					</table>
+					<br /><br />
+				</td>
+			</tr>
+		
+			<tr class="fundocinza1">
+				<td width="40" align="left" valign="top" class="ementaClass">
+					<strong>8&nbsp;-</strong>
+				</td>
+				<td valign="top">
+					<table cellspacing="0" cellpadding="0" width="100%"  >									
+						<tr class="ementaClass" >
+							<td colspan="2" align="left">
+								
+									<a class="esajLinkLogin downloadEmenta" style="vertical-align: top" title="Visualizar Inteiro Teor" cdAcordao="662658" cdForo="0" >
+										0700653-12.2023.8.02.0005
+									</a>
+									
+									<a class="downloadEmenta" cdAcordao="662658" cdForo="0">&nbsp;
+										<img src="imagens/saj/ico_pdf.gif" border="0" title="Visualizar inteiro teor"/> <span class="downloadEmenta"></span>
+									</a>
+									<a class="textoSemFormatacao" onclick="abrirPopUpDadosSemFormatacao(662658);" >&nbsp;										
+										<img src="imagens/saj/ico_txt.gif" border="0" title="Visualizar ementa sem formatação"/> <span class="textoSemFormatacao"></span>
+										
+
+
+
+
+
+
+<div id="dadosSemFormatacao_662658" style="display: none;" >									
+	<div id="textAreaDados_662658" class="mensagemSemFormatacao" >
+		APELA&Ccedil;&Atilde;O C&Iacute;VEL EM MANDADO DE SEGURAN&Ccedil;A. DIREITO CONSTITUCIONAL E ADMINISTRATIVO. SENTEN&Ccedil;A QUE DENEGOU A SEGURAN&Ccedil;A. PROCESSO LICITAT&Oacute;RIO. PREG&Atilde;O ELETR&Ocirc;NICO. CONTRATA&Ccedil;&Atilde;O DE EMPRESA ESPECIALIZADA NA PRESTA&Ccedil;&Atilde;O DE SERVI&Ccedil;OS DE SEGURAN&Ccedil;A DESARMADA PARA APOIO NA FEIRA LIVRE, PR&Eacute;DIOS P&Uacute;BLICOS E EVENTOS PROMOVIDOS PELA PREFEITURA E SECRETARIAS MUNICIPAIS. DESNECESSIDADE DE AUTORIZA&Ccedil;&Atilde;O DA POL&Iacute;CIA FEDERAL. LEI N&ordm;. 7.102/1983 N&Atilde;O APLICADA AO CASO. AUS&Ecirc;NCIA DE VIOLA&Ccedil;&Atilde;O DE DIREITO L&Iacute;QUIDO E CERTO.  SEGURAN&Ccedil;A DENEGADA. SENTEN&Ccedil;A MANTIDA. RECURSO CONHECIDO E N&Atilde;O PROVIDO.
+I. CASO EM EXAME 
+1.Apela&ccedil;&atilde;o c&iacute;vel interposta contra senten&ccedil;a que denegou a seguran&ccedil;a pleiteada para anular processo licitat&oacute;rio referente &agrave; contrata&ccedil;&atilde;o de empresa especializada na presta&ccedil;&atilde;o de servi&ccedil;os de seguran&ccedil;a desarmada para apoio na feira livre, pr&eacute;dios p&uacute;blicos e eventos municipais, sob alega&ccedil;&atilde;o de que seria necess&aacute;ria autoriza&ccedil;&atilde;o pr&eacute;via da Pol&iacute;cia Federal.
+II. QUEST&Atilde;O EM DISCUSS&Atilde;O
+2. A quest&atilde;o em discuss&atilde;o consiste em determinar se a contrata&ccedil;&atilde;o de empresa para presta&ccedil;&atilde;o de servi&ccedil;os de seguran&ccedil;a desarmada por meio de preg&atilde;o eletr&ocirc;nico exige autoriza&ccedil;&atilde;o pr&eacute;via da Pol&iacute;cia Federal, nos termos da Lei n&ordm; 7.102/1983.
+III. RAZ&Otilde;ES DE DECIDIR
+3. A Lei n&ordm; 7.102/1983 regula exclusivamente a seguran&ccedil;a privada em institui&ccedil;&otilde;es financeiras e o transporte de valores, n&atilde;o sendo aplic&aacute;vel &agrave; contrata&ccedil;&atilde;o de seguran&ccedil;a desarmada para apoio a eventos e espa&ccedil;os p&uacute;blicos.
+4. A exig&ecirc;ncia de autoriza&ccedil;&atilde;o da Pol&iacute;cia Federal restringe-se a servi&ccedil;os de vigil&acirc;ncia patrimonial armada, n&atilde;o sendo aplic&aacute;vel a contratos administrativos que preveem apenas seguran&ccedil;a desarmada.
+5. Aus&ecirc;ncia de direito l&iacute;quido e certo que justifique a concess&atilde;o da seguran&ccedil;a, uma vez que a restri&ccedil;&atilde;o pretendida pela parte impetrante n&atilde;o encontra amparo normativo.
+IV. DISPOSITIVO E TESE
+6. Apela&ccedil;&atilde;o c&iacute;vel conhecida e n&atilde;o provida.
+Dispositivos relevantes citados: Lei n&ordm; 7.102/1983, art. 3&ordm;; CF/1988, art. 5&ordm;, LXIX.
+Jurisprud&ecirc;ncia relevante citada: AgInt no REsp 1592577/RS , Rel. Ministro HUMBERTO MARTINS, SEGUNDA TURMA, julgado em 04/08/2016, DJe 17/08/2016; STJ, REsp 1.252.143/SP , Rel. Ministro MAURO CAMPBELL MARQUES, SEGUNDA TURMA, DJe de 03/08/2011; STJ, AgRg no REsp 1.172.692/SP , Rel. Ministro HUMBERTO MARTINS, SEGUNDA TURMA, DJe de 30/03/2010; AgRg no REsp 1148714/SC , Rel. Ministra ASSUSETE MAGALH&Atilde;ES, SEGUNDA TURMA, julgado em 24/03/2015, DJe 07/04/2015.  <br><br>(N&uacute;mero do Processo: 0700653-12.2023.8.02.0005; Relator (a):&nbsp;Des. Paulo Barros da Silva Lima; Comarca:&nbsp;Foro de Boca da Mata; &Oacute;rg&atilde;o julgador: 1&ordf; C&acirc;mara C&iacute;vel; Data do julgamento: 19/03/2025; Data de registro: 20/03/2025)<br>
+	</div>
+</div>
+
+									</a>
+								
+									
+									
+										<span class="segredoJustica">(6 ocorrências encontradas no inteiro teor do documento)</span>
+									
+								
+							</td>
+						</tr>
+						
+						<span class="assuntoClasse">&nbsp;
+							
+								
+									<tr class="ementaClass2">
+										<td align="left">
+											<strong>
+												Classe/Assunto:
+											</strong> Apelação Cível / Edital											
+										</td>
+									</tr>									
+								
+								
+																		
+							
+						</span>						
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Relator(a):
+									</strong> Des. Paulo Barros da Silva Lima
+									
+								</td>
+							</tr>
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Comarca:
+									</strong> 
+									Boca da Mata
+								</td>
+							</tr>
+											
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Órgão julgador:
+									</strong>
+									1ª Câmara Cível
+								</td>
+							</tr>
+						
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Data do julgamento:
+									</strong>
+									19/03/2025
+								</td>
+							</tr>
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Data de publicação:
+									</strong>
+									20/03/2025
+								</td>
+							</tr>
+						
+						
+						
+																
+						
+													
+														
+									<tr class="ementaClass2">
+										<td colspan="2" align="left">
+											<div align="justify">
+												<strong>Ementa: </strong>APELAÇÃO CÍVEL EM MANDADO DE SEGURANÇA. DIREITO CONSTITUCIONAL E ADMINISTRATIVO. SENTENÇA QUE DENEGOU A SEGURANÇA. PROCESSO LICITATÓRIO. <em>PREGÃO</em> ELETRÔNICO. CONTRATAÇÃO DE EMPRESA ESPECIALIZADA NA PRESTAÇÃO DE SERVIÇOS DE SEGURANÇA DESARMADA PARA APOIO NA FEIRA LIVRE, PRÉDIOS PÚBLICOS E EVENTOS PROMOVIDOS PELA PREFEITURA E SECRETARIAS MUNICIPAIS. DESNECESSIDADE DE AUTORIZAÇÃO DA POLÍCIA
+											 	<a >
+											 		<img class="mostrarOcultarEmenta cursorPointer" src="/cjsg/imagens/saj/icoMais.png" height="12" width="12" border="0" title="Visualizar Ementa Completa"/>
+												</a>														
+											</div>		
+											<div align="justify" style="display: none;">
+												<strong>Ementa: </strong>APELAÇÃO CÍVEL EM MANDADO DE SEGURANÇA. DIREITO CONSTITUCIONAL E ADMINISTRATIVO. SENTENÇA QUE DENEGOU A SEGURANÇA. PROCESSO LICITATÓRIO. <em>PREGÃO</em> ELETRÔNICO. CONTRATAÇÃO DE EMPRESA ESPECIALIZADA NA PRESTAÇÃO DE SERVIÇOS DE SEGURANÇA DESARMADA PARA APOIO NA FEIRA LIVRE, PRÉDIOS PÚBLICOS E EVENTOS PROMOVIDOS PELA PREFEITURA E SECRETARIAS MUNICIPAIS. DESNECESSIDADE DE AUTORIZAÇÃO DA POLÍCIA FEDERAL. LEI Nº. 7.102/1983 NÃO APLICADA AO CASO. AUSÊNCIA DE VIOLAÇÃO DE DIREITO LÍQUIDO E CERTO.  SEGURANÇA DENEGADA. SENTENÇA MANTIDA. RECURSO CONHECIDO E NÃO PROVIDO.
+I. CASO EM EXAME 
+1.Apelação cível interposta contra sentença que denegou a segurança pleiteada para anular processo licitatório referente à contratação de empresa especializada na prestação de serviços de segurança desarmada para apoio na feira livre, prédios públicos e eventos municipais, sob alegação de que seria necessária autorização prévia da Polícia Federal.
+II. QUESTÃO EM DISCUSSÃO
+2. A questão em discussão consiste em determinar se a contratação de empresa para prestação de serviços de segurança desarmada por meio de <em>pregão</em> eletrônico exige autorização prévia da Polícia Federal, nos termos da Lei nº 7.102/1983.
+III. RAZÕES DE DECIDIR
+3. A Lei nº 7.102/1983 regula exclusivamente a segurança privada em instituições financeiras e o transporte de valores, não sendo aplicável à contratação de segurança desarmada para apoio a eventos e espaços públicos.
+4. A exigência de autorização da Polícia Federal restringe-se a serviços de vigilância patrimonial armada, não sendo aplicável a contratos administrativos que preveem apenas segurança desarmada.
+5. Ausência de direito líquido e certo que justifique a concessão da segurança, uma vez que a restrição pretendida pela parte impetrante não encontra amparo normativo.
+IV. DISPOSITIVO E TESE
+6. Apelação cível conhecida e não provida.
+Dispositivos relevantes citados: Lei nº 7.102/1983, art. 3º; CF/1988, art. 5º, LXIX.
+Jurisprudência relevante citada: AgInt no REsp 1592577/RS , Rel. Ministro HUMBERTO MARTINS, SEGUNDA TURMA, julgado em 04/08/2016, DJe 17/08/2016; STJ, REsp 1.252.143/SP , Rel. Ministro MAURO CAMPBELL MARQUES, SEGUNDA TURMA, DJe de 03/08/2011; STJ, AgRg no REsp 1.172.692/SP , Rel. Ministro HUMBERTO MARTINS, SEGUNDA TURMA, DJe de 30/03/2010; AgRg no REsp 1148714/SC , Rel. Ministra ASSUSETE MAGALHÃES, SEGUNDA TURMA, julgado em 24/03/2015, DJe 07/04/2015. 								
+												<a >
+													<img class="mostrarOcultarEmenta cursorPointer" src="/cjsg/imagens/saj/icoMenos.png" height="12" width="12" border="0" title="Visualizar Ementa Completa"/>
+												</a>	
+											</div>					
+										</td>
+									</tr>						
+								
+															
+								
+							
+						
+					</table>
+					<br /><br />
+				</td>
+			</tr>
+		
+			<tr class="fundocinza1">
+				<td width="40" align="left" valign="top" class="ementaClass">
+					<strong>9&nbsp;-</strong>
+				</td>
+				<td valign="top">
+					<table cellspacing="0" cellpadding="0" width="100%"  >									
+						<tr class="ementaClass" >
+							<td colspan="2" align="left">
+								
+									<a class="esajLinkLogin downloadEmenta" style="vertical-align: top" title="Visualizar Inteiro Teor" cdAcordao="661902" cdForo="0" >
+										0810571-29.2024.8.02.0000
+									</a>
+									
+									<a class="downloadEmenta" cdAcordao="661902" cdForo="0">&nbsp;
+										<img src="imagens/saj/ico_pdf.gif" border="0" title="Visualizar inteiro teor"/> <span class="downloadEmenta"></span>
+									</a>
+									<a class="textoSemFormatacao" onclick="abrirPopUpDadosSemFormatacao(661902);" >&nbsp;										
+										<img src="imagens/saj/ico_txt.gif" border="0" title="Visualizar ementa sem formatação"/> <span class="textoSemFormatacao"></span>
+										
+
+
+
+
+
+
+<div id="dadosSemFormatacao_661902" style="display: none;" >									
+	<div id="textAreaDados_661902" class="mensagemSemFormatacao" >
+		DIREITO CIVIL. AGRAVO DE INSTRUMENTO EM MANDADO DE SEGURAN&Ccedil;A. PREG&Atilde;O ELETR&Ocirc;NICO. AUS&Ecirc;NCIA DE APRESENTA&Ccedil;&Atilde;O DE AMOSTRAS DE ITENS PELA EMPRESA VENCEDORA DO LOTE 01 DO CERTAME. DEFERIMENTO DO PEDIDO DE SUSPENS&Atilde;O DA LICITA&Ccedil;&Atilde;O COM RELA&Ccedil;&Atilde;O AO LOTE 01. RECURSO CONHECIDO E PARCIALMENTE PROVIDO.
+I. CASO EM EXAME
+1. Agravo de instrumento objetivando a reforma da decis&atilde;o agravada, que indeferiu o pedido de tutela de urg&ecirc;ncia, visando a anula&ccedil;&atilde;o ou que seja garantida a suspens&atilde;o cautelar e imediata da licita&ccedil;&atilde;o do lote 01 do preg&atilde;o eletr&ocirc;nico n&ordm; 09/2024.
+II. QUEST&Atilde;O EM DISCUSS&Atilde;O
+2. A quest&atilde;o em discuss&atilde;o consiste em verificar a (i)legalidade do ato que declarou a empresa AN Com&eacute;rcio e Servi&ccedil;o Ltda. como vencedora da licita&ccedil;&atilde;o, na modalidade Preg&atilde;o Eletr&ocirc;nico, n. 09/2024, que tem por objeto a aquisi&ccedil;&atilde;o de Registro de Pre&ccedil;os para futura e eventual contrata&ccedil;&atilde;o de empresa para aquisi&ccedil;&atilde;o de g&ecirc;neros aliment&iacute;cios, para atender aos assistidos da Secretaria de Assist&ecirc;ncia Social do Munic&iacute;pio de Messias, diante da aus&ecirc;ncia de apresenta&ccedil;&atilde;o de amostras, pela empresa vencedora, com rela&ccedil;&atilde;o a tr&ecirc;s itens aliment&iacute;cios.
+III. RAZ&Otilde;ES DE DECIDIR
+3. Expressa previs&atilde;o, no Termo de Refer&ecirc;ncia, na planilha de subitens, de exig&ecirc;ncia de amostras dos itens ora impugnados &ndash; 5, 6 e 16.
+4. Resposta do Prefeito do Munic&iacute;pio de Messias ao recurso administrativo da empresa ora recorrente, na qual consta que o pr&oacute;prio gestor municipal n&atilde;o rebateu eventual inobserv&acirc;ncia ao Edital por parte da empresa vencedora do certame, em contraponto, reconheceu que haveria itens n&atilde;o apresentados e concluiu que o Termo de Refer&ecirc;ncia possuiria exig&ecirc;ncias excessivas, as quais, portanto, deveriam ser afastadas e mantida a habilita&ccedil;&atilde;o da vencedora, especialmente em considerando que &quot;...os produtos ofertados respondem as expectativas, uma vez que foram submetidos a testes antes de serem adquiridos...&quot;.
+5. Exist&ecirc;ncia de falhas na apresenta&ccedil;&atilde;o das amostras.
+6. A apresenta&ccedil;&atilde;o de amostras que consistia em obriga&ccedil;&atilde;o imposta ao licitante classificado em primeiro lugar, sob pena de n&atilde;o aceita&ccedil;&atilde;o da proposta. A medida n&atilde;o pode ser entendida como excesso de formalismo, visto que a regularidade do certame licitat&oacute;rio decorre da observ&acirc;ncia aos estritos ditames da Constitui&ccedil;&atilde;o Federal, das legisla&ccedil;&otilde;es pertinentes ao processo ou &agrave; modalidade licitat&oacute;ria, assim como aos princ&iacute;pios da Administra&ccedil;&atilde;o P&uacute;blica, tais quais o da legalidade, probidade e o da vincula&ccedil;&atilde;o ao instrumento convocat&oacute;rio. 
+7. No tocante ao pleito de anula&ccedil;&atilde;o do ato que declarou a empresa AN Com&eacute;rcio e Servi&ccedil;o Ltda, corroboro com o posicionamento do Ju&iacute;zo a quo de que tal requerimento possui natureza satisfatiza e, dessa forma, n&atilde;o pode ser deferido liminarmente.
+8. Deferimento da suspens&atilde;o da licita&ccedil;&atilde;o em exame, com rela&ccedil;&atilde;o ao Lote 01, o qual teve como empresa vencedora, AN Com&eacute;rcio e Servi&ccedil;o Ltda..
+IV. DISPOSITIVO E TESE
+9. Agravo de instrumento conhecido e parcialmente provido.
+_________ 
+Doutrina relevante citada: Di Pietro, Maria Sylvia Zanella. Direito Administrativo. 27. ed. - S&atilde;o Paulo: Atlas, 2014. P&aacute;g. 386/387. 
+Jurisprud&ecirc;ncia relevante citada: N&uacute;mero do Processo: 0707256-21.2020.8.02.0001; Relator (a): Desa. Elisabeth Carvalho Nascimento; Comarca: Foro de Macei&oacute;; &Oacute;rg&atilde;o julgador: 2&ordf; C&acirc;mara C&iacute;vel; Data do julgamento: 09/04/2021; Data de registro: 12/04/2021; N&uacute;mero do Processo: 0804757-12.2019.8.02.0000; Relator (a): Des. Pedro Augusto Mendon&ccedil;a de Ara&uacute;jo; Comarca: Foro de Macei&oacute;; &Oacute;rg&atilde;o julgador: 2&ordf; C&acirc;mara C&iacute;vel; Data do julgamento: 16/04/2020; Data de registro: 17/04/2020. <br><br>(N&uacute;mero do Processo: 0810571-29.2024.8.02.0000; Relator (a):&nbsp;Des. Alcides Gusm&atilde;o da Silva; Comarca:&nbsp;Foro de Rio Largo; &Oacute;rg&atilde;o julgador: 3&ordf; C&acirc;mara C&iacute;vel; Data do julgamento: 19/03/2025; Data de registro: 19/03/2025)<br>
+	</div>
+</div>
+
+									</a>
+								
+									
+									
+										<span class="segredoJustica">(9 ocorrências encontradas no inteiro teor do documento)</span>
+									
+								
+							</td>
+						</tr>
+						
+						<span class="assuntoClasse">&nbsp;
+							
+								
+									<tr class="ementaClass2">
+										<td align="left">
+											<strong>
+												Classe/Assunto:
+											</strong> Agravo de Instrumento / Liminar											
+										</td>
+									</tr>									
+								
+								
+																		
+							
+						</span>						
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Relator(a):
+									</strong> Des. Alcides Gusmão da Silva
+									
+								</td>
+							</tr>
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Comarca:
+									</strong> 
+									Rio Largo
+								</td>
+							</tr>
+											
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Órgão julgador:
+									</strong>
+									3ª Câmara Cível
+								</td>
+							</tr>
+						
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Data do julgamento:
+									</strong>
+									19/03/2025
+								</td>
+							</tr>
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Data de publicação:
+									</strong>
+									19/03/2025
+								</td>
+							</tr>
+						
+						
+						
+																
+						
+													
+														
+									<tr class="ementaClass2">
+										<td colspan="2" align="left">
+											<div align="justify">
+												<strong>Ementa: </strong>DIREITO CIVIL. AGRAVO DE INSTRUMENTO EM MANDADO DE SEGURANÇA. <em>PREGÃO</em> ELETRÔNICO. AUSÊNCIA DE APRESENTAÇÃO DE AMOSTRAS DE ITENS PELA EMPRESA VENCEDORA DO LOTE 01 DO CERTAME. DEFERIMENTO DO PEDIDO DE SUSPENSÃO DA LICITAÇÃO COM RELAÇÃO AO LOTE 01. RECURSO CONHECIDO E PARCIALMENTE PROVIDO.
+I. CASO EM EXAME
+1. Agravo de instrumento objetivando a reforma da decisão agravada, que indeferiu o
+											 	<a >
+											 		<img class="mostrarOcultarEmenta cursorPointer" src="/cjsg/imagens/saj/icoMais.png" height="12" width="12" border="0" title="Visualizar Ementa Completa"/>
+												</a>														
+											</div>		
+											<div align="justify" style="display: none;">
+												<strong>Ementa: </strong>DIREITO CIVIL. AGRAVO DE INSTRUMENTO EM MANDADO DE SEGURANÇA. <em>PREGÃO</em> ELETRÔNICO. AUSÊNCIA DE APRESENTAÇÃO DE AMOSTRAS DE ITENS PELA EMPRESA VENCEDORA DO LOTE 01 DO CERTAME. DEFERIMENTO DO PEDIDO DE SUSPENSÃO DA LICITAÇÃO COM RELAÇÃO AO LOTE 01. RECURSO CONHECIDO E PARCIALMENTE PROVIDO.
+I. CASO EM EXAME
+1. Agravo de instrumento objetivando a reforma da decisão agravada, que indeferiu o pedido de tutela de urgência, visando a anulação ou que seja garantida a suspensão cautelar e imediata da licitação do lote 01 do <em>pregão</em> eletrônico nº 09/2024.
+II. QUESTÃO EM DISCUSSÃO
+2. A questão em discussão consiste em verificar a (i)legalidade do ato que declarou a empresa AN Comércio e Serviço Ltda. como vencedora da licitação, na modalidade <em>Pregão</em> Eletrônico, n. 09/2024, que tem por objeto a aquisição de Registro de Preços para futura e eventual contratação de empresa para aquisição de gêneros alimentícios, para atender aos assistidos da Secretaria de Assistência Social do Município de Messias, diante da ausência de apresentação de amostras, pela empresa vencedora, com relação a três itens alimentícios.
+III. RAZÕES DE DECIDIR
+3. Expressa previsão, no Termo de Referência, na planilha de subitens, de exigência de amostras dos itens ora impugnados – 5, 6 e 16.
+4. Resposta do Prefeito do Município de Messias ao recurso administrativo da empresa ora recorrente, na qual consta que o próprio gestor municipal não rebateu eventual inobservância ao Edital por parte da empresa vencedora do certame, em contraponto, reconheceu que haveria itens não apresentados e concluiu que o Termo de Referência possuiria exigências excessivas, as quais, portanto, deveriam ser afastadas e mantida a habilitação da vencedora, especialmente em considerando que "...os produtos ofertados respondem as expectativas, uma vez que foram submetidos a testes antes de serem adquiridos...".
+5. Existência de falhas na apresentação das amostras.
+6. A apresentação de amostras que consistia em obrigação imposta ao licitante classificado em primeiro lugar, sob pena de não aceitação da proposta. A medida não pode ser entendida como excesso de formalismo, visto que a regularidade do certame licitatório decorre da observância aos estritos ditames da Constituição Federal, das legislações pertinentes ao processo ou à modalidade licitatória, assim como aos princípios da Administração Pública, tais quais o da legalidade, probidade e o da vinculação ao instrumento convocatório. 
+7. No tocante ao pleito de anulação do ato que declarou a empresa AN Comércio e Serviço Ltda, corroboro com o posicionamento do Juízo a quo de que tal requerimento possui natureza satisfatiza e, dessa forma, não pode ser deferido liminarmente.
+8. Deferimento da suspensão da licitação em exame, com relação ao Lote 01, o qual teve como empresa vencedora, AN Comércio e Serviço Ltda..
+IV. DISPOSITIVO E TESE
+9. Agravo de instrumento conhecido e parcialmente provido.
+_________ 
+Doutrina relevante citada: Di Pietro, Maria Sylvia Zanella. Direito Administrativo. 27. ed. - São Paulo: Atlas, 2014. Pág. 386/387. 
+Jurisprudência relevante citada: Número do Processo: 0707256-21.2020.8.02.0001; Relator (a): Desa. Elisabeth Carvalho Nascimento; Comarca: Foro de Maceió; Órgão julgador: 2ª Câmara Cível; Data do julgamento: 09/04/2021; Data de registro: 12/04/2021; Número do Processo: 0804757-12.2019.8.02.0000; Relator (a): Des. Pedro Augusto Mendonça de Araújo; Comarca: Foro de Maceió; Órgão julgador: 2ª Câmara Cível; Data do julgamento: 16/04/2020; Data de registro: 17/04/2020.								
+												<a >
+													<img class="mostrarOcultarEmenta cursorPointer" src="/cjsg/imagens/saj/icoMenos.png" height="12" width="12" border="0" title="Visualizar Ementa Completa"/>
+												</a>	
+											</div>					
+										</td>
+									</tr>						
+								
+															
+								
+							
+						
+					</table>
+					<br /><br />
+				</td>
+			</tr>
+		
+			<tr class="fundocinza1">
+				<td width="40" align="left" valign="top" class="ementaClass">
+					<strong>10&nbsp;-</strong>
+				</td>
+				<td valign="top">
+					<table cellspacing="0" cellpadding="0" width="100%"  >									
+						<tr class="ementaClass" >
+							<td colspan="2" align="left">
+								
+									<a class="esajLinkLogin downloadEmenta" style="vertical-align: top" title="Visualizar Inteiro Teor" cdAcordao="647901" cdForo="0" >
+										0710201-67.2021.8.02.0058
+									</a>
+									
+									<a class="downloadEmenta" cdAcordao="647901" cdForo="0">&nbsp;
+										<img src="imagens/saj/ico_pdf.gif" border="0" title="Visualizar inteiro teor"/> <span class="downloadEmenta"></span>
+									</a>
+									<a class="textoSemFormatacao" onclick="abrirPopUpDadosSemFormatacao(647901);" >&nbsp;										
+										<img src="imagens/saj/ico_txt.gif" border="0" title="Visualizar ementa sem formatação"/> <span class="textoSemFormatacao"></span>
+										
+
+
+
+
+
+
+<div id="dadosSemFormatacao_647901" style="display: none;" >									
+	<div id="textAreaDados_647901" class="mensagemSemFormatacao" >
+		DIREITO ADMINISTRATIVO. MANDADO DE SEGURAN&Ccedil;A. LICITA&Ccedil;&Atilde;O. INABILITA&Ccedil;&Atilde;O DE LICITANTE EM PREG&Atilde;O ELETR&Ocirc;NICO. PRINC&Iacute;PIO DA EFICI&Ecirc;NCIA. FORMALISMO EXCESSIVO. REMESSA NECESS&Aacute;RIA CONHECIDA E CONFIRMADA SENTEN&Ccedil;A.
+I. CASO EM EXAME
+1. A&ccedil;&atilde;o de origem: Mandado de seguran&ccedil;a impetrado por Castro &amp; Rocha Ltda., objetivando a anula&ccedil;&atilde;o de sua inabilita&ccedil;&atilde;o no Preg&atilde;o Eletr&ocirc;nico n&ordm; 01/2021 &ndash;  SRP do Cons&oacute;rcio Intermunicipal do Agreste Alagoano, e a determina&ccedil;&atilde;o de sua habilita&ccedil;&atilde;o no certame.
+2. O recurso: Remessa necess&aacute;ria em face de senten&ccedil;a proferida pela 4&ordf; Vara C&iacute;vel de Arapiraca, que concedeu a seguran&ccedil;a pleiteada, determinando a habilita&ccedil;&atilde;o da impetrante no preg&atilde;o e a desconstitui&ccedil;&atilde;o dos atos subsequentes, incluindo a adjudica&ccedil;&atilde;o do objeto em favor de outra licitante.
+3. Sum&aacute;ria descri&ccedil;&atilde;o do caso: A impetrante foi desclassificada do Preg&atilde;o Eletr&ocirc;nico n&ordm; 01/2021 sob a alega&ccedil;&atilde;o de n&atilde;o ter indicado, em sua planilha or&ccedil;ament&aacute;ria, a marca de todos os materiais a serem utilizados. A senten&ccedil;a reconheceu a ilegalidade do ato, com fundamento no formalismo excessivo e nos princ&iacute;pios da economicidade e competitividade.
+II. QUEST&Atilde;O EM DISCUSS&Atilde;O
+A quest&atilde;o em discuss&atilde;o consiste em verificar a legalidade da inabilita&ccedil;&atilde;o da impetrante no preg&atilde;o eletr&ocirc;nico, considerando a aus&ecirc;ncia de indica&ccedil;&atilde;o de marca de um dos itens na proposta e o eventual excesso de formalismo por parte da Administra&ccedil;&atilde;o P&uacute;blica.
+III. RAZ&Otilde;ES DE DECIDIR
+Princ&iacute;pio da efici&ecirc;ncia administrativa: A decis&atilde;o destacou que o princ&iacute;pio da efici&ecirc;ncia exige a promo&ccedil;&atilde;o dos fins da Administra&ccedil;&atilde;o com o menor custo poss&iacute;vel, evitando formalismos que prejudiquem o interesse p&uacute;blico.
+Formalismo moderado e licita&ccedil;&atilde;o como meio instrumental: O procedimento licitat&oacute;rio n&atilde;o deve ser tratado como um fim em si mesmo. Pequenas falhas formais, como a aus&ecirc;ncia de indica&ccedil;&atilde;o de marca em um item, podem ser sanadas por dilig&ecirc;ncia administrativa, conforme art. 55 da Lei n&ordm; 9.784/1999 e S&uacute;mula n&ordm; 473 do STF.
+Precedentes jurisprudenciais: A aplica&ccedil;&atilde;o do formalismo moderado encontra respaldo no entendimento do STF e do TCU, que vedam o rigor excessivo em exig&ecirc;ncias formais que n&atilde;o comprometam a competitividade ou a economicidade do certame.
+Interesse p&uacute;blico e proposta vantajosa: A exclus&atilde;o da impetrante por mera falha formal, sem impacto na viabilidade da execu&ccedil;&atilde;o contratual, afronta o objetivo principal da licita&ccedil;&atilde;o, que &eacute; selecionar a proposta mais vantajosa.
+IV. DISPOSITIVO
+Remessa necess&aacute;ria conhecida. No m&eacute;rito, senten&ccedil;a confirmada em todos os seus termos.
+__________________________________
+Dispositivos normativos relevantes citados:
+Art. 37, caput, da Constitui&ccedil;&atilde;o Federal.
+Art. 14, &sect; 1&ordm;, da Lei n&ordm; 12.016/2009.
+Art. 55 da Lei n&ordm; 9.784/1999.
+Jurisprud&ecirc;ncia relevante citada:
+RMS n&ordm; 23.714/DF, STF.
+Ac&oacute;rd&atilde;os TCU n&ordm; 2.302/2012 e n&ordm; 357/2015. <br><br>(N&uacute;mero do Processo: 0710201-67.2021.8.02.0058; Relator (a):&nbsp;Des. Klever R&ecirc;go Loureiro; Comarca:&nbsp;Foro de Arapiraca; &Oacute;rg&atilde;o julgador: 1&ordf; C&acirc;mara C&iacute;vel; Data do julgamento: 12/02/2025; Data de registro: 13/02/2025)<br>
+	</div>
+</div>
+
+									</a>
+								
+									
+									
+										<span class="segredoJustica">(9 ocorrências encontradas no inteiro teor do documento)</span>
+									
+								
+							</td>
+						</tr>
+						
+						<span class="assuntoClasse">&nbsp;
+							
+								
+									<tr class="ementaClass2">
+										<td align="left">
+											<strong>
+												Classe/Assunto:
+											</strong> Remessa Necessária Cível / Edital											
+										</td>
+									</tr>									
+								
+								
+																		
+							
+						</span>						
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Relator(a):
+									</strong> Des. Klever Rêgo Loureiro
+									
+								</td>
+							</tr>
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Comarca:
+									</strong> 
+									Arapiraca
+								</td>
+							</tr>
+											
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Órgão julgador:
+									</strong>
+									1ª Câmara Cível
+								</td>
+							</tr>
+						
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Data do julgamento:
+									</strong>
+									12/02/2025
+								</td>
+							</tr>
+						
+						
+							<tr class="ementaClass2">
+								<td align="left">
+									<strong>
+										Data de publicação:
+									</strong>
+									13/02/2025
+								</td>
+							</tr>
+						
+						
+						
+																
+						
+													
+														
+									<tr class="ementaClass2">
+										<td colspan="2" align="left">
+											<div align="justify">
+												<strong>Ementa: </strong>DIREITO ADMINISTRATIVO. MANDADO DE SEGURANÇA. LICITAÇÃO. INABILITAÇÃO DE LICITANTE EM <em>PREGÃO</em> ELETRÔNICO. PRINCÍPIO DA EFICIÊNCIA. FORMALISMO EXCESSIVO. REMESSA NECESSÁRIA CONHECIDA E CONFIRMADA SENTENÇA.
+I. CASO EM EXAME
+1. Ação de origem: Mandado de segurança impetrado por Castro & Rocha Ltda., objetivando a anulação de sua inabilitação no <em>Pregão</em> Eletrônico nº 01/2021 –  SRP
+											 	<a >
+											 		<img class="mostrarOcultarEmenta cursorPointer" src="/cjsg/imagens/saj/icoMais.png" height="12" width="12" border="0" title="Visualizar Ementa Completa"/>
+												</a>														
+											</div>		
+											<div align="justify" style="display: none;">
+												<strong>Ementa: </strong>DIREITO ADMINISTRATIVO. MANDADO DE SEGURANÇA. LICITAÇÃO. INABILITAÇÃO DE LICITANTE EM <em>PREGÃO</em> ELETRÔNICO. PRINCÍPIO DA EFICIÊNCIA. FORMALISMO EXCESSIVO. REMESSA NECESSÁRIA CONHECIDA E CONFIRMADA SENTENÇA.
+I. CASO EM EXAME
+1. Ação de origem: Mandado de segurança impetrado por Castro & Rocha Ltda., objetivando a anulação de sua inabilitação no <em>Pregão</em> Eletrônico nº 01/2021 –  SRP do Consórcio Intermunicipal do Agreste Alagoano, e a determinação de sua habilitação no certame.
+2. O recurso: Remessa necessária em face de sentença proferida pela 4ª Vara Cível de Arapiraca, que concedeu a segurança pleiteada, determinando a habilitação da impetrante no <em>pregão</em> e a desconstituição dos atos subsequentes, incluindo a adjudicação do objeto em favor de outra licitante.
+3. Sumária descrição do caso: A impetrante foi desclassificada do <em>Pregão</em> Eletrônico nº 01/2021 sob a alegação de não ter indicado, em sua planilha orçamentária, a marca de todos os materiais a serem utilizados. A sentença reconheceu a ilegalidade do ato, com fundamento no formalismo excessivo e nos princípios da economicidade e competitividade.
+II. QUESTÃO EM DISCUSSÃO
+A questão em discussão consiste em verificar a legalidade da inabilitação da impetrante no <em>pregão</em> eletrônico, considerando a ausência de indicação de marca de um dos itens na proposta e o eventual excesso de formalismo por parte da Administração Pública.
+III. RAZÕES DE DECIDIR
+Princípio da eficiência administrativa: A decisão destacou que o princípio da eficiência exige a promoção dos fins da Administração com o menor custo possível, evitando formalismos que prejudiquem o interesse público.
+Formalismo moderado e licitação como meio instrumental: O procedimento licitatório não deve ser tratado como um fim em si mesmo. Pequenas falhas formais, como a ausência de indicação de marca em um item, podem ser sanadas por diligência administrativa, conforme art. 55 da Lei nº 9.784/1999 e Súmula nº 473 do STF.
+Precedentes jurisprudenciais: A aplicação do formalismo moderado encontra respaldo no entendimento do STF e do TCU, que vedam o rigor excessivo em exigências formais que não comprometam a competitividade ou a economicidade do certame.
+Interesse público e proposta vantajosa: A exclusão da impetrante por mera falha formal, sem impacto na viabilidade da execução contratual, afronta o objetivo principal da licitação, que é selecionar a proposta mais vantajosa.
+IV. DISPOSITIVO
+Remessa necessária conhecida. No mérito, sentença confirmada em todos os seus termos.
+__________________________________
+Dispositivos normativos relevantes citados:
+Art. 37, caput, da Constituição Federal.
+Art. 14, § 1º, da Lei nº 12.016/2009.
+Art. 55 da Lei nº 9.784/1999.
+Jurisprudência relevante citada:
+RMS nº 23.714/DF, STF.
+Acórdãos TCU nº 2.302/2012 e nº 357/2015.								
+												<a >
+													<img class="mostrarOcultarEmenta cursorPointer" src="/cjsg/imagens/saj/icoMenos.png" height="12" width="12" border="0" title="Visualizar Ementa Completa"/>
+												</a>	
+											</div>					
+										</td>
+									</tr>						
+								
+															
+								
+							
+						
+					</table>
+					<br /><br />
+				</td>
+			</tr>
+		
+	</table>
+	
+
+			</div>
+		</td>
+		<td width="20px">
+			&nbsp;
+		</td>
+		<td valign="top" width="230px">
+			<div id="adicionarPesquisa-A">
+				
+
+
+
+
+
+
+<table id="abaAdicionar-A" style="cursor: pointer;" width="100%" border="0" cellpadding="0" cellspacing="1" align="center" bgcolor="#CCCCCC">
+	<tr>
+		<td width="*" height="20" bgcolor="#CCCCCC">
+			<span id="spanTermosRelacionados" >
+				<strong>
+					Termos mais freqüentes
+				</strong>
+			</span>
+		</td>
+		<td width="50px" align="center">
+			<img id="imgAdicionar" src="imagens/saj/fecharFiltro.gif" border="0"
+				align="middle" style="cursor: pointer;">
+		</td>
+	</tr>
+</table>
+
+	<table width="100%" border="0" cellpadding="0" cellspacing="1" align="center" bgcolor="#CCCCCC">
+		<tr>
+			<td bgcolor="#EEEEEE">
+								
+					<table width="100%" cellpadding="0" cellspacing="0" class="termosRelacionados">
+						
+							<tr>
+								<td width="*" style="padding-left: 12px;">			
+									<input type="checkbox" id="ckTermo1" value="DIREITO">
+									<label for="ckTermo1">
+										DIREITO
+									</label>
+								</td>			
+							</tr>
+						
+							<tr>
+								<td width="*" style="padding-left: 12px;">			
+									<input type="checkbox" id="ckTermo2" value="Jurisprudência">
+									<label for="ckTermo2">
+										Jurisprudência
+									</label>
+								</td>			
+							</tr>
+						
+							<tr>
+								<td width="*" style="padding-left: 12px;">			
+									<input type="checkbox" id="ckTermo3" value="citada">
+									<label for="ckTermo3">
+										citada
+									</label>
+								</td>			
+							</tr>
+						
+							<tr>
+								<td width="*" style="padding-left: 12px;">			
+									<input type="checkbox" id="ckTermo4" value="discussão">
+									<label for="ckTermo4">
+										discussão
+									</label>
+								</td>			
+							</tr>
+						
+							<tr>
+								<td width="*" style="padding-left: 12px;">			
+									<input type="checkbox" id="ckTermo5" value="relevante">
+									<label for="ckTermo5">
+										relevante
+									</label>
+								</td>			
+							</tr>
+						
+							<tr>
+								<td width="*" style="padding-left: 12px;">			
+									<input type="checkbox" id="ckTermo6" value="ADMINISTRATIVO">
+									<label for="ckTermo6">
+										ADMINISTRATIVO
+									</label>
+								</td>			
+							</tr>
+						
+							<tr>
+								<td width="*" style="padding-left: 12px;">			
+									<input type="checkbox" id="ckTermo7" value="CASO">
+									<label for="ckTermo7">
+										CASO
+									</label>
+								</td>			
+							</tr>
+						
+							<tr>
+								<td width="*" style="padding-left: 12px;">			
+									<input type="checkbox" id="ckTermo8" value="DECIDIR">
+									<label for="ckTermo8">
+										DECIDIR
+									</label>
+								</td>			
+							</tr>
+						
+							<tr>
+								<td width="*" style="padding-left: 12px;">			
+									<input type="checkbox" id="ckTermo9" value="DISPOSITIVO">
+									<label for="ckTermo9">
+										DISPOSITIVO
+									</label>
+								</td>			
+							</tr>
+						
+							<tr>
+								<td width="*" style="padding-left: 12px;">			
+									<input type="checkbox" id="ckTermo10" value="Dispositivos">
+									<label for="ckTermo10">
+										Dispositivos
+									</label>
+								</td>			
+							</tr>
+						
+							<tr>
+								<td width="*" style="padding-left: 12px;">			
+									<input type="checkbox" id="ckTermo11" value="EXAME">
+									<label for="ckTermo11">
+										EXAME
+									</label>
+								</td>			
+							</tr>
+						
+							<tr>
+								<td width="*" style="padding-left: 12px;">			
+									<input type="checkbox" id="ckTermo12" value="RAZÕES">
+									<label for="ckTermo12">
+										RAZÕES
+									</label>
+								</td>			
+							</tr>
+						
+							<tr>
+								<td width="*" style="padding-left: 12px;">			
+									<input type="checkbox" id="ckTermo13" value="citados">
+									<label for="ckTermo13">
+										citados
+									</label>
+								</td>			
+							</tr>
+						
+							<tr>
+								<td width="*" style="padding-left: 12px;">			
+									<input type="checkbox" id="ckTermo14" value="empresa">
+									<label for="ckTermo14">
+										empresa
+									</label>
+								</td>			
+							</tr>
+						
+							<tr>
+								<td width="*" style="padding-left: 12px;">			
+									<input type="checkbox" id="ckTermo15" value="relevantes">
+									<label for="ckTermo15">
+										relevantes
+									</label>
+								</td>			
+							</tr>
+						
+						
+					</table>
+	
+			</td>
+		</tr>
+		<tr>
+			<td height="20" bgcolor="#DDDDDD">
+				<table width="100%" cellpadding="0" cellspacing="0">
+					<tr>
+						<td align="center" style="padding-left: 10px;">
+							<input type="button" class="conJurisBotaoSec"
+								value="Adicionar à pesquisa" >
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+
+			</div>
+			
+		</td>
+	</tr>
+</table>	
+<div id="paginacaoInferior-A">
+	
+
+
+
+
+
+
+
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" >
+	<tr height="20">
+		<td bgcolor="#EEEEEE">
+			Resultados
+
+			<strong>
+				1 a 10
+			</strong>
+			de 10
+		</td>
+			
+		<td bgcolor="#EEEEEE" align="right">
+
+		<div class="trocaDePagina">
+		
+
+		
+		
+
+		
+		
+			
+		
+		
+			
+				
+					<span class="paginaAtual" >
+						1
+					</span>
+				
+				
+			
+		
+
+		
+
+		</div>
+
+		</td>
+	</tr>
+
+	<tr>
+		<td height="1" bgcolor="#999999" colspan="2"></td>
+	</tr>
+</table>
+&nbsp;
+</div>
+
+							<script>
+							$(function(){
+								$.saj.cjsg.bindsAbaInicial('A'); 
+							});
+							</script>
+						 
+						 
+						
+						</div>
+					
+				</div>
+			
+			<!-- Resultado consulta -->
+		
+
+	
+
+
+
+
+
+
+
+
+
+
+	
+		
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+		
+
+
+
+</td>
+</tr>
+</table>
+<table width="100%" border="0" cellpadding="0" cellspacing="0" class="esajTabelaRodape" summary=" " role="presentation">
+    <tr>
+        <td class="esajCelulaRodapeCentro">
+            Desenvolvido pela Softplan em parceria com o Tribunal de Justiça de Alagoas
+            
+        </td>
+    </tr>
+</table>
+<link href="https://www2.tjal.jus.br/esaj-layout/tema/padrao/css/saj-popup-modal.css" rel="stylesheet" type="text/css">
+<link href="https://www2.tjal.jus.br/esaj-layout/tema/padrao/css/popup-beta.css" rel="stylesheet" type="text/css">
+
+
+<script>
+    var appEsajLayout = appEsajLayout || {};
+    appEsajLayout.tituloCertificadoDigital = 'Certificado digital';
+    appEsajLayout.cliente = 'AL';
+    appEsajLayout.emailParaContato = '';
+    appEsajLayout.utilizarBotaoContato = 'true';
+    appEsajLayout.contexto = 'https://www2.tjal.jus.br/esaj-layout';
+    appEsajLayout.webSignerParametro = '';
+
+    if(window.jQuery) {
+        jQuery.saj = jQuery.saj || {};
+        jQuery.saj.certificado = jQuery.saj.certificado || {};
+        jQuery.saj.certificado.cliente = 'AL';
+        jQuery.saj.certificado.urlConteudoAjudaWebSigner = appEsajLayout.contexto + '/ajudaWebSigner.do';
+        jQuery.saj.certificado.licenca = 'AqYAKi5zYWphZG0udGpzcC5qdXMuYnIsKi5zZWEuc2MuZ292LmJyLCouc29mdHBsYW4uY29tLmJyLCoudGphYy5qdXMuYnIsKi50amFsLmp1cy5iciwqLnRqYW0uanVzLmJyLCoudGpjZS5qdXMuYnIsKi50am1zLmp1cy5iciwqLnRqcHIuanVzLmJyLCoudGpzYy5qdXMuYnIsKi50anNwLmp1cy5ickMAaXA0OjEwLjAuMC4wLzgsaXA0OjEyNy4wLjAuMC84LGlwNDoxNzIuMTYuMC4wLzEyLGlwNDoxOTIuMTY4LjAuMC8xNggAU3RhbmRhcmQAAAABcfpZUu/QD3s2bqedB8v9T7MiMQxcHNu0pUzGzO+7Ta++o+BbAVgPau7lzj6IUFI7RPFkPSnm0ZbCFAVBnKrqinyvE8MwEvmQhFcjlhGK+FfVV5mhVkkxSC3khDEUR8gsAPVvFncyyW2vTU2ODkyGdU0S/g62wHFtSwfGP6OFqlWpZTqbxbEGd1vfe9yHHulTYI7RcsGxaTMD6XgtPlStbOn9DxSYhN3S+4oTtIq7pUR6ETavPqYlXh5hwkxIpTe3Sf4awQucSigQ95sS9g7QpcGyVUVscm0J/rah9YwPCnHShzsttWA9aCmKrNdgFSTTo8TUOmESEP93TH6Z3dss+A==';
+        jQuery.saj.certificado.webSignerParametro = '';
+        jQuery.saj.certificado.cofreDigital = jQuery.saj.certificado.cofreDigital || {};
+        jQuery.saj.certificado.cofreDigital.habilitado = 'true' === 'true';
+        jQuery.saj.certificado.cofreDigital.enderecoBase = 'https://www2.tjal.jus.br/esaj-layout';
+    }
+
+</script>
+<script src="https://www2.tjal.jus.br/esaj-layout/js/app-bundle.js?n=2978165087"></script>
+<script src="https://www2.tjal.jus.br/esaj-layout/seletorVersaoBeta.js?n=32db3647-04d8-4058-8c7b-79513d6c2143&versao=1"></script>
+<script language="javascript" type="text/JavaScript" src="https://www2.tjal.jus.br/esaj-layout/js/softplan-websigner-2.5.1.js?n=736057767"></script>
+<script language="javascript" type="text/JavaScript" src=""></script>
+
+<script language="javascript" type="text/JavaScript" src="https://www2.tjal.jus.br/esaj-layout/js/saj-certificado.js?n=47741893"></script>
+
+
+
+<div id="webSignerNaoInstalado" style="display: none;">
+    <p>Para utilização do certificado digital no Portal e-SAJ é necessário a instalação do plug-in Web Signer. Por favor, realize a instalação antes de continuar.</p>
+    <div class="footer_certificado">
+        <button id="redirecionarParaPaginaInstalacao" class="actionPrincipal spwBotaoDefault">Instalar</button>
+        <button class="fecharModalInstalacao spwBotao">Cancelar</button>
+        <button class="spwBotao" onclick="window.open('https://www2.tjal.jus.br/WebHelp//#id_instalacao_lacuna.htm','_blank')">Ajuda</button>
+    </div>
+</div>
+
+<div id="webSignerNaoSuportado" style="display: none;">
+    <p>O navegador utilizado não é compatível com a tecnologia (Web Signer) necessária para utilização do certificado digital. Por favor, utilize um dos navegadores homologados. Em caso de dúvidas, efetue a validação de requisitos <a href="https://www2.tjal.jus.br/petpg/abrirVerificacaoRequisitosPet.do" target="_blank">aqui</a>.</p>
+    <div class="footer_certificado">
+        <button class="fecharModalInstalacao spwBotaoDefault actionPrincipal">OK</button>
+    </div>
+</div>
+
+
+	
+
+
+  
+	
+	
+
+
+	
+	</body>
+</html>
+
+
