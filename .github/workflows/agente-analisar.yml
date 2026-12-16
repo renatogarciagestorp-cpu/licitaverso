@@ -19,12 +19,13 @@ jobs:
     timeout-minutes: 40
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - name: Preparar
         run: |
           sudo apt-get update -qq >/dev/null
-          sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-por libreoffice-writer-nogui fonts-liberation >/dev/null
+          sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-por libreoffice-writer-nogui fonts-liberation unar >/dev/null
           pip install -q python-docx matplotlib
           L="${{ inputs.link }}"
           read CNPJ ANO SEQ < <(python3 -c "import re,sys;m=re.search(r'(\d{14})/(\d{4})/(\d+)',sys.argv[1]);print(*m.groups()) if m else sys.exit('link inválido')" "$L")
@@ -40,8 +41,15 @@ jobs:
             python3 scripts/agente/baixar-pncp.py "$CNPJ" "$ANO" "$SEQ" "$D"
             cd "$D"
             for f in *.pdf; do [ -f "$f" ] && pdftotext -layout "$f" "${f%.pdf}.txt" || true; done
-            for z in *.zip; do [ -f "$z" ] && mkdir -p "${z%.zip}" && unzip -qo "$z" -d "${z%.zip}" || true; done
+            # pacotes do Compras.gov podem trazer zip/rar dentro de zip e o edital em Word/ODT
+            for k in 1 2 3; do
+              find . -iname '*.zip' ! -name '.*' | while read -r z; do mkdir -p "${z%.*}" && unzip -qo "$z" -d "${z%.*}" && mv "$z" "$z.aberto" || true; done
+              find . \( -iname '*.rar' -o -iname '*.7z' \) | while read -r z; do unar -q -f -o "$(dirname "$z")" "$z" >/dev/null && mv "$z" "$z.aberto" || true; done
+            done
+            find . -path "./*/*" \( -iname '*.docx' -o -iname '*.doc' -o -iname '*.odt' -o -iname '*.rtf' \) -exec sh -c \
+              'soffice --headless --convert-to pdf --outdir "$(dirname "$1")" "$1" >/dev/null 2>&1 || true' _ {} \;
             find . -path "./*/*.pdf" -exec sh -c 'pdftotext -layout "$1" "${1%.pdf}.txt"' _ {} \; || true
+            echo "arquivos do pacote:"; find . -type f ! -name '*.txt' ! -path '*/auto-*' | sed 's/^/  /' | head -60
           fi
       - name: Analisar
         run: |

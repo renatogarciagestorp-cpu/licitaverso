@@ -11,7 +11,7 @@ Uso:
 
 A chave vem só da variável de ambiente (segredo do GitHub/Supabase); nunca é gravada em arquivo.
 """
-import argparse, datetime, json, os, pathlib, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
+import argparse, datetime, html, json, os, pathlib, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 
 RAIZ = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "scripts" / "agente"))
@@ -316,9 +316,26 @@ def _tcu_js(termo, n=4):
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json", "Referer": "https://pesquisa.apps.tcu.gov.br/"})
         _busca_cache[termo] = json.load(urllib.request.urlopen(req, timeout=12)).get("documentos", [])
     except Exception:
-        _VARREDURA["falhas"] += 1
-        _busca_cache[termo] = []
+        _busca_cache[termo] = _tcu_firecrawl(url)
+        if not _busca_cache[termo]:
+            _VARREDURA["falhas"] += 1
     return _busca_cache[termo]
+
+def _tcu_firecrawl(url):
+    """O TCU às vezes bloqueia o GitHub; nesse caso a mesma consulta vai pelo Firecrawl (acesso do Brasil), no máximo 3 por análise."""
+    chave = os.environ.get("FIRECRAWL_API_KEY")
+    if not chave or _VARREDURA.get("fc", 0) >= 3:
+        return []
+    _VARREDURA["fc"] = _VARREDURA.get("fc", 0) + 1
+    corpo = {"url": url, "formats": ["rawHtml"], "onlyMainContent": False, "location": {"country": "BR"}, "timeout": 60000}
+    try:
+        req = urllib.request.Request("https://api.firecrawl.dev/v2/scrape", data=json.dumps(corpo).encode(),
+                                     headers={"Authorization": "Bearer " + chave, "Content-Type": "application/json"})
+        bruto = (json.load(urllib.request.urlopen(req, timeout=90)).get("data") or {}).get("rawHtml") or ""
+        bruto = html.unescape(bruto[bruto.find("{"): bruto.rfind("}") + 1])
+        return json.loads(bruto).get("documentos", [])
+    except Exception:
+        return []
 
 def _doc_tcu(x):
     limpa = lambda t: re.sub(r"<[^>]+>", "", t or "").strip()
@@ -336,7 +353,7 @@ def _doc_tcu(x):
                              f"Julgado em {int(d)} {meses[int(m) - 1]} {a}. TCU – Jurisprudência Selecionada. Disponível em: {url}.") if a else num,
             "_externo": True}
 
-def candidatos(it, n=6):
+def candidatos(it, n=8):
     """Precedentes do acervo; se não houver, varredura na Jurisprudência Selecionada do TCU com os temas do item."""
     if it["id"] in _cand_cache:
         return _cand_cache[it["id"]]
@@ -481,7 +498,7 @@ def bloco_roteiro(itens):
         for f in it["fundamento"]:
             tl = rel.texto_legal(f) or "[texto não disponível na base]"
             fund.append(f"    - {rel.rotulo(f)}: \"{tl}\"")
-        cands = candidatos(it, n=3 if it.get("_embutido") else 6)
+        cands = candidatos(it, n=4 if it.get("_embutido") else 8)
         js = "\n".join(f"    - [{j['id']}] {j.get('orgao','')} {j.get('numero','')}{' (fonte oficial, fora do acervo)' if j.get('_externo') else ''}: {(j.get('tese') or j.get('titulo') or '')[:400]}" for j in cands) or "    (nenhum)"
         linhas.append(
             f"### {it['id']} — {it['titulo']}\n"
@@ -510,7 +527,9 @@ Regras obrigatórias:
 4. Para parcial e nao_conforme: preencha constatacao (o que está errado no caso concreto), porque (por que contraria a lei, relacionando
    com o texto legal), correcao (providência concreta) e, quando útil, redacao_sugerida (texto pronto para o edital/ETP/TR) e risco (específico do caso).
 5. Para conforme: constatacao curta é opcional; preencha "dica" apenas quando houver melhoria real e específica (não repita a dica padrão genérica).
-6. jurisprudencia_ids: escolha só entre os candidatos listados no item, e só os que tratam do mesmo problema. Lista vazia é melhor que precedente impertinente.
+6. jurisprudencia_ids: escolha só entre os candidatos listados no item (nos outros_apontamentos, entre os candidatos de qualquer item), e só os
+   que tratam do mesmo problema. Como o auditor de tribunal de contas, fundamente cada ponto crítico em lei E em precedente: sempre que um
+   candidato tratar do mesmo problema, cite-o. Lista vazia só quando nenhum candidato for pertinente (precedente impertinente é pior que nenhum).
 7. Seja rigoroso e equilibrado: não aponte falha sem base no texto; não deixe passar falha evidente. Em dúvida razoável, use parcial e explique.
 8. Considere a situação do processo (ex.: se já foi homologado, as providências se dirigem à execução/ata e aos próximos certames).
 9. Escreva em português formal, claro e objetivo, no registro de um parecer técnico (sem "eu"; prefira a voz impessoal).
@@ -526,7 +545,8 @@ Regras obrigatórias:
 12-A. "outros_apontamentos": problemas relevantes encontrados no documento que NÃO se encaixam em nenhum item do roteiro (ex.: erros materiais,
     cláusulas contraditórias, exigências sem previsão legal, prazos inconsistentes). Para cada um: titulo, constatacao, trecho literal, local,
     fundamento (lista de {art, disp} da Lei 14.133/2021, use disp como "caput", "I", "p1", "p1.I", "pu", "I.a"; deixe vazio se não houver dispositivo
-    específico), porque, risco, correcao, gravidade. Não repita o que já está nos itens do roteiro.
+    específico), porque, risco, correcao, redacao_sugerida, gravidade, classificacao e jurisprudencia_ids (regras 6 e 27). Não repita o que já
+    está nos itens do roteiro.
 13. Contratação direta (dispensa ou inexigibilidade): o ETP é exigido "se for o caso" (art. 72, I, da Lei 14.133/2021) e pode ter sido
     dispensado por norma local. Se o documento enviado como ETP for, na verdade, uma justificativa de não elaboração do ETP, NÃO aplique
     os itens de conteúdo do ETP como se fossem obrigatórios: marque-os como nao_aplicavel ("ETP dispensado — art. 72, I") e avalie a
@@ -633,7 +653,21 @@ Regras obrigatórias:
     do documento devem ser identificadas no texto como tais ("segundo os dados publicados no PNCP..."). Divergência entre o PNCP e o
     documento é ponto a esclarecer (gravidade no máximo média), salvo se o próprio documento trouxer erro evidente.
 26. Não escreva no texto do parecer os códigos internos dos itens do roteiro nem das trilhas (ex.: "ed-13", "t-sede"): use o nome do
-    item ou do indício. Os códigos só vão nos campos "item" e "trilhas_avaliadas"."""
+    item ou do indício. Os códigos só vão nos campos "item" e "trilhas_avaliadas".
+27. PADRÃO DE AUDITORIA (como o auditor de tribunal de contas): cada parcial, nao_conforme e outro apontamento é um ACHADO com
+    situação encontrada (constatacao + trecho + local), critério (porque, com o dispositivo completo e, havendo, o precedente), efeito
+    (risco concreto) e proposta (correcao). Classifique cada achado em "classificacao":
+    - "irregularidade": afronta direta a dispositivo de lei ou regulamento (exigência proibida ou sem amparo legal, omissão de cláusula
+      obrigatória, prazo abaixo do mínimo, restrição à competição, sobrepreço). A correção é necessária para a regularidade do certame;
+      se mantida, pode levar à impugnação, à suspensão cautelar ou à anulação. Toda gravidade "alta" é irregularidade.
+    - "impropriedade": falha formal, imprecisão, divergência sanável ou boa prática não seguida, sem afronta direta à lei nem prejuízo
+      provável à competição. A correção é recomendação de melhoria.
+    Para TODA irregularidade e todo achado de gravidade média ou alta: "porque" cita o dispositivo completo; "correcao" diz exatamente o
+    que fazer (retirar, incluir, alterar, motivar, republicar, reabrir prazo); e, se a correção for de texto do documento, "redacao_sugerida"
+    traz o texto pronto para substituir (cláusula inteira, já no padrão do documento). Nas impropriedades de gravidade baixa, a redação
+    sugerida é opcional.
+    Na conclusão, separe as irregularidades (a corrigir antes da sessão, com republicação e reabertura de prazo quando afetarem as
+    propostas — art. 55, § 1º) das impropriedades (recomendações)."""
 
 FERRAMENTA = {
     "name": "registrar_analise",
@@ -652,6 +686,7 @@ FERRAMENTA = {
                 "porque": {"type": "string"}, "risco": {"type": "string"}, "correcao": {"type": "string"},
                 "redacao_sugerida": {"type": "string"}, "dica": {"type": "string"},
                 "gravidade": {"type": "string", "enum": ["alta", "media", "baixa"]},
+                "classificacao": {"type": "string", "enum": ["irregularidade", "impropriedade"]},
                 "referencias_ids": {"type": "array", "items": {"type": "string"}},
                 "jurisprudencia_ids": {"type": "array", "items": {"type": "string"}}},
                 "required": ["item", "resultado"]}},
@@ -663,9 +698,12 @@ FERRAMENTA = {
                     "norma": {"type": "string", "description": "lei-14133 (padrão), lei-13303, lei-13019, lei-4320, lei-10192 ou outra norma da base"},
                     "art": {"type": "string"}, "disp": {"type": "string"}}, "required": ["art"]}},
                 "porque": {"type": "string"}, "risco": {"type": "string"}, "correcao": {"type": "string"},
+                "redacao_sugerida": {"type": "string"},
                 "referencias_ids": {"type": "array", "items": {"type": "string"}},
-                "gravidade": {"type": "string", "enum": ["alta", "media", "baixa"]}},
-                "required": ["titulo", "constatacao", "gravidade"]}},
+                "jurisprudencia_ids": {"type": "array", "items": {"type": "string"}},
+                "gravidade": {"type": "string", "enum": ["alta", "media", "baixa"]},
+                "classificacao": {"type": "string", "enum": ["irregularidade", "impropriedade"]}},
+                "required": ["titulo", "constatacao", "gravidade", "classificacao"]}},
         },
         "required": ["processo", "ementa", "ementa_texto", "resumo", "conclusao", "resultados"],
     },
@@ -863,6 +901,22 @@ def regulamento_local(x):
 NOTA_REG_LOCAL = (" A exigência decorre de regulamento local citado no próprio documento; a gravidade indicada foi mantida "
                   "e a tese de ilegalidade deve ser confirmada pelo especialista à luz desse regulamento.")
 
+def classificar(x, padrao):
+    """Regra 27: achado é irregularidade ou impropriedade; gravidade alta é sempre irregularidade. Devolve aviso ou None."""
+    g = x.get("gravidade") or padrao
+    c = x.get("classificacao")
+    aviso = None
+    if g == "alta" and c != "irregularidade":
+        if c: aviso = "gravidade alta classificada como irregularidade (regra 27)"
+        c = "irregularidade"
+    elif c not in ("irregularidade", "impropriedade"):
+        c = "irregularidade" if g == "media" else "impropriedade"
+    x["classificacao"] = c
+    if (c == "irregularidade" or g in ("alta", "media")) and not x.get("correcao"):
+        aviso = (aviso + "; " if aviso else "") + "achado crítico sem providência"
+    return aviso
+
+
 def gravidade_coerente(x, padrao):
     """Gravidade coerente com a regra 14. Quando a exigência se apoia em regulamento local citado no documento, não eleva
     automaticamente para alta: mantém a gravidade dada (ver nota_gravidade_local)."""
@@ -932,6 +986,11 @@ def validar(dados, itens, texto):
                 r["gravidade"] = g
         if r["resultado"] in ("parcial", "nao_conforme") and not r.get("constatacao"):
             r["constatacao"] = "Ver análise."
+        if r["resultado"] in ("parcial", "nao_conforme"):
+            av = classificar(r, permitidos[iid]["gravidade"])
+            if av: avisos.append(f"{iid}: {av}")
+        else:
+            r.pop("classificacao", None)
         res.append(r)
     for iid in permitidos:
         if iid not in vistos:
@@ -983,6 +1042,16 @@ def validar_outros(lista, texto):
         elif gravidade_coerente(o, o["gravidade"]) != o["gravidade"]:
             avisos.append(f"outro apontamento '{o.get('titulo', '')[:40]}': gravidade elevada para alta (regra 14)")
             o["gravidade"] = "alta"
+        tit = o.get('titulo', '')[:40]
+        if o.get("nao_verificavel"):
+            o.pop("classificacao", None)
+        else:
+            av = classificar(o, o["gravidade"])
+            if av: avisos.append(f"outro apontamento '{tit}': {av}")
+        todos = {j["id"] for lst in _cand_cache.values() for j in lst}
+        fora = [j for j in o.get("jurisprudencia_ids", []) if j not in todos]
+        if fora: avisos.append(f"outro apontamento '{tit}': jurisprudência fora dos candidatos removida: {fora}")
+        o["jurisprudencia_ids"] = [j for j in o.get("jurisprudencia_ids", []) if j in todos]
         saida.append(o)
     return saida, avisos
 
@@ -1199,7 +1268,7 @@ def main():
         "salarios": salarios,
         "normas_locais": [{"id": n["id"], "nome": n["nome"]} for n in NORMAS_LOCAIS],
         "referencias_tecnicas": [r for r in referencias if r["id"] in {i for x in resultados + outros for i in x.get("referencias_ids", [])}],
-        "jurisprudencia_externa": [EXTERNOS[j] for j in sorted({j for r in resultados for j in r.get("jurisprudencia_ids", [])}) if j in EXTERNOS],
+        "jurisprudencia_externa": [EXTERNOS[j] for j in sorted({j for r in resultados + outros for j in r.get("jurisprudencia_ids", [])}) if j in EXTERNOS],
         "_execucao": {"modelo": resp.get("model"), "segundos": round(time.time() - t0), "uso": resp.get("usage"),
                       "custo_usd": custo(resp.get("usage", {})), "parada": resp.get("stop_reason"), "avisos": avisos, "fatos": fatos,
                       "trilhas": [{"id": t["id"], "ocorrencias": len(t["ocorrencias"])} for t in trilhas],

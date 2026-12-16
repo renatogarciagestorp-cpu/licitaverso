@@ -29,6 +29,8 @@ C = {"marinho": "12324A", "petroleo": "1F7A8C", "areia": "F5F1EA", "linha": "D9D
      "alta": "B23A48", "media": "C9781E", "baixa": "3D8FA6", "ok": "2E8B57", "na": "B8C2C8", "nv": "8C7AA9",
      "alta_f": "F8E6E8", "media_f": "FBEEDD", "baixa_f": "E3F1F5", "ok_f": "E3F2EA", "claro": "EEF4F6"}
 GRAV = {"alta": "Alta", "media": "Média", "baixa": "Baixa"}
+CLASSE = {"irregularidade": ("Irregularidade", "irregularidade, correção necessária"),
+          "impropriedade": ("Impropriedade", "impropriedade, recomendação")}
 RESULT = {"nao_conforme": "Não conforme", "conforme": "Conforme", "parcial": "Parcialmente conforme",
           "nao_aplicavel": "Não se aplica", "nao_verificavel": "Não verificável", "apontamento": "Apontamento adicional"}
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
@@ -536,7 +538,8 @@ def gerar(analise, saida, paginas=None):
         resultados.append({"item": iid, "resultado": "nao_verificavel" if o.get("nao_verificavel") else "apontamento",
                            "local": o.get("local"), "trecho": o.get("trecho"),
                            "constatacao": o["constatacao"], "porque": o.get("porque"), "risco": o.get("risco"), "correcao": o.get("correcao"),
-                           "jurisprudencia_ids": []})
+                           "redacao_sugerida": o.get("redacao_sugerida"), "classificacao": o.get("classificacao"),
+                           "jurisprudencia_ids": o.get("jurisprudencia_ids") or []})
     data = ler_data(analise.get("data", ""))
     falhas = [r for r in resultados if r["resultado"] in ("nao_conforme", "parcial", "apontamento")]
     cont = {g: sum(1 for r in falhas if itens[r["item"]]["gravidade"] == g) for g in ("alta", "media", "baixa")}
@@ -561,7 +564,7 @@ def gerar(analise, saida, paginas=None):
     entradas = []  # títulos para o sumário (na ordem)
     # sumário (2ª página) — paginação obtida na primeira passagem
     ordem = {"alta": 0, "media": 1, "baixa": 2}
-    lst = sorted(falhas, key=lambda x: ordem[itens[x["item"]]["gravidade"]])
+    lst = sorted(falhas, key=lambda x: (x.get("classificacao") == "impropriedade", ordem[itens[x["item"]]["gravidade"]]))
     entradas = ["1 Painel executivo", "2 Relatório"] + ["3 Fundamentação"] + \
                [f"3.{n} {itens[r['item']]['titulo']}" for n, r in enumerate(lst, 1)] + \
                (["4 Análise de preços"] if analise.get("precos") else []) + \
@@ -620,7 +623,8 @@ def gerar(analise, saida, paginas=None):
 
     # 3 FUNDAMENTAÇÃO
     titulo(doc, "3 Fundamentação")
-    paragrafo(doc, "Cada apontamento indica a constatação no documento, o dispositivo legal aplicável (transcrito do texto oficial vigente), "
+    paragrafo(doc, "Os apontamentos seguem o padrão dos achados de auditoria: irregularidades primeiro, depois impropriedades. "
+                   "Cada apontamento indica a constatação no documento, o dispositivo legal aplicável (transcrito do texto oficial vigente), "
                    "a análise do caso, o risco de manutenção, a providência recomendada e os precedentes localizados na Biblioteca Licitacon.", depois=6)
     referencias_juris = {}
     normas_usadas = set()
@@ -632,6 +636,8 @@ def gerar(analise, saida, paginas=None):
         c = t.rows[0].cells[0]; sombrear(c, C[g + "_f"]); bordas(c, left=(C[g], 30)); margens_celula(c, 0.15)
         p = c.paragraphs[0]; fmt(p, recuo1=0, entre=1.0, alinh=WD_ALIGN_PARAGRAPH.LEFT)
         run(p, f"GRAVIDADE {GRAV[g].upper()}", negrito=True, tam=8, hexa=C[g])
+        if CLASSE.get(r.get("classificacao")):
+            run(p, f"   ·   {CLASSE[r['classificacao']][0].upper()}", negrito=True, tam=8, hexa=C[g])
         run(p, f"   ·   {RESULT[r['resultado']]}   ·   {docs_nome.get(it['doc'], it['doc'])}" + (f", {r['local']}" if r.get("local") else ""), tam=8, hexa=C["texto"])
         paragrafo(doc, "", recuo1=0, entre=1.0, depois=2)
 
@@ -732,7 +738,8 @@ def gerar(analise, saida, paginas=None):
             p = fmt(doc.add_paragraph(), recuo1=0, esq=0.75, depois=4)
             p.paragraph_format.first_line_indent = Cm(-0.75)
             run(p, f"{n}. ", negrito=True, hexa=C[g]); run(p, it["titulo"] + " ", negrito=True)
-            run(p, f"(gravidade {GRAV[g].lower()}, item 3.{n}): ", hexa=C[g]); run(p, prov)
+            cl = CLASSE.get(r.get("classificacao"))
+            run(p, f"({cl[1] + ', ' if cl else ''}gravidade {GRAV[g].lower()}, item 3.{n}): ", hexa=C[g]); run(p, prov)
     paragrafo(doc, "Todos os aspectos identificados foram informados, inclusive os de baixa vulnerabilidade, para que o destinatário disponha "
                    "de visão completa do processo. Trata-se de parecer técnico de natureza opinativa: as recomendações não o vinculam, e a decisão de "
                    "promover os ajustes ou manter os documentos como estão compete exclusivamente a quem recebe este parecer, sob sua responsabilidade "
@@ -808,6 +815,7 @@ def gerar(analise, saida, paginas=None):
         "Normas estaduais e municipais, regulamentos internos e orientações locais somente são considerados quando enviados com os documentos.",
         "O parecer é opinativo: aponta todos os aspectos identificados, inclusive os de baixa vulnerabilidade, e a decisão sobre cada recomendação cabe ao destinatário.",
         "Trilhas automáticas, inspiradas nas tipologias do sistema ALICE (CGU/TCU), procuram no texto padrões associados a restrição de competitividade e direcionamento; cada indício é confirmado ou descartado pela análise no contexto do documento.",
+        "Classificação dos achados: irregularidade é a afronta direta a dispositivo de lei ou regulamento, cuja correção é necessária para a regularidade do certame; impropriedade é a falha formal ou imprecisão sanável, objeto de recomendação. Todo achado de gravidade alta é irregularidade. "
         "Classificação de gravidade: é alta toda irregularidade que possa comprometer a competitividade, direcionar o certame ou indicar sobrepreço ou risco de superfaturamento; média, falhas formais ou de instrução com risco moderado; baixa, imprecisões e boas práticas.",
     ] + ([
         "Parte do documento estava digitalizada (imagem) e foi lida por reconhecimento óptico de caracteres (OCR); trechos de baixa qualidade de digitalização podem conter erros de leitura e devem ser conferidos no original.",
