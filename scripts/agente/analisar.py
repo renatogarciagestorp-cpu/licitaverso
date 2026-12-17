@@ -409,7 +409,7 @@ def _bm25(q, t, idf, media, k1=1.4, b=0.75):
             s += idf.get(w, 0) * f * (k1 + 1) / (f + k1 * (1 - b + b * t["_len"] / media))
     return s
 
-def selecionar_referencias(itens, texto_doc, limite=16, forcar=()):
+def selecionar_referencias(itens, texto_doc, limite=28, forcar=()):
     trechos, fontes, idf, media, _ = _carregar_ref()
     if not trechos:
         return []
@@ -418,6 +418,7 @@ def selecionar_referencias(itens, texto_doc, limite=16, forcar=()):
     doc_norm = " ".join(_tok(texto_doc[:6000]))  # o objeto aparece no início do documento
     permitidas = {fid for fid, f in fontes.items() if not f.get("exige") or re.search(f["exige"], doc_norm) or fid in forcar}
     trechos = [t for t in trechos if t["fonte"] in permitidas]
+    prioritarias = [fid for fid in permitidas if fontes[fid].get("prioritaria")]
     escolhidos = {}
     for it in itens:
         q = list(dict.fromkeys(_tok(" ".join([it["titulo"], it["verificar"], " ".join(it.get("temas") or [])]))))
@@ -425,10 +426,16 @@ def selecionar_referencias(itens, texto_doc, limite=16, forcar=()):
         for sc, t in melhores:
             if sc >= 12 and (t["id"] not in escolhidos or escolhidos[t["id"]][0] < sc):
                 escolhidos[t["id"]] = (sc, t, it["id"])
+        # fonte prioritária (manual do TCU): o melhor trecho dela para cada item entra mesmo que outra fonte pontue mais
+        for fid in prioritarias:
+            sc, t = max(((_bm25(q, t, idf, media) + 0.3 * _bm25(termos_doc, t, idf, media), t) for t in trechos if t["fonte"] == fid),
+                        key=lambda x: x[0], default=(0, None))
+            if t and sc >= 10 and (t["id"] not in escolhidos or escolhidos[t["id"]][0] < sc):
+                escolhidos[t["id"]] = (sc, t, it["id"])
     lista = sorted(escolhidos.values(), key=lambda x: -x[0])
     por_fonte, saida = collections.Counter(), []
     for sc, t, iid in lista:
-        if por_fonte[t["fonte"]] >= 4:
+        if por_fonte[t["fonte"]] >= (14 if fontes.get(t["fonte"], {}).get("prioritaria") else 4):
             continue
         por_fonte[t["fonte"]] += 1
         f = fontes.get(t["fonte"], {})
@@ -574,6 +581,11 @@ Regras obrigatórias:
     caderno ou manual federal vincula a União; para estados, municípios e DF apresente como parâmetro ou boa prática ("conforme orientação
     federal...", "recomenda-se, por analogia..."), salvo se o ente o tiver adotado (art. 187 da Lei 14.133/2021) ou se a regulamentação local
     enviada assim dispuser. Nunca trate norma federal infralegal como obrigatória para município sem essa ressalva.
+    MANUAL DO TCU: os trechos do manual "Licitações & Contratos: orientações e jurisprudência do TCU" trazem a orientação do Tribunal e a
+    jurisprudência que a sustenta. Em todo achado (parcial, nao_conforme ou outro apontamento) para o qual haja trecho do manual que trate
+    do mesmo problema, cite-o em referencias_ids e use a orientação na fundamentação ("porque"), indicando que é orientação do TCU
+    (ex.: "conforme orienta o TCU em seu manual de licitações e contratos, ..."). Não cite trecho que trate de outro assunto. Acórdãos
+    mencionados no trecho podem ser referidos como "citado no manual do TCU", sem inventar outros.
 17. REGULAMENTAÇÃO ESPECÍFICA: se o destinatário enviou decreto, regulamento ou RILC, considere-o na análise. Hierarquia: a
     Constituição e as normas gerais nacionais (Lei 14.133/2021, Lei 13.303/2016 etc.) prevalecem; o regulamento local vale no que as
     complementa e no espaço que a lei geral deixou ao ente (ex.: art. 187 da Lei 14.133/2021). Se o regulamento local adotar instrução
