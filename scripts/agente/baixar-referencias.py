@@ -43,20 +43,27 @@ def trechos(fonte, texto):
     """Divide em trechos de ~1.600 caracteres, guardando a página (PDF) e o último título visto."""
     out = []
     paginas = texto.split("\f") if "\f" in texto else [texto]
+    titulo = ""  # o título da seção continua valendo nas páginas seguintes
     for npag, pag in enumerate(paginas, 1):
+        linhas = [l.strip() for l in pag.splitlines() if l.strip()]
+        impressa = next((int(l) for l in (linhas[:1] + linhas[-1:]) if re.fullmatch(r"\d{1,4}", l)), None) if fonte.get("pagina_impressa") else None
+        npag_ = impressa or npag
         paras = [re.sub(r"[ \t]+", " ", p).strip() for p in re.split(r"\n\s*\n|\n(?=\s*(?:Art\.|\d+(?:\.\d+)+\s|[IVX]+\s*[-–]))", pag)]
-        buf, titulo = "", ""
+        buf = ""
         for p in paras:
             if not p:
                 continue
-            if len(p) < 120 and (p.isupper() or re.match(r"^(\d+(\.\d+)*\.?\s+[A-ZÁÉÍÓÚ]|CAPÍTULO|Seção|ANEXO|Art\.\s*\d+)", p)):
+            if fonte.get("secoes") == "numeradas":  # só os títulos numerados do próprio manual (ex.: "4.1.5. Levantamento de mercado")
+                if len(p) < 120 and re.match(r"^\d+(\.\d+)+\.\s+[A-ZÁÉÍÓÚ]", p) and not re.search(r"\.{5,}", p):
+                    titulo = p[:120]
+            elif len(p) < 120 and (p.isupper() or re.match(r"^(\d+(\.\d+)*\.?\s+[A-ZÁÉÍÓÚ]|CAPÍTULO|Seção|ANEXO|Art\.\s*\d+)", p)):
                 titulo = p[:120]
             if len(buf) + len(p) > TAM_TRECHO and buf:
-                out.append({"pagina": npag if len(paginas) > 1 else None, "secao": titulo, "texto": buf.strip()})
+                out.append({"pagina": npag_ if len(paginas) > 1 else None, "secao": titulo, "texto": buf.strip()})
                 buf = ""
             buf += p + "\n"
         if buf.strip():
-            out.append({"pagina": npag if len(paginas) > 1 else None, "secao": titulo, "texto": buf.strip()})
+            out.append({"pagina": npag_ if len(paginas) > 1 else None, "secao": titulo, "texto": buf.strip()})
     for k, t in enumerate(out, 1):
         t["id"] = f"{fonte['id']}#{k}"
         t["fonte"] = fonte["id"]
