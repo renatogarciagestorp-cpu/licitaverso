@@ -672,7 +672,9 @@ def gerar(analise, saida, paginas=None):
             p = fmt(doc.add_paragraph(), depois=4)
             run(p, "Referências técnicas. ", negrito=True, hexa=C["marinho"])
             run(p, "Orientações oficiais pertinentes ao ponto" + (" (de alcance federal; para estados, municípios e DF, parâmetro de boa prática, "
-                   "salvo adoção pelo ente — art. 187 da Lei nº 14.133/2021)" if any(u.get("alcance") == "federal-parametro" for u in usados) else "") + ":")
+                   "salvo adoção pelo ente — art. 187 da Lei nº 14.133/2021)" if any(u.get("alcance") == "federal-parametro" for u in usados) else "")
+                   + (" (orientação do TCU sobre a Lei nº 14.133/2021, aplicada a este regime apenas como boa prática)"
+                      if any(u.get("alcance") == "boa-pratica-14133" for u in usados) else "") + ":")
             for u in usados:
                 loc = (f", {u['secao']}" if u.get("secao") else "") + (f", p. {u['pagina']}" if u.get("pagina") else "")
                 trecho = re.sub(r"\s+", " ", u["texto"]).strip()

@@ -486,7 +486,8 @@ def bloco_normas_locais(itens, limite_total=150_000):
     return "\n".join(partes) + "\n\n"
 
 
-ALCANCE = {"nacional": "aplicação nacional", "federal-parametro": "norma/orientação federal — vincula a União; para estados, municípios e DF é parâmetro de boa prática, salvo adoção pelo ente (art. 187 da Lei 14.133/2021)"}
+ALCANCE = {"nacional": "aplicação nacional",
+           "boa-pratica-14133": "orientação sobre a Lei 14.133/2021 — neste regime vale apenas como boa prática, não como obrigação legal", "federal-parametro": "norma/orientação federal — vincula a União; para estados, municípios e DF é parâmetro de boa prática, salvo adoção pelo ente (art. 187 da Lei 14.133/2021)"}
 
 def bloco_referencias(refs):
     if not refs:
@@ -585,7 +586,10 @@ Regras obrigatórias:
     jurisprudência que a sustenta. Em todo achado (parcial, nao_conforme ou outro apontamento) para o qual haja trecho do manual que trate
     do mesmo problema, cite-o em referencias_ids e use a orientação na fundamentação ("porque"), indicando que é orientação do TCU
     (ex.: "conforme orienta o TCU em seu manual de licitações e contratos, ..."). Não cite trecho que trate de outro assunto. Acórdãos
-    mencionados no trecho podem ser referidos como "citado no manual do TCU", sem inventar outros.
+    mencionados no trecho podem ser referidos como "citado no manual do TCU", sem inventar outros. O manual trata da Lei 14.133/2021: em
+    contratação de empresa estatal (Lei 13.303/2016) ou parceria com OSC (Lei 13.019/2014), use-o apenas como BOA PRÁTICA ("como boa
+    prática, o TCU orienta, para a Lei 14.133/2021, que..."), nunca como fundamento de irregularidade; a irregularidade se fundamenta na lei
+    do regime, no regulamento (RILC) ou na jurisprudência aplicável a ele. Achado apoiado só no manual é impropriedade (recomendação).
 17. REGULAMENTAÇÃO ESPECÍFICA: se o destinatário enviou decreto, regulamento ou RILC, considere-o na análise. Hierarquia: a
     Constituição e as normas gerais nacionais (Lei 14.133/2021, Lei 13.303/2016 etc.) prevalecem; o regulamento local vale no que as
     complementa e no espaço que a lei geral deixou ao ente (ex.: art. 187 da Lei 14.133/2021). Se o regulamento local adotar instrução
@@ -1128,6 +1132,10 @@ def main():
     texto_total = bruto + "".join("\n" + x["bruto"] for x in adicionais) + "\n".join("\n" + x["texto"] for x in anexos)  # trechos literais podem vir das planilhas
     forcar = set().union(*[FONTES_OBJETO[o] for o in objetos]) if objetos else set()
     referencias = selecionar_referencias(itens, bruto + "\n" + "\n".join(x["texto"][:20000] for x in anexos), forcar=forcar)
+    if a.regime != "lei-14133":  # o manual do TCU trata da Lei 14.133: em outro regime (estatais, parcerias) vale só como boa prática
+        for ref in referencias:
+            if ref["fonte"] == "tcu-licitacoes-contratos":
+                ref["alcance"] = "boa-pratica-14133"
     precos = None
     if a.precos and pathlib.Path(a.precos).exists():
         precos = json.loads(pathlib.Path(a.precos).read_text(encoding="utf-8"))
